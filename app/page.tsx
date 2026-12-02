@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_URL } from "./appUrl";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { useLanguage } from "./context/LanguageContext";
 import AILearns from "./sections/AILearns";
@@ -33,7 +34,7 @@ export default function Home() {
         </a>
 
         {/* Navigation Links */}
-        <nav className="hidden lg:flex gap-5 text-[10px] font-mono uppercase tracking-widest text-black/75">
+        <nav className="hidden lg:flex gap-5 text-[13px] font-mono uppercase tracking-widest text-black/75">
           <a href="#how-it-works" className="transition-colors hover:text-black font-bold apple-press">{dict.nav.howItWorks}</a>
           <a href="#faq" className="transition-colors hover:text-black font-bold apple-press">{dict.nav.faq}</a>
         </nav>
@@ -42,10 +43,12 @@ export default function Home() {
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           <LanguageSwitcher />
           <a 
-            href="#waitlist"
-            className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-black/20 text-white bg-black/85 backdrop-blur-md hover:bg-black font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider shadow-xs apple-press flex items-center justify-center text-center leading-none"
+            href={APP_URL} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-black/20 text-white bg-black/85 backdrop-blur-md hover:bg-black font-mono text-[11px] sm:text-[13px] font-bold uppercase tracking-wider shadow-xs apple-press flex items-center justify-center text-center leading-none"
           >
-            {dict.nav.joinWaitlist}
+            {dict.nav.openApp}
           </a>
         </div>
       </header>

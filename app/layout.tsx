@@ -199,7 +199,7 @@ const jsonLd = {
           name: "How do I get access to Paprs and is there a free plan?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "You can secure your spot by joining the early access waitlist with your email on this page. Early waitlist members receive prioritized onboarding, direct access to our interactive Spanish roadmap builder, and exclusive launch privileges.",
+            text: "Paprs is live and free to use. Open app.paprs.app and create your account. During this early release there is a limit of 3 tasks per user while we improve the system. Share your feedback at people@paprs.app.",
           },
         },
       ],
