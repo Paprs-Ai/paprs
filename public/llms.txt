@@ -21,6 +21,7 @@ Paprs helps expats, digital nomads, remote workers, students, and autonomous con
 
 ## Links & Resources
 - Website: https://paprs.app
-- Waitlist / Onboarding: https://paprs.app#waitlist
+- App (live, free, limit of 3 tasks per user for now): https://app.paprs.app
+- Feedback: people@paprs.app
 - Documentation: https://paprs.app/llms-full.txt
 - Sitemap: https://paprs.app/sitemap.xml

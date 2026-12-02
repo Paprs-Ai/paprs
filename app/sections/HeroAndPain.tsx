@@ -1257,7 +1257,7 @@ export default function HeroAndPain() {
               style={{ opacity: heroTextOpacity }}
             >
               <div className="hero-split-panel hero-problem-panel flex h-1/2 w-full flex-col justify-between p-5 pt-20 sm:p-8 sm:pt-24 lg:h-full lg:w-1/2 lg:p-16">
-                <span className="hero-split-label font-mono text-[9px] font-extrabold tracking-[0.2em] text-black uppercase sm:text-xs lg:text-sm">{dict.hero.withoutPaprs}</span>
+                <span className="hero-split-label w-fit rounded-full border-[1.5px] border-black bg-transparent px-3 py-1.5 sm:px-4 sm:py-2 self-start font-mono text-[9px] font-extrabold tracking-[0.2em] text-black uppercase sm:text-xs lg:text-sm">{dict.hero.withoutPaprs}</span>
                 <div
                   className="hero-split-card glass-card-subtle max-w-xl rounded-3xl p-4 transition-all sm:p-6 lg:p-8"
                 >
@@ -1286,7 +1286,7 @@ export default function HeroAndPain() {
               </div>
 
               <div className="hero-split-panel hero-solution-panel pointer-events-none z-30 flex h-1/2 w-full flex-col justify-between p-5 sm:p-8 lg:h-full lg:w-1/2 lg:p-16">
-                <span className="hero-split-label self-start text-left font-mono text-[9px] font-extrabold tracking-[0.2em] text-black uppercase sm:text-xs lg:self-end lg:text-right lg:text-sm">{dict.hero.withPaprs}</span>
+                <span className="hero-split-label w-fit rounded-full border-[1.5px] border-black bg-transparent px-3 py-1.5 sm:px-4 sm:py-2 self-start text-left font-mono text-[9px] font-extrabold tracking-[0.2em] text-black uppercase sm:text-xs lg:self-end lg:text-right lg:text-sm">{dict.hero.withPaprs}</span>
                 <div
                   className="hero-split-card glass-card-subtle max-w-xl rounded-3xl p-4 transition-all sm:p-6 lg:p-8"
                 >

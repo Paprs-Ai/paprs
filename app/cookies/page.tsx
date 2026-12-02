@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_URL } from "../appUrl";
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Cookie } from "lucide-react";
@@ -26,10 +27,12 @@ export default function CookiesPage() {
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <Link
-            href="/#waitlist"
-            className="flex items-center justify-center rounded-full bg-black px-3.5 py-1 font-mono text-[9px] font-bold tracking-wider text-white uppercase hover:bg-zinc-800 sm:px-4 sm:py-1.5"
+            href={APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center rounded-full bg-black px-3.5 py-1 font-mono text-[11px] sm:text-[13px] font-bold tracking-wider text-white uppercase hover:bg-zinc-800 sm:px-4 sm:py-1.5"
           >
-            {dict.nav.joinWaitlist}
+            {dict.nav.openApp}
           </Link>
         </div>
       </header>
