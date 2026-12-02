@@ -9,8 +9,7 @@ export interface Translations {
     europe: string;
     faq: string;
     career: string;
-    waitlist: string;
-    joinWaitlist: string;
+    openApp: string;
     overview: string;
     actionPlan: string;
     vault: string;
@@ -338,19 +337,13 @@ export interface Translations {
     badge: string;
     title: string;
     desc: string;
-    emailPlaceholder: string;
-    joining: string;
-    youAreOnList: string;
-    joinWaitlistBtn: string;
-    defaultFeedback: string;
-    defaultError: string;
-    unexpectedError: string;
+    openAppBtn: string;
+    limitNotice: string;
+    feedbackPrompt: string;
     seeHowItWorks: string;
-    noSpam: string;
+    freeToUse: string;
     builtInSpain: string;
-    earlyAccessPriority: string;
-    gdprConsent: string;
-    gdprNotice: string;
+    liveNow: string;
   };
   footer: {
     copyright: string;

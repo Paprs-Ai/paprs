@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_URL } from "../appUrl";
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Lock } from "lucide-react";
@@ -26,10 +27,12 @@ export default function PrivacyPage() {
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <Link
-            href="/#waitlist"
-            className="flex items-center justify-center rounded-full bg-black px-3.5 py-1 font-mono text-[9px] font-bold tracking-wider text-white uppercase hover:bg-zinc-800 sm:px-4 sm:py-1.5"
+            href={APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center rounded-full bg-black px-3.5 py-1 font-mono text-[11px] sm:text-[13px] font-bold tracking-wider text-white uppercase hover:bg-zinc-800 sm:px-4 sm:py-1.5"
           >
-            {dict.nav.joinWaitlist}
+            {dict.nav.openApp}
           </Link>
         </div>
       </header>
@@ -69,8 +72,8 @@ export default function PrivacyPage() {
             </p>
             <ul className="mt-3 space-y-1.5 text-zinc-600">
               <li><strong>Responsable:</strong> Paprs AI Technologies (Barcelona, España)</li>
-              <li><strong>Finalidad:</strong> Gestión de acceso a la lista de espera, comunicaciones de lanzamiento y soporte.</li>
-              <li><strong>Legitimación:</strong> Consentimiento expreso del interesado (Art. 6.1.a RGPD).</li>
+              <li><strong>Finalidad:</strong> Atender consultas y comentarios enviados por correo.</li>
+              <li><strong>Legitimación:</strong> Interés legítimo en responder (Art. 6.1.f RGPD).</li>
               <li><strong>Destinatarios:</strong> Proveedores de infraestructura técnica con servidores en la Unión Europea (UE). No se ceden datos a terceros.</li>
               <li><strong>Derechos:</strong> Acceso, rectificación, supresión, limitación y oposición en <code>privacy@paprs.app</code>.</li>
             </ul>
@@ -95,14 +98,12 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-2">
               {language === "es"
-                ? "En nuestra fase de acceso anticipado, recopilamos únicamente la dirección de correo electrónico que usted nos proporciona voluntariamente en el formulario de lista de espera. Tratamos esta información con la finalidad de:"
+                ? "Este sitio web no tiene formularios de registro. Solo tratamos los datos que usted nos envía por correo electrónico. El uso de la plataforma en app.paprs.app se rige por su propia política: https://app.paprs.app/privacy-policy. Tratamos sus correos para:"
                 : language === "ca"
-                ? "En la nostra fase d'accés anticipat, recopilem únicament l'adreça de correu electrònic que ens proporciona voluntàriament. Tractem aquesta informació amb la finalitat de:"
-                : "During our early access preview, we collect only the email address voluntarily submitted via the waitlist form. We process this information to:"}
+                ? "Aquest lloc web no té formularis de registre. Només tractem les dades que ens envia per correu electrònic. L'ús de la plataforma a app.paprs.app es regeix per la seva pròpia política: https://app.paprs.app/privacy-policy. Tractem els seus correus per:"
+                : "This website has no sign-up forms. We only process what you send us by email. Use of the platform at app.paprs.app is covered by its own policy: https://app.paprs.app/privacy-policy. We process your emails to:"}
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-zinc-700">
-              <li>{language === "es" ? "Registrar su posición en la lista de espera y gestionar invitaciones de acceso." : "Manage your waitlist spot and send prioritized onboarding invitations."}</li>
-              <li>{language === "es" ? "Comunicar actualizaciones relevantes del producto, disponibilidad y lanzamiento." : "Send relevant product launch updates and service notifications."}</li>
               <li>{language === "es" ? "Atender consultas y solicitudes enviadas a nuestro equipo." : "Respond to direct user queries and feedback."}</li>
             </ul>
           </section>
@@ -113,10 +114,10 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-2">
               {language === "es"
-                ? "La base jurídica que legitima el tratamiento de su correo electrónico es el consentimiento expreso e informado otorgado al marcar la casilla de verificación y enviar el formulario de suscripción (Artículo 6.1.a del RGPD y Artículo 6 de la LOPDGDD)."
+                ? "La base jurídica para tratar los correos que nos envía es nuestro interés legítimo en responderle (Artículo 6.1.f del RGPD). Las direcciones recogidas anteriormente en la lista de espera se basan en su consentimiento y se eliminan como máximo 12 meses después del lanzamiento, o antes si lo solicita."
                 : language === "ca"
-                ? "La base jurídica que legitima el tractament del vostre correu és el consentiment exprés atorgat en marcar la casella i enviar el formulari (Article 6.1.a del RGPD)."
-                : "The legal basis for processing your email is your explicit, freely given consent granted when checking the acceptance box and submitting the form (Article 6.1.a of the GDPR). You may revoke your consent at any time."}
+                ? "La base jurídica per tractar els correus que ens envia és el nostre interès legítim a respondre-li (Article 6.1.f del RGPD). Les adreces recollides anteriorment a la llista d'espera es basen en el seu consentiment i s'eliminen com a màxim 12 mesos després del llançament, o abans si ho demana."
+                : "The legal basis for processing emails you send us is our legitimate interest in answering you (Article 6.1.f of the GDPR). Addresses collected earlier through the waiting list rest on your consent and are deleted no later than 12 months after launch, or sooner if you ask."}
             </p>
           </section>
 
