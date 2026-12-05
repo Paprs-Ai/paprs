@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#000000"/>
-  <text x="50%" y="40%" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Geist', 'Inter', 'Helvetica Neue', sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">p</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="#111111"/><g transform="translate(128 128) scale(0.84) translate(-128.5 -120.5)"><g transform="translate(-4.5 -13)"><path d="M72 172V100C72 66 98 42 133 42S194 68 194 100S168 158 133 158H128" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round"/><circle cx="72" cy="225" r="19" fill="#FFFFFF"/></g></g></svg>
