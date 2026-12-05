@@ -34,31 +34,23 @@ export default async function Image() {
             gap: "16px",
           }}
         >
-          <div
-            style={{
-              width: "48px",
-              height: "48px",
-              borderRadius: "12px",
-              backgroundColor: "#ffffff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "26px",
-              fontWeight: 800,
-              color: "#000000",
-            }}
-          >
-            p
-          </div>
-          <div
-            style={{
-              fontSize: "28px",
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-              color: "#ffffff",
-            }}
-          >
-            paprs
+          {/* Wordmark: the logo mark stands in for the "p" */}
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <svg width="32" height="44" viewBox="48.5 10 160 221" style={{ marginTop: "9px", marginRight: "3px" }}>
+              <g transform="translate(-4.5 -13)">
+                <path
+                  d="M72 172V100C72 66 98 42 133 42S194 68 194 100S168 158 133 158H128"
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth="38"
+                  strokeLinecap="round"
+                />
+                <circle cx="72" cy="225" r="19" fill="#ffffff" />
+              </g>
+            </svg>
+            <div style={{ fontSize: "52px", fontWeight: 700, letterSpacing: "-0.03em", color: "#ffffff" }}>
+              aprs
+            </div>
           </div>
           <div
             style={{

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { OnboardingWebView } from "./OnboardingWebView";
 import { useLanguage } from "../context/LanguageContext";
+import { PaprsLogo } from "./PaprsLogo";
 
 export function WebFloatingNav({
   activeTab = "dashboard",
@@ -37,7 +38,7 @@ export function WebFloatingNav({
       {/* Brand */}
       <div className="flex items-center gap-1.5">
         <span className="font-syne font-black text-[13px] tracking-tight text-black">
-          Paprs
+          <PaprsLogo />
         </span>
       </div>
 

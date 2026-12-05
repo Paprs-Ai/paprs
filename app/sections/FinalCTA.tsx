@@ -48,7 +48,7 @@ export default function FinalCTA() {
             <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-black" aria-hidden="true" />
             <span>
               {dict.finalCTA.feedbackPrompt}{" "}
-              <a href={`mailto:${FEEDBACK_EMAIL}`} className="font-semibold text-black underline underline-offset-2 hover:text-zinc-700">
+              <a href={`mailto:${FEEDBACK_EMAIL}`} className="font-semibold text-black cursor-pointer hover:text-zinc-600">
                 {FEEDBACK_EMAIL}
               </a>
             </span>

@@ -10,6 +10,7 @@ import FinalCTA from "./sections/FinalCTA";
 import HeroAndPain from "./sections/HeroAndPain";
 import HowItWorks from "./sections/HowItWorks";
 import DocumentPileBridge from "./components/DocumentPileBridge";
+import { PaprsLogo } from "./components/PaprsLogo";
 
 export default function Home() {
   const { dict } = useLanguage();
@@ -29,7 +30,7 @@ export default function Home() {
         {/* Brand */}
         <a href="#" className="flex items-center hover:opacity-85 apple-press">
           <span className="font-extrabold text-xl sm:text-2xl tracking-tighter text-black">
-            paprs
+            <PaprsLogo />
           </span>
         </a>
 
