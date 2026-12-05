@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { PaprsLogo } from "../components/PaprsLogo";
 
 interface Role {
   id: string;
@@ -141,7 +142,7 @@ export default function CareerPage() {
         {/* Brand */}
         <Link href="/" className="flex items-center hover:opacity-85 apple-press">
           <span className="font-extrabold text-xl sm:text-2xl tracking-tighter text-black">
-            paprs
+            <PaprsLogo />
           </span>
         </Link>
 

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Lock } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { PaprsLogo } from "../components/PaprsLogo";
 
 export default function PrivacyPage() {
   const { dict, language } = useLanguage();
@@ -22,7 +23,7 @@ export default function PrivacyPage() {
         }}
       >
         <Link href="/" className="flex items-center hover:opacity-85">
-          <span className="text-xl font-extrabold tracking-tighter text-black sm:text-2xl">paprs</span>
+          <span className="text-xl font-extrabold tracking-tighter text-black sm:text-2xl"><PaprsLogo /></span>
         </Link>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
