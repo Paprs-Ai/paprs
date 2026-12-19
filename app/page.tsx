@@ -11,6 +11,19 @@ import HeroAndPain from "./sections/HeroAndPain";
 import HowItWorks from "./sections/HowItWorks";
 import DocumentPileBridge from "./components/DocumentPileBridge";
 import { PaprsLogo } from "./components/PaprsLogo";
+import { translations } from "./i18n/translations";
+
+// FAQ structured data built from the same English copy the FAQ section renders,
+// so the markup always matches what Google sees on the page.
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: translations.en.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
 
 export default function Home() {
   const { dict } = useLanguage();
@@ -18,6 +31,11 @@ export default function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#FFFFFF] font-sans text-black selection:bg-black selection:text-white">
       
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
+
       {/* Sticky Top Header — Apple-Grade Translucent Material & Instant Response */}
       <header 
         className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-5xl z-50 flex justify-between items-center px-3.5 sm:px-6 py-2.5 sm:py-3.5 rounded-full border border-black/10 shadow-[0_8px_32px_rgba(0,0,0,0.06)] select-none text-black transition-all"
@@ -38,6 +56,7 @@ export default function Home() {
         <nav className="hidden lg:flex gap-5 text-[13px] font-mono uppercase tracking-widest text-black/75">
           <a href="#how-it-works" className="transition-colors hover:text-black font-bold apple-press">{dict.nav.howItWorks}</a>
           <a href="#faq" className="transition-colors hover:text-black font-bold apple-press">{dict.nav.faq}</a>
+          <a href="/calculator" className="transition-colors hover:text-black font-bold apple-press">{dict.nav.calculator}</a>
         </nav>
 
         {/* Nav Controls: Language Switcher & CTA */}
@@ -72,6 +91,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <p>{dict.footer.copyright}</p>
             <div className="flex flex-wrap justify-center sm:justify-end gap-3 sm:gap-6 items-center">
+              <a href="/calculator" className="hover:text-black transition-colors font-bold text-black/80">{dict.nav.calculator}</a>
               <a href="/career" className="hover:text-black transition-colors font-bold text-black/80">Careers (3 Open)</a>
               <a href="/aviso-legal" className="hover:text-black transition-colors font-medium">{dict.footer.legalNotice}</a>
               <a href="/privacy" className="hover:text-black transition-colors font-medium">{dict.footer.privacyPolicy}</a>

@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // /careers duplicated /career; one URL per page keeps signals on one page.
+      { source: "/careers", destination: "/career", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
