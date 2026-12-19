@@ -20,9 +20,9 @@ Paprs helps expats, digital nomads, remote workers, students, and autonomous con
 - **Hosting & APIs**: Edge-optimized, Supabase PostgreSQL & Auth
 
 ## Links & Resources
-- Website: https://paprs.app
-- Salary calculator (Spain, France, Germany, Switzerland): https://paprs.app/calculator
+- Website: https://www.paprs.app
+- Salary calculator (Spain, France, Germany, Switzerland): https://www.paprs.app/calculator
 - App (live, free, limit of 3 tasks per user for now): https://app.paprs.app
 - Feedback: people@paprs.app
-- Documentation: https://paprs.app/llms-full.txt
-- Sitemap: https://paprs.app/sitemap.xml
+- Documentation: https://www.paprs.app/llms-full.txt
+- Sitemap: https://www.paprs.app/sitemap.xml

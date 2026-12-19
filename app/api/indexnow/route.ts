@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
+import { INDEXABLE_PAGES, SITE_URL } from "../../seo";
 
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "paprs-indexnow-key-2026";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://paprs.app";
 
 export async function GET() {
   // Returns IndexNow configuration status
@@ -9,7 +9,7 @@ export async function GET() {
     enabled: true,
     host: new URL(SITE_URL).host,
     keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`,
-    urlsCount: 1,
+    urlsCount: INDEXABLE_PAGES.length,
   });
 }
 
@@ -17,12 +17,8 @@ export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => ({}));
     const host = new URL(SITE_URL).host;
-    const urlList = body.urls || [
-      SITE_URL,
-      `${SITE_URL}/#faq`,
-      `${SITE_URL}/#how-it-works`,
-      `${SITE_URL}/#autonomo-engine`,
-    ];
+    // Default to the real pages; #fragments are the same URL to a search engine.
+    const urlList = body.urls || INDEXABLE_PAGES.map(({ path }) => `${SITE_URL}${path}`);
 
     const payload = {
       host,
