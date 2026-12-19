@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Inline the (Tailwind) CSS in <head> instead of render-blocking <link>s.
+    // Most visitors to this marketing site are first-time, so they gain more
+    // from one fewer round trip than they lose from uncached styles.
+    inlineCss: true,
+  },
   async redirects() {
     return [
       // /careers duplicated /career; one URL per page keeps signals on one page.
