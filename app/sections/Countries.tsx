@@ -1,7 +1,11 @@
 "use client";
 
 import React from "react";
-import CountryMap from "../components/CountryMap";
+import dynamic from "next/dynamic";
+
+// The map pulls in react-simple-maps and d3-geo and only renders after mount
+// anyway; loading it on demand keeps that code out of the first-paint bundle.
+const CountryMap = dynamic(() => import("../components/CountryMap"), { ssr: false });
 import { useLanguage } from "../context/LanguageContext";
 
 const Q1 = [

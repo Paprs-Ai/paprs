@@ -1,7 +1,15 @@
 "use client";
 
 import React from "react";
-import { ThinkingOrb, type OrbState } from "thinking-orbs";
+import dynamic from "next/dynamic";
+import type { OrbState } from "thinking-orbs";
+
+// Loaded on demand: the orb sits far below the fold, and bundling it with the
+// page delayed the hero's first paint.
+const ThinkingOrb = dynamic(() => import("thinking-orbs").then((m) => m.ThinkingOrb), {
+  ssr: false,
+  loading: () => <div style={{ width: 64, height: 64 }} />,
+});
 
 // "Building your route" screen: the app thinking through a case the way a
 // consultant would, one aspect of the bureaucracy at a time. Scroll-driven —

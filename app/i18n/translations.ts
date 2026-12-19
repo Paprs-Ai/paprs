@@ -474,7 +474,7 @@ export const translations: Record<Language, Translations> = {
     },
     faq: {
       badge: "Everything About Paprs",
-      title: "Frequently Asked Questions\nAbout the Paprs App",
+      title: "Spanish Bureaucracy FAQ:\nNIE, TIE, Padrón & Paprs",
       subtitle: "Learn how Paprs transforms Spanish bureaucracy into clear, step-by-step interactive guidance.",
       factsTitle: "Spanish bureaucracy in numbers",
       facts: [
@@ -990,7 +990,7 @@ export const translations: Record<Language, Translations> = {
     },
     faq: {
       badge: "Todo sobre la app Paprs",
-      title: "Preguntas Frecuentes\nsobre la App Paprs",
+      title: "Burocracia en España:\nNIE, TIE, padrón y Paprs",
       subtitle: "Descubre cómo Paprs transforma la burocracia española en una guía interactiva paso a paso.",
       factsTitle: "La burocracia española en cifras",
       facts: [
@@ -1506,7 +1506,7 @@ export const translations: Record<Language, Translations> = {
     },
     faq: {
       badge: "Tot sobre l'app Paprs",
-      title: "Preguntes Freqüents\nsobre l'App Paprs",
+      title: "Burocràcia a Espanya:\nNIE, TIE, padró i Paprs",
       subtitle: "Descobreix com Paprs transforma la burocràcia espanyola en una guia interactiva pas a pas.",
       factsTitle: "La burocràcia espanyola en xifres",
       facts: [
