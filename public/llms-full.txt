@@ -46,6 +46,6 @@ Paprs eliminates the frustration, delays, and anxiety associated with Spanish bu
 - **Multi-language Support**: Full English & Spanish interfaces.
 
 ## Canonical Domain & Contact
-- Website: https://paprs.app
+- Website: https://www.paprs.app
 - Security Contact: security@paprs.app
 - Support: support@paprs.app
