@@ -21,6 +21,7 @@ Paprs helps expats, digital nomads, remote workers, students, and autonomous con
 
 ## Links & Resources
 - Website: https://paprs.app
+- Salary calculator (Spain, France, Germany, Switzerland): https://paprs.app/calculator
 - App (live, free, limit of 3 tasks per user for now): https://app.paprs.app
 - Feedback: people@paprs.app
 - Documentation: https://paprs.app/llms-full.txt
