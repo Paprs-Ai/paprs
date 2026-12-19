@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import CalculatorClient from "./CalculatorClient";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://paprs.app";
+import { SITE_URL as siteUrl } from "../seo";
 
 export const metadata: Metadata = {
   title: "Salary & Income Tax Calculator 2026: Spain, France, Germany, Switzerland",
