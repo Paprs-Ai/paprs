@@ -1,35 +1,22 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "./seo";
+
+// Google uses <lastmod> only when it is consistently accurate, and ignores
+// <changefreq> and <priority>. Bump a date here when that page's content
+// really changes, instead of stamping every URL with the build time.
+const pages: { path: string; lastModified: string }[] = [
+  { path: "", lastModified: "2026-12-19" },
+  { path: "/calculator", lastModified: "2026-12-19" },
+  { path: "/career", lastModified: "2026-12-05" },
+  { path: "/privacy", lastModified: "2026-09-01" },
+  { path: "/terms", lastModified: "2026-09-01" },
+  { path: "/cookies", lastModified: "2026-09-01" },
+  { path: "/aviso-legal", lastModified: "2026-09-01" },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://paprs.app";
-  const currentDate = new Date();
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: "daily",
-      priority: 1.0,
-      alternates: {
-        languages: {
-          en: `${baseUrl}`,
-          es: `${baseUrl}?lang=es`,
-          ca: `${baseUrl}?lang=ca`,
-          "x-default": `${baseUrl}`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/calculator`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/career`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-  ];
+  return pages.map(({ path, lastModified }) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified,
+  }));
 }

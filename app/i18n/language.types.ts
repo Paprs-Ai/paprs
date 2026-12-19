@@ -8,6 +8,7 @@ export interface Translations {
     intelligence: string;
     europe: string;
     faq: string;
+    calculator: string;
     career: string;
     openApp: string;
     overview: string;

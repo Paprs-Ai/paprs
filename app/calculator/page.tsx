@@ -4,7 +4,7 @@ import CalculatorClient from "./CalculatorClient";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://paprs.app";
 
 export const metadata: Metadata = {
-  title: "Free Salary & Income Tax Calculator for Europe 2026 — Spain, France, Germany, Switzerland",
+  title: "Salary & Income Tax Calculator 2026: Spain, France, Germany, Switzerland",
   description:
     "Free European salary calculator: gross to estimated net pay for Spain (all 15 autonomous communities), France, Germany and Switzerland. Income tax, social security, employer cost, self-employed contributions. Estimate only.",
   keywords: [
@@ -25,6 +25,12 @@ export const metadata: Metadata = {
     description:
       "Gross to net for Spain, France, Germany and Switzerland. Income tax, social security, employer cost. Free, no sign-up.",
     siteName: "Paprs",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Salary & Income Tax Calculator for Europe 2026",
+    description:
+      "Gross to net for Spain, France, Germany and Switzerland. Income tax, social security, employer cost. Free, no sign-up.",
   },
 };
 
