@@ -42,9 +42,9 @@ export default function Home() {
       <header 
         className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-5xl z-50 flex justify-between items-center px-3.5 sm:px-6 py-2.5 sm:py-3.5 rounded-full border border-black/10 shadow-[0_8px_32px_rgba(0,0,0,0.06)] select-none text-black transition-all"
         style={{
-          backgroundColor: "rgba(255,255,255,0.9)",
-          backdropFilter: "blur(8px)",
-          WebkitBackdropFilter: "blur(8px)",
+          backgroundColor: "transparent",
+          backdropFilter: "blur(2px) saturate(150%)",
+          WebkitBackdropFilter: "blur(2px) saturate(150%)",
         }}
       >
         {/* Brand */}
