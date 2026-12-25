@@ -7,8 +7,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.paprs.a
 
 /** Every indexable page, with the date its content last really changed. */
 export const INDEXABLE_PAGES: { path: string; lastModified: string }[] = [
-  { path: "", lastModified: "2026-12-19" },
-  { path: "/calculator", lastModified: "2026-12-19" },
+  { path: "", lastModified: "2026-12-25" },
   { path: "/career", lastModified: "2026-12-05" },
   { path: "/privacy", lastModified: "2026-09-01" },
   { path: "/terms", lastModified: "2026-09-01" },

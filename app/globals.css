@@ -1275,6 +1275,11 @@ img, video, iframe, canvas, svg {
   filter: grayscale(100%);
 }
 
+/* Flags are only recognisable in colour. */
+svg.language-flag {
+  filter: none;
+}
+
 /* The How It Works browser mockup has a fixed internal height (520/540px).
    Scale it down by available viewport height alone — independent of width —
    so it keeps a consistent, fitted size on short screens of any device class. */
@@ -1320,5 +1325,246 @@ img, video, iframe, canvas, svg {
     clip-path: none;
     filter: none;
     opacity: 1;
+  }
+}
+
+/* ── Country showcase ─────────────────────────────────────────────────────
+   One easing curve for every country change, so scenes move together. */
+@keyframes countrySwap {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+.country-swap {
+  animation: countrySwap 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.country-tab-thumb {
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes loopPulse {
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.35); }
+}
+
+.loop-pulse {
+  animation: loopPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Nothing in the loop runs while another slide is showing. */
+.paper-loop.is-paused * {
+  animation-play-state: paused;
+}
+
+/* Language menu: grows from its button and leaves faster than it arrives. */
+.menu-pop {
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.92) translate3d(0, -4px, 0);
+  transition: opacity 120ms ease, transform 160ms ease, visibility 0s 160ms;
+}
+
+.menu-pop.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 140ms ease, transform 320ms cubic-bezier(0.2, 1.15, 0.35, 1), visibility 0s;
+}
+
+.board-row > span {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 500ms ease-out, transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: inherit;
+}
+
+.board-row.is-in > span {
+  opacity: 1;
+  transform: none;
+}
+
+.desk-paper {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 500ms ease-out, transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.desk-paper.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes deskStamp {
+  from { opacity: 0; transform: scale(1.5) rotate(4deg); }
+  to { opacity: 1; transform: rotate(-3deg); }
+}
+
+.desk-stamp {
+  opacity: 0;
+}
+
+.desk-stamp.is-in {
+  animation: deskStamp 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.map-label {
+  font-size: 17px;
+  font-weight: 700;
+  fill: #000;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* The map is drawn at about half size on phones. */
+@media (max-width: 1023px) {
+  .map-label {
+    font-size: 22px;
+  }
+}
+
+/* Already grey: the site-wide grayscale filter would only cost time on every frame. */
+.map-layer {
+  filter: none;
+  will-change: transform;
+}
+
+.map-lit {
+  transition: opacity 450ms ease;
+  will-change: opacity;
+}
+
+/* The map dissolves on all four sides. White gradients on top cost far less
+   than a mask, which would re-rasterise the whole map on every change. */
+.country-map {
+  filter: none;
+}
+
+.map-hq {
+  position: absolute;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px #fff, 0 6px 16px -6px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 1279px) {
+  .map-hq {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .map-hq {
+    font-size: 20px;
+  }
+}
+
+/* The live badge breathes: a halo swells and fades while the dot follows it. */
+@keyframes liveHalo {
+  0%, 100% { opacity: 0.32; transform: scale(1); }
+  50% { opacity: 0.08; transform: scale(1.14, 1.42); }
+}
+
+@keyframes liveDot {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.live-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #000;
+  animation: liveHalo 3s ease-in-out infinite;
+}
+
+.live-badge {
+  isolation: isolate;
+}
+
+.live-dot {
+  animation: liveDot 3s ease-in-out infinite;
+}
+
+.map-fade {
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 4%, rgba(255, 255, 255, 0.45) 8%, rgba(255, 255, 255, 0.14) 12%, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.14) 83.5%, rgba(255, 255, 255, 0.45) 89%, rgba(255, 255, 255, 0.8) 94.5%, rgba(255, 255, 255, 1) 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 6%, rgba(255, 255, 255, 0.45) 12%, rgba(255, 255, 255, 0.14) 18%, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, 0.14) 82%, rgba(255, 255, 255, 0.45) 88%, rgba(255, 255, 255, 0.8) 94%, rgba(255, 255, 255, 1) 100%);
+}
+
+/* The map can be taller than its section on wide screens, so the section fades it as well. */
+.map-fade-section {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 6%, rgba(255, 255, 255, 0.45) 12%, rgba(255, 255, 255, 0.14) 18%, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, 0.14) 82%, rgba(255, 255, 255, 0.45) 88%, rgba(255, 255, 255, 0.8) 94%, rgba(255, 255, 255, 1) 100%);
+}
+
+/* Austria sits close to the right edge on phones: keep its name readable. */
+@media (max-width: 1023px) {
+  .map-fade {
+    background:
+      linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 2%, rgba(255, 255, 255, 0.45) 4%, rgba(255, 255, 255, 0.14) 6%, rgba(255, 255, 255, 0) 8%, rgba(255, 255, 255, 0) 92%, rgba(255, 255, 255, 0.14) 94%, rgba(255, 255, 255, 0.45) 96%, rgba(255, 255, 255, 0.8) 98%, rgba(255, 255, 255, 1) 100%),
+      linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 5.5%, rgba(255, 255, 255, 0.45) 11%, rgba(255, 255, 255, 0.14) 16.5%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.14) 83.5%, rgba(255, 255, 255, 0.45) 89%, rgba(255, 255, 255, 0.8) 94.5%, rgba(255, 255, 255, 1) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country-swap,
+  .live-dot,
+  .live-badge::before,
+  .loop-pulse {
+    animation: none !important;
+  }
+
+  .loop-pulse {
+    opacity: 0;
+  }
+
+  .menu-pop,
+  .board-row > span,
+  .desk-paper {
+    transform: none;
+  }
+
+  .desk-stamp.is-in {
+    animation: none !important;
+    opacity: 1;
+    transform: rotate(-3deg);
+  }
+
+}
+
+/* Step label sits below the floating header instead of behind it. */
+@media (min-width: 768px) {
+  .how-slide-label {
+    top: 6.5rem !important;
+  }
+}
+
+/* Short phones: keep the scene, drop the secondary lines. */
+@media (max-width: 639px) and (max-height: 740px) {
+  .short-hide {
+    display: none !important;
+  }
+
+  .board-item {
+    padding-block: 0.125rem !important;
+  }
+
+  .board-row {
+    padding-block: 0.0625rem !important;
+  }
+
+  .short-tight {
+    padding: 0.625rem 0.75rem !important;
   }
 }

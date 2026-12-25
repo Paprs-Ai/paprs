@@ -1,11 +1,11 @@
 # Paprs (paprs.app)
 
-> Paprs is an intelligent, step-by-step guidance platform for navigating Spanish bureaucracy, immigration, residency, and taxes.
+> Paprs is a step-by-step guide to the paperwork of moving country in Europe. It is live in Spain. Germany, Switzerland and France are planned for Q1 2027, Germany first. Austria and the Netherlands are in progress. Portugal, Italy and Czechia are planned for Q3 2027. None of these eight is available yet.
 
 ## Overview
 Paprs helps expats, digital nomads, remote workers, students, and autonomous contractors in Spain handle complex administrative processes without stress or exorbitant gestoría fees.
 
-## Core Features & Modules
+## Core Features & Modules (Spain)
 - **NIE & TIE**: Step-by-step appointment booking (Cita Previa), document checklists, form completion guides (EX-15, EX-18, EX-17), and regional requirements.
 - **Empadronamiento (Padrón)**: Town hall registration guides for Madrid, Barcelona, Valencia, and across all Spanish autonomous communities.
 - **Autónomo Engine**: Freelancer registration (Alta en Hacienda Modelo 036/037, Seguridad Social RETA), quarterly VAT (IVA Modelo 303), income tax (IRPF Modelo 130), and flat-rate cuota reducida optimization.
@@ -21,7 +21,6 @@ Paprs helps expats, digital nomads, remote workers, students, and autonomous con
 
 ## Links & Resources
 - Website: https://www.paprs.app
-- Salary calculator (Spain, France, Germany, Switzerland): https://www.paprs.app/calculator
 - App (live, free, limit of 3 tasks per user for now): https://app.paprs.app
 - Feedback: people@paprs.app
 - Documentation: https://www.paprs.app/llms-full.txt

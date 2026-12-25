@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import dynamic from "next/dynamic";
 import type { OrbState } from "thinking-orbs";
+import { useEurope } from "../context/ShowcaseCountry";
 
 // Loaded on demand: the orb sits far below the fold, and bundling it with the
 // page delayed the hero's first paint.
@@ -16,27 +17,19 @@ const ThinkingOrb = dynamic(() => import("thinking-orbs").then((m) => m.Thinking
 // `progress` (0–1) rolls a wheel of thoughts past a large orb; the dots on the
 // left are joined by a line, so the reasoning reads as one connected chain.
 // There is no "done" state: the orb keeps working.
-type Thought = { aspect: string; text: string; orb: OrbState };
-
-const THOUGHTS: Thought[] = [
-  { aspect: "Residency", text: "Which permit do you hold, and how many days does it have left?", orb: "listening" },
-  { aspect: "Work & income", text: "Does your work plan change which route fits you?", orb: "searching" },
-  { aspect: "Housing", text: "Is there a lease or address proof to support your padrón?", orb: "solving" },
-  { aspect: "Tax", text: "Which tax ID steps only unlock after your NIE?", orb: "weaving" },
-  { aspect: "Social Security", text: "What has to exist before an employer can register you?", orb: "searching" },
-  { aspect: "Deadlines", text: "Counting back from the first date that cannot move.", orb: "composing" },
-];
+const ORBS: OrbState[] = ["listening", "searching", "solving", "weaving", "searching", "composing"];
 
 const ROW_H = 56;
 const WHEEL_H = 230;
 
-export function BuildingRouteView({ progress }: { progress: number }) {
-  const last = THOUGHTS.length - 1;
+export const BuildingRouteView = memo(function BuildingRouteView({ progress, live }: { progress: number; live: boolean }) {
+  const thoughts = useEurope().app.thoughts;
+  const last = thoughts.length - 1;
   // Continuous position along the wheel (0 … last)
   const pos = Math.max(0, Math.min(1, progress)) * last;
   const active = Math.round(pos);
   const finished = progress >= 0.98;
-  const orbState: OrbState = finished ? "working" : THOUGHTS[active].orb;
+  const orbState: OrbState = finished ? "working" : ORBS[active];
 
   // Put the row at `pos` in the vertical centre of the wheel
   const offset = WHEEL_H / 2 - ROW_H / 2 - pos * ROW_H;
@@ -46,7 +39,8 @@ export function BuildingRouteView({ progress }: { progress: number }) {
       {/* Large orb */}
       <div className="flex h-[150px] w-full shrink-0 items-center justify-center">
         <div style={{ transform: "scale(2.1)" }}>
-          <ThinkingOrb state={orbState} size={64} theme="light" />
+          {/* The orb animates by itself, so it only exists while its screen shows */}
+          {live && <ThinkingOrb state={orbState} size={64} theme="light" />}
         </div>
       </div>
 
@@ -72,7 +66,7 @@ export function BuildingRouteView({ progress }: { progress: number }) {
         />
 
         <div className="relative" style={{ transform: `translateY(${offset}px)` }}>
-          {THOUGHTS.map((t, i) => {
+          {thoughts.map((t, i) => {
             const d = Math.abs(i - pos);
             const opacity = Math.max(0.18, 1 - d * 0.6);
             const reached = i <= pos + 0.5;
@@ -86,10 +80,10 @@ export function BuildingRouteView({ progress }: { progress: number }) {
                   {reached && <span className="absolute inset-[2px] rounded-full bg-black" />}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-mono text-[7.5px] font-bold uppercase tracking-widest text-zinc-500">{t.aspect}</p>
+                  <p className="text-[10px] font-semibold text-zinc-500">{t.aspect}</p>
                   <p
                     className="font-syne font-extrabold leading-tight text-black"
-                    style={{ fontSize: d < 0.5 ? 12 : 10 }}
+                    style={{ fontSize: d < 0.5 ? 13 : 11 }}
                   >
                     {t.text}
                   </p>
@@ -101,4 +95,4 @@ export function BuildingRouteView({ progress }: { progress: number }) {
       </div>
     </div>
   );
-}
+});

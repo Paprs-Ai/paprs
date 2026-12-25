@@ -99,7 +99,7 @@ export default function CookiesPage() {
               </div>
               <div className="grid grid-cols-3 border-b border-zinc-100 p-3 text-zinc-700">
                 <span><code>paprs_landing_language</code></span>
-                <span>Técnica (recuerda idioma: EN/ES/CA)</span>
+                <span>Técnica (recuerda idioma: EN/ES/CA/FR/DE/NL)</span>
                 <span>Persistente (Local)</span>
               </div>
               <div className="grid grid-cols-3 p-3 text-zinc-700">

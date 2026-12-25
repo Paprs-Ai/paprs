@@ -1,23 +1,26 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { memo } from "react";
 import {
   Bell,
   Check,
   ChevronRight,
   Clock,
-  CreditCard,
   FileText,
+  HeartPulse,
   Home,
+  IdCard,
   Layers,
   Lock,
   MapPin,
   QrCode,
+  Receipt,
   Sparkles,
 } from "lucide-react";
-import { OnboardingWebView } from "./OnboardingWebView";
 import { useLanguage } from "../context/LanguageContext";
 import { PaprsLogo } from "./PaprsLogo";
+import { Swap } from "./CountryTabs";
+import { useEurope, useShowcaseCountry } from "../context/ShowcaseCountry";
 
 export function WebFloatingNav({
   activeTab = "dashboard",
@@ -145,527 +148,227 @@ export function BrowserPlaceholder({
   );
 }
 
-// Alias for convenience
-export const BrowserWindow = BrowserPlaceholder;
+const PROCEDURE_ICONS = {
+  address: MapPin,
+  permit: IdCard,
+  health: HeartPulse,
+  tax: Receipt,
+  digitalId: Lock,
+} as const;
 
-export function HeroDashboardView({
-  hideNav = false,
-  pressedIndex = -1,
-}: {
-  hideNav?: boolean;
-  pressedIndex?: number;
-}) {
-  const docs: Array<{
-    title: string;
-    subtitle: string;
-    badgeText: string;
-    badgeType: "done" | "progress" | "pending";
-    doneCount: number;
-    totalCount: number;
-    iconType: "nie" | "seg_social" | "padron" | "hacienda" | "digital_cert";
-  }> = [
-    { title: "NIE Certificate", subtitle: "EXP: NIE-2026-X83", badgeText: "In Progress", badgeType: "progress", doneCount: 2, totalCount: 4, iconType: "nie" },
-    { title: "Social Security (NUSS)", subtitle: "NUSS: 08/12345678", badgeText: "Next", badgeType: "pending", doneCount: 1, totalCount: 3, iconType: "seg_social" },
-    { title: "Empadronamiento", subtitle: "REG: 08019-2026", badgeText: "Done", badgeType: "done", doneCount: 4, totalCount: 4, iconType: "padron" },
-    { title: "Modelo 030 / Tax ID", subtitle: "HAC: 2026-TAX-030", badgeText: "Queued", badgeType: "pending", doneCount: 0, totalCount: 3, iconType: "hacienda" },
-    { title: "Certificado Digital FNMT", subtitle: "FNMT: 2026-CER-DIG", badgeText: "Queued", badgeType: "pending", doneCount: 0, totalCount: 2, iconType: "digital_cert" },
-  ];
+/** The five procedures every newcomer meets, with the chosen country's names. */
+export function useProcedures() {
+  const copy = useEurope();
+  const { country } = useShowcaseCountry();
+  const progress = { address: 50, permit: 25, health: 100, tax: 0, digitalId: 0 };
+  const badge = { address: "active", permit: "next", health: "done", tax: "queued", digitalId: "queued" } as const;
+  return (Object.keys(PROCEDURE_ICONS) as Array<keyof typeof PROCEDURE_ICONS>).map((id) => ({
+    id,
+    Icon: PROCEDURE_ICONS[id],
+    title: copy.app.procedures[id],
+    localName: country.procedures[id],
+    pct: progress[id],
+    state: badge[id],
+    badge: copy.app.badges[badge[id]],
+  }));
+}
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 150);
-    return () => clearTimeout(t);
-  }, []);
+/** Countries that are not open yet are always labelled as a preview. */
+export function useCountryBadge() {
+  const copy = useEurope();
+  const { country } = useShowcaseCountry();
+  return country.status === "live" ? copy.app.live : copy.app.preview;
+}
 
-  const badgeStyles = {
-    done: "text-white bg-black border-black",
-    progress: "text-zinc-900 bg-zinc-100 border-zinc-300 font-bold",
-    pending: "text-zinc-500 bg-zinc-50 border-zinc-200",
-  };
-
-  const iconMap: Record<string, React.ReactNode> = {
-    nie: <FileText className="w-3.5 h-3.5 text-black" />,
-    seg_social: <Layers className="w-3.5 h-3.5 text-black" />,
-    padron: <MapPin className="w-3.5 h-3.5 text-black" />,
-    hacienda: <CreditCard className="w-3.5 h-3.5 text-black" />,
-    digital_cert: <Lock className="w-3.5 h-3.5 text-black" />,
-  };
-
+function ProcedureList() {
+  const { country } = useShowcaseCountry();
+  const procedures = useProcedures();
   return (
-    <div className="flex-1 flex flex-col justify-between h-full bg-zinc-50/40">
-      {/* Top Floating Nav Bar matching real Web App */}
-      {!hideNav && <WebFloatingNav activeTab="dashboard" />}
-
-      {/* Main Canvas */}
-      <div className="p-3.5 sm:p-4 flex flex-col justify-between gap-3 flex-1 overflow-y-auto scrollbar-none">
-        {/* Top 3-Metric Summary Row matching Web App DashboardScreen */}
-        <div className="grid grid-cols-3 gap-2 shrink-0">
-          {/* 1. Health Score */}
-          <div className="bg-white border border-zinc-200/80 p-2 rounded-xl flex items-center gap-2 shadow-2xs">
-            <div className="relative w-6 h-6 flex items-center justify-center shrink-0">
-              <svg className="w-full h-full -rotate-90" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9" className="stroke-zinc-200" strokeWidth="2.5" fill="transparent" />
-                <circle cx="12" cy="12" r="9" className="stroke-black" strokeWidth="2.5" fill="transparent" strokeDasharray="56.54" strokeDashoffset="11.3" strokeLinecap="round" />
-              </svg>
-              <span className="absolute text-[6.5px] font-mono font-bold text-black">80%</span>
-            </div>
-            <div className="min-w-0">
-              <span className="text-[6.5px] font-mono uppercase text-zinc-400 block font-bold leading-none">Health Score</span>
-              <p className="text-[8.5px] font-syne font-bold text-black leading-tight mt-0.5">Spanish Route Active</p>
-            </div>
+    <div className="flex flex-col gap-1.5">
+      {procedures.map((d, i) => (
+        <div
+          key={d.id}
+          className={`flex items-center gap-2 rounded-xl border bg-white px-2.5 py-2 shadow-2xs ${
+            d.state === "active" ? "border-black" : "border-zinc-200/80"
+          }`}
+        >
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-zinc-100">
+            <d.Icon className="h-3.5 w-3.5 text-black" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-syne text-[10px] leading-tight font-bold text-black">{d.title}</p>
+            <Swap id={country.code} delay={i * 40} className="truncate text-[9px] text-zinc-500">
+              {d.localName}
+            </Swap>
           </div>
-
-          {/* 2. Documents */}
-          <div className="bg-white border border-zinc-200/80 p-2 rounded-xl flex items-center gap-2 shadow-2xs">
-            <div className="w-6 h-6 rounded-lg bg-zinc-100 flex items-center justify-center shrink-0 border border-zinc-200/60">
-              <FileText className="w-3 h-3 text-black" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[6.5px] font-mono uppercase text-zinc-400 block font-bold leading-none">Documents</span>
-              <p className="text-[8.5px] font-syne font-bold text-black leading-tight mt-0.5">4 of 5 in Vault</p>
-            </div>
-          </div>
-
-          {/* 3. Next Target */}
-          <div className="bg-white border border-zinc-200/80 p-2 rounded-xl flex items-center gap-2 shadow-2xs">
-            <div className="w-6 h-6 rounded-lg bg-zinc-100 flex items-center justify-center shrink-0 border border-zinc-200/60">
-              <Clock className="w-3 h-3 text-black" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[6.5px] font-mono uppercase text-zinc-400 block font-bold leading-none">Next Target</span>
-              <p className="text-[8.5px] font-syne font-bold text-black leading-tight mt-0.5 truncate">in 52d · Renewal</p>
-            </div>
-          </div>
+          <span
+            className={`shrink-0 rounded px-1.5 py-0.5 text-[8px] font-semibold whitespace-nowrap ${
+              d.state === "done" ? "bg-black text-white" : d.state === "active" ? "bg-zinc-200 text-black" : "bg-zinc-100 text-zinc-500"
+            }`}
+          >
+            {d.badge}
+          </span>
         </div>
-
-        {/* Case Reasoning & Verification Engine Banner */}
-        <div className="bg-white border border-zinc-200/80 text-black p-2 sm:p-2.5 rounded-xl flex items-start gap-2 shadow-2xs shrink-0">
-          <div className="w-5 h-5 rounded-lg bg-zinc-100 flex items-center justify-center text-black shrink-0 mt-0.5 border border-zinc-200">
-            <Sparkles className="w-3 h-3 text-black animate-pulse" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[7.5px] uppercase tracking-wider text-zinc-700 font-bold flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Case Reasoning &amp; Verification Engine
-              </span>
-              <span className="font-mono text-[6.5px] bg-zinc-100 text-zinc-700 border border-zinc-200 px-1.5 py-0.5 rounded font-semibold">
-                99.8% BOE Match
-              </span>
-            </div>
-            <p className="text-[8px] text-zinc-600 mt-0.5 leading-snug font-sans">
-              &ldquo;Matched Spanish Student Route for Barcelona. Form EX-15 &amp; Model 790-012 pre-filled with calculated €12.24 fee. 4 dependencies verified.&rdquo;
-            </p>
-          </div>
-        </div>
-
-        {/* 2-Column Grid */}
-        <div className="how-dashboard-grid grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1">
-          {/* Left Column: Active Procedures Pipeline (7 cols) */}
-          <div className="sm:col-span-7 flex flex-col gap-1.5">
-            <div className="flex items-center justify-between px-0.5 shrink-0">
-              <span className="font-mono text-[8px] uppercase tracking-wider text-zinc-400 font-bold">Active Procedures</span>
-              <span className="font-mono text-[7.5px] text-zinc-400">5 Tracked</span>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              {docs.map((d, i) => {
-                const pct = Math.round((d.doneCount / d.totalCount) * 100);
-                const isActive = d.badgeType === "progress";
-                return (
-                  <div
-                    key={i}
-                    className={`bg-white border rounded-xl p-2 transition-all ease-out ${
-                      isActive ? "border-black shadow-xs ring-1 ring-black/5" : "border-zinc-200/80 shadow-2xs"
-                    }`}
-                    style={{
-                      opacity: mounted ? 1 : 0,
-                      transform: !mounted ? "translateY(8px)" : i === pressedIndex ? "scale(0.97)" : "translateY(0)",
-                      transitionDuration: "400ms",
-                      transitionDelay: `${i * 50}ms`,
-                    }}
-                  >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <div className="flex items-center gap-2 min-w-0 flex-1">
-                        <div className="w-5 h-5 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center flex-shrink-0">
-                          {iconMap[d.iconType]}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[9px] font-extrabold font-syne leading-tight text-black truncate">{d.title}</p>
-                          <p className="text-[7px] font-mono text-zinc-400 truncate">{d.subtitle}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {/* Process Circle Gauge */}
-                        <div className="relative w-5 h-5 flex items-center justify-center shrink-0">
-                          <svg className="w-full h-full -rotate-90" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9" className="stroke-zinc-200" strokeWidth="2.5" fill="transparent" />
-                            <circle
-                              cx="12"
-                              cy="12"
-                              r="9"
-                              className="stroke-black"
-                              strokeWidth="2.5"
-                              fill="transparent"
-                              strokeDasharray="56.54"
-                              strokeDashoffset={56.54 - (56.54 * (mounted ? pct : 0)) / 100}
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                          <span className="absolute text-[5px] font-mono font-bold text-black">{pct}%</span>
-                        </div>
-                        <span className={`text-[6.5px] font-mono border px-1.5 py-0.5 rounded font-bold uppercase tracking-wider whitespace-nowrap flex-shrink-0 ${badgeStyles[d.badgeType]}`}>
-                          {d.badgeText}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Column: Hero "What You Should Do This Week" Card (5 cols) */}
-          <div className="sm:col-span-5 flex flex-col justify-between gap-1.5">
-            <div className="flex items-center justify-between px-0.5">
-              <span className="font-mono text-[8px] uppercase tracking-wider text-black font-bold flex items-center gap-1">
-                <Sparkles className="w-2.5 h-2.5 text-black" /> Action Priority
-              </span>
-              <span className="font-mono text-[7.5px] bg-zinc-100 border border-zinc-200 text-black px-1.5 py-0.2 rounded font-bold">52d Left</span>
-            </div>
-
-            <div className="bg-white border border-black rounded-xl p-2.5 shadow-xs flex flex-col justify-between flex-1 gap-2">
-              <div>
-                <div className="flex items-center gap-1 text-[7px] font-mono text-zinc-400 uppercase tracking-wider font-bold">
-                  <span>What You Should Do This Week</span>
-                </div>
-                <h4 className="font-syne font-extrabold text-[10.5px] text-black leading-tight mt-0.5">
-                  Student Stay Renewal
-                </h4>
-                <p className="text-[7.5px] text-zinc-500 mt-1 leading-snug">
-                  Official form EX-15 prepared with fee (€12.24) pre-calculated. Ready for submission.
-                </p>
-              </div>
-
-              {/* Document chips */}
-              <div className="flex flex-wrap gap-1 border-t border-zinc-100 pt-1.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 font-mono text-[6.5px] font-bold text-black">
-                  <Check className="w-2 h-2 text-black" /> Valid Passport
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 font-mono text-[6.5px] font-bold text-black">
-                  <Check className="w-2 h-2 text-black" /> Enrolment
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white border border-zinc-300 px-1.5 py-0.5 font-mono text-[6.5px] font-medium text-zinc-600">
-                  Form EX-15
-                </span>
-              </div>
-
-              <div className="w-full py-1.5 bg-black text-white rounded-lg font-mono font-bold text-[8px] uppercase tracking-wider flex items-center justify-center gap-1 shadow-xs cursor-pointer hover:bg-zinc-800 transition-colors">
-                Review Action Packet <ChevronRight className="w-2.5 h-2.5 text-white" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Command Bar Prompt Input */}
-        <div className="bg-white border border-zinc-200 px-3 py-1.5 rounded-xl flex items-center justify-between gap-2 shadow-2xs shrink-0">
-          <div className="flex items-center gap-2 min-w-0 flex-1 text-zinc-400">
-            <Sparkles className="w-3 h-3 text-black shrink-0" />
-            <span className="font-mono text-[7.5px] text-zinc-500 truncate">Ask Paprs anything or drop official PDFs to auto-index...</span>
-          </div>
-          <div className="flex items-center gap-1 shrink-0 font-mono text-[7px] text-zinc-500 bg-zinc-100 border border-zinc-200 px-1.5 py-0.2 rounded">
-            <span>⌘K</span>
-          </div>
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
 
-export const RelocationHubView = HeroDashboardView;
+export const CommandBar = memo(function CommandBar() {
+  const copy = useEurope();
+  return (
+    <div className="flex shrink-0 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-2 shadow-2xs">
+      <Sparkles className="h-3 w-3 shrink-0 text-black" />
+      <span className="truncate text-[9px] text-zinc-500">{copy.app.ask}</span>
+    </div>
+  );
+});
 
-export type ActionPlanId = "nie" | "nuss";
-
-type PlanStatus = "done" | "active" | "pending";
-
-const PLAN_DETAILS: Record<
-  ActionPlanId,
-  {
-    title: string;
-    stepLabel: string;
-    meta: Array<{ icon: React.ReactNode; label: string }>;
-    steps: Array<{ title: string; sublabel: string; status: PlanStatus; chips?: string[] }>;
-    cta: string;
-  }
-> = {
-  nuss: {
-    title: "Seguridad Social (NUSS) Application",
-    stepLabel: "Step 3 of 4 Ready",
-    meta: [
-      { icon: <Clock className="w-2 h-2" />, label: "~10 min" },
-      { icon: <CreditCard className="w-2 h-2" />, label: "Free" },
-      { icon: <Lock className="w-2 h-2" />, label: "Cl@ve" },
-    ],
-    steps: [
-      { title: "Verify identity & padrón record", sublabel: "Passport/NIE and Barcelona residency certificate matched", status: "done" },
-      { title: "Generate Modelo TA.1 application", sublabel: "Official TGSS affiliation form pre-filled with your details", status: "done" },
-      {
-        title: "Submit digital filing via Import@ss",
-        sublabel: "Tesorería General portal, sign in with Cl@ve or selfie verification",
-        status: "active",
-        chips: ["Modelo TA.1 PDF", "Padrón certificate", "Passport scan"],
-      },
-      { title: "Download official NUSS certificate", sublabel: "12-digit permanent social security number (NUSS/NAF) issued", status: "pending" },
-    ],
-    cta: "Submit via Import@ss",
-  },
-  nie: {
-    title: "NIE Certificate Route (EX-15)",
-    stepLabel: "Step 3 of 4 Ready",
-    meta: [
-      { icon: <Clock className="w-2 h-2" />, label: "In person" },
-      { icon: <CreditCard className="w-2 h-2" />, label: "€12.24 fee" },
-      { icon: <MapPin className="w-2 h-2" />, label: "Barcelona" },
-    ],
-    steps: [
-      { title: "Generate Tax Model 790-012", sublabel: "Official PDF with pre-calculated fee (€12.24)", status: "done" },
-      { title: "Pay €12.24 tax fee", sublabel: "At any ATM / bank, payment proof verified", status: "done" },
-      {
-        title: "Present EX-15 form in person",
-        sublabel: "Carrer de Múrcia 36, Barcelona (confirmed)",
-        status: "active",
-        chips: ["EX-15 PDF", "Fee receipt", "Passport"],
-      },
-      { title: "Pick up your NIE certificate", sublabel: "After office processing, in-person collection", status: "pending" },
-    ],
-    cta: "View Action Packet",
-  },
-};
-
-export function ActionPlanDetailView({
-  plan = "nuss",
-  hideNav = false,
-}: {
-  plan?: ActionPlanId;
-  hideNav?: boolean;
-}) {
-  const details = PLAN_DETAILS[plan];
-
-  // Everything Paprs detected for this user's case (left column)
-  const detected: Array<{
-    title: string;
-    subtitle: string;
-    badge: string;
-    icon: React.ReactNode;
-    done: number;
-    total: number;
-    id?: ActionPlanId;
-  }> = [
-    { title: "NIE Certificate", subtitle: "Ministerio del Interior", badge: "In progress", icon: <FileText className="w-3 h-3 text-black" />, done: 2, total: 4, id: "nie" },
-    { title: "Social Security (NUSS)", subtitle: "Tesorería General (TGSS)", badge: "Next", icon: <Layers className="w-3 h-3 text-black" />, done: 2, total: 4, id: "nuss" },
-    { title: "Empadronamiento", subtitle: "Ajuntament de Barcelona", badge: "Done", icon: <MapPin className="w-3 h-3 text-black" />, done: 4, total: 4 },
-    { title: "Modelo 030 / Tax ID", subtitle: "Agencia Tributaria", badge: "Queued", icon: <CreditCard className="w-3 h-3 text-black" />, done: 0, total: 3 },
-    { title: "Certificado Digital", subtitle: "FNMT", badge: "Queued", icon: <Lock className="w-3 h-3 text-black" />, done: 0, total: 2 },
-  ];
+/** Hero preview: the whole move in one country, on one screen. */
+export const HeroDashboardView = memo(function HeroDashboardView() {
+  const copy = useEurope();
+  const { country } = useShowcaseCountry();
+  const time = copy.pain.clocks.time[country.code];
 
   return (
-    <div className="flex-1 flex flex-col justify-between h-full bg-zinc-50/40">
-      {/* Top Floating Nav Bar matching real Web App */}
-      {!hideNav && <WebFloatingNav activeTab="todo" />}
-
-      {/* Main Canvas */}
-      <div className="p-3.5 sm:p-4 flex flex-col gap-3 flex-1 min-h-0 overflow-y-auto scrollbar-none">
-        {/* 2-Column Grid */}
-        <div className="how-dashboard-grid grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1 min-h-0">
-          {/* Left: Everything Paprs detected (5 cols) */}
-          <div className="how-dashboard-grid-secondary sm:col-span-5 flex flex-col gap-1.5 min-h-0">
-            <div className="flex items-center justify-between px-0.5 shrink-0">
-              <span className="font-mono text-[8px] uppercase tracking-wider text-zinc-400 font-bold flex items-center gap-1">
-                <Sparkles className="w-2.5 h-2.5 text-black" /> Action Plans
+    <div className="flex h-full flex-1 flex-col bg-zinc-50/40">
+      <WebFloatingNav activeTab="dashboard" />
+      <div className="flex min-h-0 flex-1 flex-col gap-3 p-4">
+        <div className="grid shrink-0 grid-cols-3 gap-2">
+          {[
+            { icon: MapPin, label: copy.app.route, value: `${copy.names[country.code]} · ${country.city}` },
+            { icon: FileText, label: copy.app.documents, value: copy.app.documentsValue },
+            { icon: Clock, label: copy.app.firstDeadline, value: time.value },
+          ].map(({ icon: Icon, label, value }) => (
+            <div key={label} className="flex min-w-0 items-center gap-2 rounded-xl border border-zinc-200/80 bg-white p-2 shadow-2xs">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-zinc-100">
+                <Icon className="h-3 w-3 text-black" />
               </span>
+              <div className="min-w-0">
+                <span className="block text-[8px] text-zinc-500 first-letter:uppercase">{label}</span>
+                <Swap id={value} className="truncate font-syne text-[10px] font-bold text-black">
+                  {value}
+                </Swap>
+              </div>
             </div>
+          ))}
+        </div>
 
-            <div className="flex flex-col gap-1.5">
-              {detected.map((d) => {
-                const pct = Math.round((d.done / d.total) * 100);
-                const isSelected = d.id === plan;
-                return (
-                  <div
-                    key={d.title}
-                    className={`rounded-xl px-2.5 py-3 flex items-center gap-2 border transition-all ${
-                      isSelected
-                        ? "bg-white border-black shadow-xs ring-1 ring-black/5"
-                        : "bg-white border-zinc-200/80 shadow-2xs"
-                    }`}
-                  >
-                    <div
-                      className={`w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 ${
-                        "bg-zinc-100 border-zinc-200"
-                      }`}
-                    >
-                      {d.icon}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className={`text-[8.5px] font-extrabold font-syne leading-tight truncate text-black`}>
-                        {d.title}
-                      </p>
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        <div className={`h-[3px] flex-1 rounded-full overflow-hidden bg-zinc-200`}>
-                          <div className={`h-full rounded-full bg-black`} style={{ width: `${pct}%` }} />
-                        </div>
-                        <span className={`text-[6px] font-mono shrink-0 text-zinc-400`}>
-                          {d.done}/{d.total}
-                        </span>
-                      </div>
-                    </div>
-                    <span
-                      className={`text-[6px] font-mono border px-1.5 py-0.5 rounded font-bold uppercase tracking-wider whitespace-nowrap shrink-0 ${
-                        isSelected
-                          ? "bg-black text-white border-black"
-                          : d.badge === "Done"
-                          ? "bg-black text-white border-black"
-                          : d.badge === "In progress"
-                          ? "bg-zinc-100 text-zinc-900 border-zinc-300"
-                          : "bg-zinc-50 text-zinc-500 border-zinc-200"
-                      }`}
-                    >
-                      {d.badge}
+        <div className="grid min-h-0 flex-1 grid-cols-12 gap-3">
+          <div className="col-span-7 flex flex-col gap-1.5">
+            <span className="text-[9px] font-semibold text-zinc-500">{copy.app.actionPlans}</span>
+            <ProcedureList />
+          </div>
+          <div className="col-span-5 flex flex-col gap-1.5">
+            <span className="text-[9px] font-semibold text-black">{copy.app.thisWeek}</span>
+            <div className="flex flex-1 flex-col justify-between rounded-xl border border-black bg-white p-3 shadow-xs">
+              <Swap id={country.code}>
+                <span className="block font-syne text-[14px] leading-tight font-extrabold text-black">{country.route.name}</span>
+                <span className="mt-0.5 block text-[9px] text-zinc-500">{country.route.office}</span>
+                <span className="mt-3 block font-syne text-[22px] leading-none font-extrabold text-black">{time.value}</span>
+                <span className="mt-1 block text-[9px] leading-snug text-zinc-500">{time.from}</span>
+                <span className="mt-3 flex flex-wrap gap-1 border-t border-zinc-100 pt-2.5">
+                  {country.route.papers.map((paper) => (
+                    <span key={paper} className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-1.5 py-0.5 text-[8px] font-semibold text-black">
+                      <Check className="h-2 w-2" /> {paper}
                     </span>
-                    {isSelected && <ChevronRight className="w-2.5 h-2.5 text-black shrink-0 -ml-0.5" />}
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-auto flex items-center gap-1.5 px-0.5 font-mono text-[6.5px] text-zinc-400">
-              <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
-              Ordered by dependency · updates as you file
-            </div>
-          </div>
-
-          {/* Right: Step-by-step for the selected procedure (7 cols) */}
-          <div className="how-dashboard-grid-primary sm:col-span-7 flex flex-col gap-1.5 min-h-0">
-            {/* Spacer keeps the card aligned with the first row on the left */}
-            <div className="px-0.5 shrink-0 invisible font-mono text-[8px]" aria-hidden="true">.</div>
-
-            <div className="bg-white border border-black rounded-xl p-2.5 shadow-xs flex flex-col flex-1 gap-2 min-h-0">
-              <div className="shrink-0">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-syne font-extrabold text-[11.5px] text-black leading-tight">
-                    {details.title}
-                  </h3>
-                  <span className="font-mono text-[6.5px] bg-zinc-100 border border-zinc-200 text-black px-2 py-0.5 rounded-full font-bold uppercase whitespace-nowrap shrink-0">
-                    {details.stepLabel}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 mt-1 font-mono text-[6.5px] text-zinc-500">
-                  {details.meta.map((m) => (
-                    <span key={m.label} className="flex items-center gap-0.5">{m.icon} {m.label}</span>
                   ))}
-                </div>
-              </div>
-
-              {/* Vertical step timeline */}
-              <div className="flex flex-col border-t border-zinc-100 pt-2.5">
-                {details.steps.map((s, i) => (
-                  <div key={s.title} className={`flex items-start gap-2.5 relative min-h-[30px]`}>
-                    <div className="relative flex flex-col items-center flex-shrink-0 self-stretch">
-                      {s.status === "done" ? (
-                        <div className="w-3.5 h-3.5 rounded-full bg-black border border-black flex items-center justify-center z-10 mt-0.5">
-                          <Check className="w-2 h-2 text-white stroke-[2.5]" />
-                        </div>
-                      ) : s.status === "active" ? (
-                        <div className="w-3.5 h-3.5 rounded-full bg-zinc-100 border border-black flex items-center justify-center z-10 mt-0.5 ring-2 ring-black/10">
-                          <Clock className="w-2 h-2 text-black" />
-                        </div>
-                      ) : (
-                        <div className="w-3.5 h-3.5 rounded-full bg-zinc-50 border border-zinc-300 flex items-center justify-center z-10 mt-0.5">
-                          <div className="w-1 h-1 rounded-full bg-zinc-400" />
-                        </div>
-                      )}
-                      {i < details.steps.length - 1 && (
-                        <div className={`w-[1.5px] flex-1 my-0.5 ${s.status === "done" ? "bg-black" : "bg-zinc-200"}`} />
-                      )}
-                    </div>
-
-                    <div className="flex-1 min-w-0 pb-5">
-                      <p className={`text-[9px] font-bold leading-tight ${s.status === "done" ? "text-zinc-400 line-through decoration-black" : "text-black"}`}>
-                        {s.title}
-                      </p>
-                      <p className="text-[7px] text-zinc-500 font-mono mt-0.5 leading-snug">{s.sublabel}</p>
-
-                      {s.status === "active" && s.chips && (
-                        <>
-                          <div className="flex flex-wrap gap-1 mt-1.5">
-                            {s.chips.map((c) => (
-                              <span key={c} className="inline-flex items-center gap-1 rounded-full bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 font-mono text-[6.5px] font-bold text-black">
-                                <Check className="w-2 h-2 text-black" /> {c}
-                              </span>
-                            ))}
-                          </div>
-                          <div className="mt-2 w-full py-1.5 bg-white text-black border border-black rounded-lg font-mono font-bold text-[8px] uppercase tracking-wider flex items-center justify-center gap-1 shadow-xs cursor-pointer hover:bg-zinc-100 transition-colors">
-                            {details.cta} <ChevronRight className="w-2.5 h-2.5 text-black" />
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                </span>
+              </Swap>
+              <p className="mt-2 text-[9px] leading-snug text-zinc-600">{copy.app.youSubmit}</p>
             </div>
           </div>
         </div>
-
-        {/* Command Bar */}
-        <div className="bg-white border border-zinc-200 px-3 py-1.5 rounded-xl flex items-center justify-between gap-2 shadow-2xs shrink-0">
-          <div className="flex items-center gap-2 min-w-0 flex-1 text-zinc-400">
-            <Sparkles className="w-3 h-3 text-black shrink-0" />
-            <span className="font-mono text-[7.5px] text-zinc-500 truncate">Ask Paprs anything or drop official PDFs to auto-index...</span>
-          </div>
-          <div className="flex items-center gap-1 shrink-0 font-mono text-[7px] text-zinc-500 bg-zinc-100 border border-zinc-200 px-1.5 py-0.2 rounded">
-            <span>⌘K</span>
-          </div>
-        </div>
+        <CommandBar />
       </div>
     </div>
   );
-}
+});
 
-export function SeguridadSocialRouteView() {
-  return <ActionPlanDetailView plan="nuss" />;
-}
+/** How it works, screen 0: one procedure as an ordered list of steps. */
+export const CountryRouteView = memo(function CountryRouteView() {
+  const copy = useEurope();
+  const { country } = useShowcaseCountry();
+  const { route } = country;
+  const time = copy.pain.clocks.time[country.code];
+  const t = copy.app.steps;
+  const steps = [
+    { title: t.collect, sub: route.papers.join(" · "), status: "done" },
+    { title: t.check, sub: t.checkSub, status: "done" },
+    { title: `${t.go} ${route.office}`, sub: `${time.value} ${time.from}`, status: "active" },
+    { title: t.keep, sub: `${route.result} · ${t.keepSub}`, status: "pending" },
+  ];
 
-export function NieCertificateRouteView() {
-  return <ActionPlanDetailView plan="nie" />;
-}
-
-export const NieRouteView = NieCertificateRouteView;
-
-// Re-export Onboarding WebView
-export { OnboardingWebView } from "./OnboardingWebView";
-
-export function PaprsWebDashboard({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <BrowserPlaceholder className={className} style={style}>
+    <div className="flex h-full flex-1 flex-col bg-zinc-50/40">
+      <WebFloatingNav activeTab="todo" />
+      <div className="flex min-h-0 flex-1 flex-col gap-3 p-3.5 sm:p-4">
+        <div className="how-dashboard-grid grid min-h-0 flex-1 grid-cols-12 gap-3">
+          <div className="how-dashboard-grid-secondary col-span-5 flex min-h-0 flex-col gap-1.5">
+            <span className="text-[9px] font-semibold text-zinc-500">{copy.app.actionPlans}</span>
+            <ProcedureList />
+            <span className="mt-auto text-[8px] text-zinc-500">{copy.app.ordered}</span>
+          </div>
+
+          <div className="how-dashboard-grid-primary col-span-7 flex min-h-0 flex-col gap-1.5">
+            <span className="text-[9px] font-semibold text-zinc-500">
+              {copy.names[country.code]} · {country.city}
+            </span>
+            <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-black bg-white p-3.5 shadow-xs">
+              <Swap id={country.code}>
+                <span className="block border-b border-zinc-100 pb-2.5 font-syne text-[15px] leading-tight font-extrabold text-black">
+                  {route.name}
+                </span>
+                <span className="mt-3 flex flex-col">
+                  {steps.map((s, i) => (
+                    <span key={i} className="flex gap-2.5">
+                      <span className="flex flex-col items-center self-stretch">
+                        <span
+                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                            s.status === "done"
+                              ? "border-black bg-black"
+                              : s.status === "active"
+                              ? "border-black bg-white ring-2 ring-black/10"
+                              : "border-zinc-300 bg-zinc-50"
+                          }`}
+                        >
+                          {s.status === "done" && <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />}
+                          {s.status === "active" && <span className="h-1.5 w-1.5 rounded-full bg-black" />}
+                        </span>
+                        {i < steps.length - 1 && (
+                          <span className={`my-0.5 w-[1.5px] flex-1 ${s.status === "done" ? "bg-black" : "bg-zinc-200"}`} />
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1 pb-4">
+                        <span className={`block text-[11px] leading-tight font-bold ${s.status === "done" ? "text-zinc-500" : "text-black"}`}>
+                          {s.title}
+                        </span>
+                        <span className="mt-0.5 block text-[9px] leading-snug text-zinc-500">{s.sub}</span>
+                        {s.status === "active" && (
+                          <span className="mt-2 flex items-center justify-center gap-1 rounded-lg border border-black py-1.5 text-[9px] font-semibold text-black">
+                            {copy.app.openOfficial} <ChevronRight className="h-2.5 w-2.5" />
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                  ))}
+                </span>
+              </Swap>
+              <p className="mt-auto border-t border-zinc-100 pt-2 text-[9px] leading-snug text-zinc-600">{copy.app.summary}</p>
+            </div>
+          </div>
+        </div>
+        <CommandBar />
+      </div>
+    </div>
+  );
+});
+
+export const PaprsWebDashboard = memo(function PaprsWebDashboard({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  const badge = useCountryBadge();
+  return (
+    <BrowserPlaceholder className={className} style={style} badgeText={badge}>
       <HeroDashboardView />
     </BrowserPlaceholder>
   );
-}
-
-export function PaprsWebDashboardCard({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  return (
-    <BrowserPlaceholder className={className} style={style}>
-      <SeguridadSocialRouteView />
-    </BrowserPlaceholder>
-  );
-}
-
-export function PaprsOnboardingCard({ className, style, s1p }: { className?: string; style?: React.CSSProperties; s1p?: number }) {
-  return (
-    <BrowserPlaceholder url="app.paprs.app/onboarding" className={className} style={style}>
-      <OnboardingWebView s1p={s1p} />
-    </BrowserPlaceholder>
-  );
-}
-
-export const PaprsDetailPhoneScreen = PaprsWebDashboardCard;
+});
