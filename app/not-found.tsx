@@ -7,10 +7,9 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { href: "/", label: "Home: step-by-step help with Spanish bureaucracy" },
-  { href: "/calculator", label: "Salary & income tax calculator" },
+  { href: "/", label: "Home: moving country in Europe, step by step" },
   { href: "/#how-it-works", label: "How Paprs works" },
-  { href: "/#faq", label: "Spanish bureaucracy FAQ" },
+  { href: "/#faq", label: "FAQ" },
   { href: "/career", label: "Careers" },
 ];
 

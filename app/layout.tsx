@@ -24,11 +24,11 @@ if (process.env.NEXT_PUBLIC_BING_VERIFICATION) {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Paprs — Spanish Bureaucracy Navigator | NIE, TIE, Padrón & Autónomo",
+    default: "Paprs — Moving Country in Europe, Step by Step | Spain Live, Germany Next",
     template: "%s | Paprs",
   },
   description:
-    "Navigate Spanish bureaucracy with confidence. Get your NIE, TIE residency card, empadronamiento, autónomo taxes, and digital nomad visas sorted with verified, step-by-step interactive guidance.",
+    "Step-by-step guidance for the paperwork of moving country. Live in Spain for NIE, TIE, padrón and autónomo. Germany, Switzerland, France, Austria and the Netherlands are in progress.",
   applicationName: "Paprs",
   authors: [{ name: "Paprs Team", url: siteUrl }],
   creator: "Paprs",
@@ -55,16 +55,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Paprs — Spanish Bureaucracy Navigator | NIE, TIE, Padrón & Autónomo",
+    title: "Paprs — Moving Country in Europe, Step by Step | Spain Live, Germany Next",
     description:
-      "Eliminate Spanish paperwork chaos. Get your NIE, TIE, empadronamiento, digital nomad visa, and autónomo taxes sorted step by step.",
+      "Which papers, in what order, by when. Live in Spain. Germany is next, then Switzerland, France, Austria and the Netherlands.",
     siteName: "Paprs",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Paprs — Spanish Bureaucracy Navigator | NIE, TIE, Padrón & Autónomo",
+    title: "Paprs — Moving Country in Europe, Step by Step | Spain Live, Germany Next",
     description:
-      "Navigate Spanish bureaucracy with confidence. NIE, TIE, padrón, taxes and more — plain language, step by step.",
+      "Which papers, in what order, by when. Live in Spain. Germany is next.",
     creator: "@paprsapp",
   },
   robots: {
@@ -92,7 +92,7 @@ const jsonLd = {
       url: siteUrl,
       name: "Paprs",
       description:
-        "Step-by-step guide to Spanish bureaucracy, residency, NIE, TIE, empadronamiento, and autónomo taxes.",
+        "Step-by-step guide to the paperwork of moving country in Europe. Live in Spain; more countries in progress.",
       inLanguage: "en",
       publisher: { "@id": `${siteUrl}/#organization` },
     },
@@ -107,7 +107,7 @@ const jsonLd = {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: "support@paprs.app",
-        availableLanguage: ["English", "Spanish", "Catalan"],
+        availableLanguage: ["English", "Spanish", "Catalan", "French", "German", "Dutch"],
       },
     },
     {
@@ -124,7 +124,7 @@ const jsonLd = {
       },
       publisher: { "@id": `${siteUrl}/#organization` },
       description:
-        "Step-by-step guidance platform for Spanish bureaucracy, NIE/TIE residency cards, empadronamiento, and autónomo taxes.",
+        "Step-by-step guidance for relocation paperwork. Available for Spain: NIE/TIE, empadronamiento and autónomo taxes. More European countries in progress.",
     },
   ],
 };

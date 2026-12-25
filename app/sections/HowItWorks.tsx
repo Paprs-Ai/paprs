@@ -1,13 +1,12 @@
 "use client";
 
-import { BrowserPlaceholder, SeguridadSocialRouteView, WebFloatingNav } from "@/app/components/BrowserWindow";
+import { BrowserPlaceholder, CountryRouteView, WebFloatingNav, useCountryBadge } from "@/app/components/BrowserWindow";
 import { BuildingRouteView } from "@/app/components/BuildingRouteView";
 import { OnboardingWebView } from "@/app/components/OnboardingWebView";
 import { OverviewDashboardView } from "@/app/components/OverviewDashboardView";
 import { VaultUploadDemo } from "@/app/components/VaultUploadDemo";
-import { Bot, Calendar, FileText, FolderLock, Sparkles } from "lucide-react";
+import { Calendar, FileText, FolderLock, Sparkles } from "lucide-react";
 import React from "react";
-import DocumentCard from "../components/DocumentCard";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -30,7 +29,10 @@ function getSteppedTranslatePercent(progress: number, slideCount: number, holdFr
 
   if (p <= holdEnd) return bandIndex * step;
   const t = (p - holdEnd) / (bandEnd - holdEnd);
-  return (bandIndex + Math.min(1, t)) * step;
+  // Ease each handoff so it settles instead of stopping dead.
+  const c = Math.min(1, t);
+  const eased = c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+  return (bandIndex + eased) * step;
 }
 
 // ─── Slide dot indicator (monochrome variant) ──────────────────────────────────
@@ -53,7 +55,8 @@ function SlideDots({ total, active }: { total: number; active: number }) {
 
 export default function HowItWorks() {
   const { dict } = useLanguage();
-  const { ref, progress: rawProgress } = useScrollProgress();
+  const countryBadge = useCountryBadge();
+  const { ref, progress: rawProgress, reduced } = useScrollProgress();
   // Scroll is not shared evenly: "Tell Paprs once" (onboarding, then the thinking
   // wheel) and the vault walkthrough are scroll-driven and get the most room.
   // [raw scroll, slide progress] anchors, one slide per 0.25 of progress.
@@ -84,7 +87,10 @@ export default function HowItWorks() {
   const s3p = slideProgress(3);
 
   const activeSlide = Math.min(SLIDE_COUNT - 1, Math.floor(progress * SLIDE_COUNT));
-  const translatePercent = getSteppedTranslatePercent(progress, SLIDE_COUNT, HOW_HOLD_FRACTION);
+  const step = 100 / SLIDE_COUNT;
+  const slide = getSteppedTranslatePercent(progress, SLIDE_COUNT, HOW_HOLD_FRACTION);
+  // Reduced motion: cut between slides instead of sliding.
+  const translatePercent = reduced ? Math.round(slide / step) * step : slide;
 
   // Onboarding questions finish in the first half of slide 1; the second half
   // shows the route being built.
@@ -110,7 +116,7 @@ export default function HowItWorks() {
     }
     return activeSlide >= 3 ? 4 : 1;
   };
-  const getPhoneTranslateX = () => -getScreenPosition() * PHONE_STEP;
+  const getPhoneTranslateX = () => -(reduced ? Math.round(getScreenPosition()) : getScreenPosition()) * PHONE_STEP;
 
   const phoneVisibilityOpacity = interp(progress, 0, 0.02, 0, 1);
 
@@ -264,7 +270,7 @@ export default function HowItWorks() {
                 {/* Desktop Web Dashboard Window using Reusable BrowserPlaceholder */}
                 <BrowserPlaceholder
                   url={getBrowserUrl()}
-                  badgeText="Live"
+                  badgeText={countryBadge}
                   shadow="shadow-[0_24px_60px_-15px_rgba(0,0,0,0.14)]"
                   headerContent={
                     activeSlide >= 2 ? (
@@ -283,7 +289,7 @@ export default function HowItWorks() {
                     >
                         {/* SCREEN 0: Route detail view (mirrors slide 0's copy) */}
                         <div className="how-dashboard-canvas w-[20%] h-full flex-shrink-0 flex flex-col bg-white relative overflow-hidden">
-                          <SeguridadSocialRouteView />
+                          <CountryRouteView />
                         </div>
 
                         {/* SCREEN 1: Onboarding Questions (Authentic Web App Experience) */}
@@ -293,7 +299,7 @@ export default function HowItWorks() {
 
                         {/* SCREEN 2: Building your route — orb states follow the scroll */}
                         <div className="w-[20%] h-full flex-shrink-0 flex flex-col relative overflow-hidden">
-                          <BuildingRouteView progress={clamp01((s1p - 0.42) / 0.34)} />
+                          <BuildingRouteView progress={clamp01((s1p - 0.42) / 0.34)} live={Math.abs(getScreenPosition() - 2) < 1} />
                         </div>
 
                         {/* SCREEN 3: Overview — urgent action, plans, suggestion, command bar */}

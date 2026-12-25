@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import DocumentCard from "./DocumentCard";
+import type { CountryCode } from "../data/countries";
 
 interface CardConfig {
-  type: "nie" | "seg_social" | "padron" | "hacienda";
+  country: CountryCode;
   baseX: number; // in vw
   baseY: number; // in vh
   baseR: number; // in deg
@@ -14,12 +15,12 @@ interface CardConfig {
 }
 
 const CARDS: CardConfig[] = [
-  { type: "nie",        baseX: -28, baseY: -10, baseR: -8,  stagger: 0.00, rotFlex: -2.0, z: 6 },
-  { type: "padron",     baseX: -22, baseY:   9, baseR:  6,  stagger: 0.05, rotFlex:  2.5, z: 5 },
-  { type: "seg_social", baseX: -30, baseY:   1, baseR: -13, stagger: 0.09, rotFlex: -3.0, z: 4 },
-  { type: "hacienda",   baseX: -18, baseY:  -7, baseR:  11, stagger: 0.04, rotFlex:  2.0, z: 3 },
-  { type: "nie",        baseX: -25, baseY:  -4, baseR:  -5, stagger: 0.08, rotFlex: -1.5, z: 2 },
-  { type: "seg_social", baseX: -21, baseY:   5, baseR:   3, stagger: 0.06, rotFlex:  1.5, z: 1 },
+  { country: "ES", baseX: -28, baseY: -10, baseR: -8,  stagger: 0.00, rotFlex: -2.0, z: 6 },
+  { country: "FR", baseX: -22, baseY:   9, baseR:  6,  stagger: 0.05, rotFlex:  2.5, z: 5 },
+  { country: "DE", baseX: -30, baseY:   1, baseR: -13, stagger: 0.09, rotFlex: -3.0, z: 4 },
+  { country: "AT", baseX: -18, baseY:  -7, baseR:  11, stagger: 0.04, rotFlex:  2.0, z: 3 },
+  { country: "CH", baseX: -25, baseY:  -4, baseR:  -5, stagger: 0.08, rotFlex: -1.5, z: 2 },
+  { country: "NL", baseX: -21, baseY:   5, baseR:   3, stagger: 0.06, rotFlex:  1.5, z: 1 },
 ];
 
 function easeInOutCubic(t: number): number {
@@ -230,8 +231,7 @@ export default function DocumentPileBridge() {
             }}
           >
             <DocumentCard
-              type={card.type}
-              status="chaos"
+              country={card.country}
               shadow={idx === 0 ? "shadow-2xl" : idx === 1 ? "shadow-xl" : "shadow-lg"}
             />
           </div>

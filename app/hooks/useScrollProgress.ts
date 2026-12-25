@@ -5,17 +5,16 @@ import { useEffect, useRef, useState } from "react";
 export function useScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    // Check if browser supports prefers-reduced-motion
+    // Progress still follows the scroll when motion is reduced; callers use
+    // `reduced` to cut between scenes instead of sliding, so no scene is lost.
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) {
-      window.requestAnimationFrame(() => setProgress(1));
-      return;
-    }
+    window.requestAnimationFrame(() => setReduced(mediaQuery.matches));
 
     let ticking = false;
 
@@ -68,5 +67,5 @@ export function useScrollProgress() {
     };
   }, []);
 
-  return { ref, progress };
+  return { ref, progress, reduced };
 }

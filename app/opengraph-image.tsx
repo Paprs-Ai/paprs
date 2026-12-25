@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Paprs — Your step-by-step guide to life in Spain";
+export const alt = "Paprs — Moving country, step by step";
 export const size = {
   width: 1200,
   height: 630,
@@ -64,7 +64,7 @@ export default async function Image() {
               color: "#a1a1aa",
             }}
           >
-            Spain Relocation & Bureaucracy
+            Live in Spain · Germany next
           </div>
         </div>
 
@@ -86,7 +86,7 @@ export default async function Image() {
               color: "#fafafa",
             }}
           >
-            Your step-by-step guide to life in Spain.
+            Six countries. Six rulebooks. One clear next step.
           </div>
           <div
             style={{
@@ -96,7 +96,7 @@ export default async function Image() {
               maxWidth: "800px",
             }}
           >
-            Navigate Spanish bureaucracy with confidence. NIE, TIE, padrón, taxes, and residency — plain language, zero stress.
+            Which papers you need, in what order and by when.
           </div>
         </div>
 
@@ -109,10 +109,12 @@ export default async function Image() {
           }}
         >
           {[
-            "NIE & TIE Guidance",
-            "Empadronamiento",
-            "Autónomo Engine",
-            "Beckham Law & Visas",
+            "Spain",
+            "Germany",
+            "Switzerland",
+            "France",
+            "Austria",
+            "Netherlands",
           ].map((tag) => (
             <div
               key={tag}
