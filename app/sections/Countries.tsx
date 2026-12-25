@@ -32,6 +32,7 @@ export default function Countries() {
         <CountryMap selected={current} names={copy.names} hq={t.hq} onPass={setCurrent} />
         <div className="map-fade pointer-events-none absolute inset-0" />
       </div>
+      <div className="map-fade-section pointer-events-none absolute inset-0 hidden lg:block" />
 
       <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-4 py-16 sm:px-6 md:px-12 lg:py-24 lg:min-h-[max(100svh,720px)] lg:flex-row lg:items-center lg:justify-between lg:px-20 2xl:max-w-[1680px]">
         <div className="lg:w-[25%] xl:w-[31%]">
