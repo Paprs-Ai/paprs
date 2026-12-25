@@ -56,8 +56,8 @@ export default function Countries() {
                 <span className="text-2xl leading-none sm:text-3xl lg:text-2xl xl:text-3xl" aria-hidden="true">{flag(c.code)}</span>
                 <span className="font-syne text-lg leading-none font-extrabold text-black sm:text-xl lg:text-base xl:text-xl">{copy.names[c.code]}</span>
               </span>
-              <span className="flex items-center gap-1.5 shrink-0 rounded-full bg-black px-3 py-1.5 text-white lg:px-2 xl:px-3 shadow-sm">
-                <span className="block h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+              <span className="live-badge relative flex items-center gap-1.5 shrink-0 rounded-full bg-black px-3 py-1.5 text-white lg:px-2 xl:px-3 shadow-sm">
+                <span className="live-dot block h-1.5 w-1.5 rounded-full bg-white" />
                 <span className="font-mono text-[11px] font-bold uppercase">{copy.status.live}</span>
               </span>
             </div>
@@ -75,10 +75,9 @@ export default function Countries() {
                   <div
                     key={c.code}
                     data-on={c.code === current}
-                    className={`${CARD} flex-col gap-1 px-1 py-2.5 sm:gap-1.5 sm:py-3 ${border(c.code)}`}
+                    className={`${CARD} flex-col gap-1.5 px-1 py-3 sm:gap-2 sm:py-3.5 ${border(c.code)}`}
                   >
                     <span className="text-xl leading-none sm:text-2xl" aria-hidden="true">{flag(c.code)}</span>
-                    <span className="font-mono text-[11px] font-bold tracking-wider text-zinc-600 uppercase">{c.code}</span>
                     <span className="text-center font-syne text-[13px] leading-tight font-bold text-black lg:text-[11px] xl:text-[13px]">{copy.names[c.code]}</span>
                   </div>
                 ))}

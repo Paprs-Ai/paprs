@@ -366,11 +366,6 @@ export default memo(function CountryMap({
             return (
               <g key={c.code} transform={`translate(${x} ${y})`}>
                 <circle r={on ? 6 : 4} fill={on ? "#fff" : "#000"} stroke={on ? "#000" : "#fff"} strokeWidth={2} />
-                {c.code === "ES" && (
-                  <text x={12} y={27} className="map-label">
-                    {c.city} · {hq}
-                  </text>
-                )}
                 <text {...NAME_AT[c.code]} className="map-label">
                   {names[c.code]}
                 </text>
@@ -378,6 +373,10 @@ export default memo(function CountryMap({
             );
           })}
         </svg>
+
+        <span className="map-hq" style={{ left: STOPS[0][0] + 10, top: STOPS[0][1] + 14 }}>
+          {MAP_COUNTRIES[0].city} · {hq}
+        </span>
 
         <Comet onPass={onPass} />
       </div>

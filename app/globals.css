@@ -1443,6 +1443,60 @@ svg.language-flag {
   filter: none;
 }
 
+.map-hq {
+  position: absolute;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px #fff, 0 6px 16px -6px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 1279px) {
+  .map-hq {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .map-hq {
+    font-size: 20px;
+  }
+}
+
+/* The live badge breathes: a halo swells and fades while the dot follows it. */
+@keyframes liveHalo {
+  0%, 100% { opacity: 0.32; transform: scale(1); }
+  50% { opacity: 0.08; transform: scale(1.14, 1.42); }
+}
+
+@keyframes liveDot {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.live-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #000;
+  animation: liveHalo 3s ease-in-out infinite;
+}
+
+.live-badge {
+  isolation: isolate;
+}
+
+.live-dot {
+  animation: liveDot 3s ease-in-out infinite;
+}
+
 .map-fade {
   background:
     linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 4%, rgba(255, 255, 255, 0.45) 8%, rgba(255, 255, 255, 0.14) 12%, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.14) 83.5%, rgba(255, 255, 255, 0.45) 89%, rgba(255, 255, 255, 0.8) 94.5%, rgba(255, 255, 255, 1) 100%),
@@ -1465,6 +1519,8 @@ svg.language-flag {
 
 @media (prefers-reduced-motion: reduce) {
   .country-swap,
+  .live-dot,
+  .live-badge::before,
   .loop-pulse {
     animation: none !important;
   }
