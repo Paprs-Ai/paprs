@@ -136,13 +136,13 @@ export const DeadlineBoard = memo(function DeadlineBoard({ active }: { active: b
           {COUNTRY_LIST.map((c, i) => {
             const selected = c.code === country.code;
             return (
-              <li key={c.code} className={i ? "border-t border-zinc-200" : ""}>
+              <li key={c.code} className={`board-item py-1 sm:py-1.5 ${i ? "border-t border-zinc-200" : ""}`}>
                 <button
                   type="button"
                   onClick={() => select(c.code)}
                   aria-pressed={selected}
                   tabIndex={active ? 0 : -1}
-                  className={`board-row grid w-full cursor-pointer grid-cols-[1fr_1.15fr] items-center gap-x-3 rounded-xl px-2.5 py-1.5 text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black sm:grid-cols-[1.05fr_1.35fr_1.35fr] sm:px-3 sm:py-3 ${
+                  className={`board-row grid w-full cursor-pointer grid-cols-[1fr_1.15fr] items-center gap-x-3 rounded-xl px-2.5 py-1 text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black sm:grid-cols-[1.05fr_1.35fr_1.35fr] sm:px-3 sm:py-2 ${
                     selected ? "bg-zinc-100" : "hover:bg-zinc-50"
                   } ${active ? "is-in" : ""}`}
                   style={{ transitionDelay: active ? `${i * 70}ms` : "0ms" }}
@@ -156,7 +156,7 @@ export const DeadlineBoard = memo(function DeadlineBoard({ active }: { active: b
                     <span className="block truncate text-[12px] text-zinc-600">{c.route.office}</span>
                   </span>
                   <span className="text-right">
-                    <span className="block font-mono text-[15px] font-bold tabular-nums sm:text-xl">{t.time[c.code].value}</span>
+                    <span className="block font-mono text-[15px] font-bold tabular-nums sm:text-base xl:text-xl">{t.time[c.code].value}</span>
                     <span className="block text-[11px] leading-tight text-zinc-600 sm:text-[12px]">{t.time[c.code].from}</span>
                   </span>
                 </button>

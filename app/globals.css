@@ -1495,8 +1495,12 @@ svg.language-flag {
     display: none !important;
   }
 
-  .board-row {
+  .board-item {
     padding-block: 0.125rem !important;
+  }
+
+  .board-row {
+    padding-block: 0.0625rem !important;
   }
 
   .short-tight {
