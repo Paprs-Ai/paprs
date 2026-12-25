@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
     return [
       // /careers duplicated /career; one URL per page keeps signals on one page.
       { source: "/careers", destination: "/career", permanent: true },
+      // The calculator is off until it covers the new countries. Temporary (307), so
+      // search engines keep the URL. To bring it back, remove this line and restore its
+      // links in app/page.tsx, app/not-found.tsx, app/seo.ts and public/llms.txt.
+      { source: "/calculator", destination: "/", permanent: false },
     ];
   },
   async headers() {

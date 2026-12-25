@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import { Check, CheckCircle2, ChevronRight, FileText, Folder, MousePointer2, Upload, X } from "lucide-react";
+import { useEurope, useShowcaseCountry } from "../context/ShowcaseCountry";
 import { ThinkingOrb, type OrbState } from "thinking-orbs";
 
 // ─── Vault upload walkthrough ────────────────────────────────────────────────
@@ -43,18 +44,18 @@ const CURSOR: Array<{ x: number; y: number }> = [
 const FILES = [
   { name: "Passport_scan.pdf", meta: "1.2 MB" },
   { name: "University_letter.pdf", meta: "340 KB" },
-  { name: "Lease_Agreement_Gracia.pdf", meta: "2.1 MB" },
+  { name: "Rental_contract.pdf", meta: "2.1 MB" },
   { name: "Bank_statement_Aug.pdf", meta: "780 KB" },
 ];
 
-const READING_STEPS = [
-  "Reading document",
-  "Detected: Lease agreement",
-  "Extracted address, term & tenant",
-  "Matched to your Spain route",
-];
-
-export function VaultUploadDemo({ progress }: { progress: number }) {
+export const VaultUploadDemo = memo(function VaultUploadDemo({ progress }: { progress: number }) {
+  const copy = useEurope();
+  const t = copy.app.vault;
+  const { country } = useShowcaseCountry();
+  const readingSteps = [
+    ...t.reading,
+    copy.app.vaultMatched,
+  ];
   let stage = 0;
   for (let i = 0; i < STAGE_STARTS.length; i++) if (progress >= STAGE_STARTS[i]) stage = i;
 
@@ -66,9 +67,9 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
   const currentStep = stage - 9; // -1 while uploading, 4 once every check is done
 
   const docs = [
-    { name: "University_letter.pdf", type: "Enrolment certificate", when: "2 days ago" },
-    { name: "Address_certificate.pdf", type: "Certificado de empadronamiento", when: "5 days ago" },
-    { name: "Passport_scan.pdf", type: "Passport", when: "2 weeks ago" },
+    { name: "University_letter.pdf", type: t.enrolment, when: t.when[0] },
+    { name: "Address_certificate.pdf", type: country.procedures.address, when: t.when[1] },
+    { name: "Passport_scan.pdf", type: t.passport, when: t.when[2] },
   ];
   const listCount = docs.length + (stage >= 8 ? 1 : 0);
 
@@ -81,13 +82,13 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
             <FileText className="h-4 w-4 text-black" />
           </div>
           <div>
-            <h4 className="font-syne text-[12px] font-extrabold leading-tight text-black">Document Vault</h4>
-            <p className="mt-0.5 font-mono text-[6.5px] text-zinc-500">Encrypted storage for passports, certificates, and tax filings</p>
+            <h4 className="font-syne text-[12px] font-extrabold leading-tight text-black">{t.title}</h4>
+            <p className="mt-0.5 font-mono text-[6.5px] text-zinc-500">{t.sub}</p>
           </div>
         </div>
         <div className="flex shrink-0 items-center rounded-lg bg-zinc-100 p-0.5 font-mono text-[6.5px] font-bold">
-          <span className="rounded-md bg-white px-2 py-1 text-black shadow-2xs">Documents ({listCount})</span>
-          <span className="px-2 py-1 text-zinc-500">Connected Senders (0)</span>
+          <span className="rounded-md bg-white px-2 py-1 text-black shadow-2xs">{t.tab} ({listCount})</span>
+          <span className="px-2 py-1 text-zinc-500">{t.senders} (0)</span>
         </div>
       </div>
 
@@ -101,21 +102,21 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
         {created ? (
           <div className="flex w-full flex-col items-center gap-1.5" style={{ animation: "vaultRowIn 450ms cubic-bezier(0.16,1,0.3,1) both" }}>
             <span className="flex items-center gap-1 font-mono text-[6.5px] font-extrabold uppercase tracking-wider text-black">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-black" /> New action plan created
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-black" /> {t.created}
             </span>
-            <h5 className="font-syne text-[9.5px] font-extrabold leading-tight text-black">Update Padrón address</h5>
+            <h5 className="font-syne text-[9.5px] font-extrabold leading-tight text-black">{copy.app.vaultPlanTitle}</h5>
             <p className="font-mono text-[6.5px] leading-snug text-zinc-500">
-              New lease found: Carrer de Mallorca 214, Barcelona. Registration form pre-filled.
+              {copy.app.vaultPlanBody}
             </p>
             <div className="mt-0.5 flex items-center gap-1">
-              {["Lease agreement", "Passport", "Padrón form"].map((c) => (
+              {[country.loop.home.name, country.procedures.address].map((c) => (
                 <span key={c} className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[6px] font-bold text-black">
                   <Check className="h-2 w-2" /> {c}
                 </span>
               ))}
             </div>
             <div className="mt-1 flex items-center justify-center gap-1 rounded-lg border border-black bg-white px-3 py-1 font-mono text-[7px] font-bold uppercase tracking-wider text-black">
-              Review action packet <ChevronRight className="h-2.5 w-2.5" />
+              {t.review} <ChevronRight className="h-2.5 w-2.5" />
             </div>
           </div>
         ) : uploading ? (
@@ -123,9 +124,9 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
             <div style={{ transform: "scale(1.5)" }} className="my-1.5">
               <ThinkingOrb state={ORB_BY_STAGE[stage] ?? "working"} size={32} theme="light" />
             </div>
-            <p className="font-syne text-[9.5px] font-extrabold text-black">Uploading &amp; Analysing Document…</p>
+            <p className="font-syne text-[9.5px] font-extrabold text-black">{t.uploading}</p>
             <div className="flex flex-col gap-1">
-              {READING_STEPS.map((label, i) => {
+              {readingSteps.map((label, i) => {
                 const done = i < currentStep;
                 const running = i === currentStep;
                 const pending = i > currentStep;
@@ -156,9 +157,9 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
             <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100">
               <Upload className="h-4 w-4 text-black" />
             </div>
-            <p className="font-syne text-[9.5px] font-extrabold text-black">Upload an Official Document</p>
+            <p className="font-syne text-[9.5px] font-extrabold text-black">{t.drop}</p>
             <p className="mt-1 max-w-[220px] font-mono text-[6.5px] leading-relaxed text-zinc-500">
-              Drag and drop or click to upload PDF, image, or text. Paprs analyses it immediately and extracts the required steps.
+              {t.dropSub}
             </p>
           </>
         )}
@@ -166,7 +167,7 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
 
       {/* Document list */}
       <div className="mt-3 flex min-h-0 flex-1 flex-col">
-        <span className="mb-1 px-0.5 font-mono text-[7px] font-bold uppercase tracking-wider text-zinc-400">Your Documents ({listCount})</span>
+        <span className="mb-1 px-0.5 font-mono text-[7px] font-bold uppercase tracking-wider text-zinc-400">{t.yours} ({listCount})</span>
         <div className="flex flex-col divide-y divide-zinc-100 rounded-xl border border-zinc-200/80 bg-white px-2 shadow-2xs">
           {stage >= 8 && (
             <div className="flex items-center justify-between py-2" style={{ animation: "vaultRowIn 350ms cubic-bezier(0.16,1,0.3,1) both" }}>
@@ -179,8 +180,8 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
                   </span>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate font-syne text-[8.5px] font-extrabold leading-tight text-black">Lease_Agreement_Gracia.pdf</p>
-                  <p className="font-mono text-[6.5px] text-zinc-500">{created ? "Lease agreement · just now" : "Processing · just now"}</p>
+                  <p className="truncate font-syne text-[8.5px] font-extrabold leading-tight text-black">Rental_contract.pdf</p>
+                  <p className="font-mono text-[6.5px] text-zinc-500">{created ? t.lease : t.processing}</p>
                 </div>
               </div>
               {created && <ChevronRight className="h-3 w-3 shrink-0 text-zinc-400" />}
@@ -215,13 +216,13 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
           <span className="h-2 w-2 rounded-full bg-red-400/80" />
           <span className="h-2 w-2 rounded-full bg-amber-400/80" />
           <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-          <span className="mx-auto font-mono text-[7px] font-bold text-zinc-600">Choose a file to upload</span>
+          <span className="mx-auto font-mono text-[7px] font-bold text-zinc-600">{t.pick}</span>
         </div>
         <div className="flex h-[128px]">
           <div className="flex w-[32%] flex-col gap-1 border-r border-zinc-200 bg-zinc-50 p-2 font-mono text-[6.5px] text-zinc-500">
-            <span className="font-bold uppercase tracking-wider text-zinc-400">Favourites</span>
-            {["Recents", "Desktop", "Documents", "Downloads"].map((f) => (
-              <span key={f} className={`flex items-center gap-1 ${f === "Documents" ? "font-bold text-black" : ""}`}>
+            <span className="font-bold uppercase tracking-wider text-zinc-400">{t.favourites}</span>
+            {t.folders.map((f, i) => (
+              <span key={f} className={`flex items-center gap-1 ${i === 2 ? "font-bold text-black" : ""}`}>
                 <Folder className="h-2.5 w-2.5" /> {f}
               </span>
             ))}
@@ -246,14 +247,14 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
             })}
             <div className="mt-auto flex justify-end gap-1.5 border-t border-zinc-100 pt-1.5">
               <span className="flex items-center gap-0.5 rounded border border-zinc-300 px-2 py-0.5 font-mono text-[6.5px] font-bold text-zinc-600">
-                <X className="h-2 w-2" /> Cancel
+                <X className="h-2 w-2" /> {t.cancel}
               </span>
               <span
                 className={`rounded bg-black px-2.5 py-0.5 font-mono text-[6.5px] font-bold text-white transition-transform duration-150 ${
                   stage === 7 ? "scale-90" : ""
                 }`}
               >
-                Open
+                {t.open}
               </span>
             </div>
           </div>
@@ -285,4 +286,4 @@ export function VaultUploadDemo({ progress }: { progress: number }) {
       `}</style>
     </div>
   );
-}
+});

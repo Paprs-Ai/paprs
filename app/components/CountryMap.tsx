@@ -1,179 +1,385 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { ComposableMap, Geographies, Geography, Marker, Line } from "react-simple-maps";
+import React, { memo, useEffect, useRef, useState } from "react";
+import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+import { MAP_COUNTRIES, type MapCode } from "../data/countries";
 
 // High-resolution 1:50m TopoJSON for detailed, sharp country boundaries
 const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
 
-const hubs = {
-  spain:       { name: "Barcelona, Spain", flag: "🇪🇸", coords: [2.1699, 41.3879] as [number, number], status: "hq",      label: "Paprs HQ · Live Now" },
-  switzerland: { name: "Switzerland",      flag: "🇨🇭", coords: [8.2275, 46.8182] as [number, number], status: "soon",    label: "Q1 2026" },
-  germany:     { name: "Germany",          flag: "🇩🇪", coords: [10.4515, 51.1657] as [number, number], status: "soon",    label: "Q1 2026" },
-  france:      { name: "France",           flag: "🇫🇷", coords: [2.2137, 46.2276] as [number, number], status: "soon",    label: "Q1 2026" },
-  italy:       { name: "Italy",            flag: "🇮🇹", coords: [12.5674, 41.8719] as [number, number], status: "roadmap", label: "Q2 2026" },
-  portugal:    { name: "Portugal",         flag: "🇵🇹", coords: [-8.2245, 39.3999] as [number, number], status: "roadmap", label: "Q2 2026" },
-  netherlands: { name: "Netherlands",      flag: "🇳🇱", coords: [5.2913, 52.1326] as [number, number], status: "roadmap", label: "Q3 2026" },
-  austria:     { name: "Austria",          flag: "🇦🇹", coords: [14.5501, 47.5162] as [number, number], status: "roadmap", label: "Q3 2026" },
-};
+const BY_MAP_NAME = new Map(MAP_COUNTRIES.map((c) => [c.mapName, c]));
 
-const europeanCountries = [
-  "Spain", "Portugal", "France", "Italy", "Switzerland", "Austria", "Germany",
-  "Belgium", "Netherlands", "Luxembourg", "United Kingdom", "Ireland",
-  "Denmark", "Norway", "Sweden", "Finland", "Poland", "Czechia", "Slovakia",
-  "Hungary", "Romania", "Bulgaria", "Greece", "Croatia", "Slovenia", "Bosnia and Herz.",
-  "Serbia", "Montenegro", "Albania", "North Macedonia", "Kosovo", "Ukraine", "Belarus",
-  "Estonia", "Latvia", "Lithuania", "Moldova", "Iceland"
+const FILL = { live: "#a3a3a3", next: "#c6c6c6", building: "#dfdfdf", later: "#e9e9ea" } as const;
+
+interface Geo {
+  rsmKey: string;
+  svgPath: string;
+  properties: { name: string };
+}
+
+/** Every country outside the plan, merged into one path that never re-renders. */
+const Land = memo(function Land({ geographies }: { geographies: Geo[] }) {
+  const d = geographies
+    .filter((g) => !BY_MAP_NAME.has(g.properties.name) && g.svgPath)
+    .map((g) => g.svgPath)
+    .join("");
+  return <path d={d} fill="#f4f4f5" stroke="#fff" strokeWidth={0.9} />;
+});
+
+// ── The route: one closed loop from Barcelona through every city, launches first ──
+
+const W = 1440;
+const H = 900;
+const SCALE = 1050;
+const CENTER: [number, number] = [4.1, 46.9];
+const LAP_MS = 11500;
+/** Length of the trail as a share of the loop. */
+const TRAIL = 0.19;
+const STEPS = 60;
+const TOUR: MapCode[] = ["ES", "DE", "CH", "FR", "NL", "AT", "CZ", "IT", "PT"];
+
+type Point = [number, number];
+
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const mercatorY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + rad(lat) / 2));
+/** Same projection as the map below, so the loop can be drawn on its own canvas. */
+const project = ([lon, lat]: Point): Point => [
+  W / 2 + SCALE * rad(lon - CENTER[0]),
+  H / 2 - SCALE * (mercatorY(lat) - mercatorY(CENTER[1])),
 ];
 
-export default function CountryMap() {
-  const [mounted, setMounted] = useState(false);
+const STOPS = TOUR.map((code) => project(MAP_COUNTRIES.find((c) => c.code === code)!.coords));
+
+/** Direction through each stop: halfway between the way in and the way out, so turns are round. */
+const HEADINGS = STOPS.map((p, i): Point => {
+  const before = STOPS[(i + STOPS.length - 1) % STOPS.length];
+  const after = STOPS[(i + 1) % STOPS.length];
+  const inLen = Math.hypot(p[0] - before[0], p[1] - before[1]);
+  const outLen = Math.hypot(after[0] - p[0], after[1] - p[1]);
+  const x = (p[0] - before[0]) / inLen + (after[0] - p[0]) / outLen;
+  const y = (p[1] - before[1]) / inLen + (after[1] - p[1]) / outLen;
+  const len = Math.hypot(x, y) || 1;
+  return [x / len, y / len];
+});
+
+/** Smooth closed curve through every stop, STEPS points per leg. */
+const LOOP: Point[] = STOPS.flatMap((a, i) => {
+  const next = (i + 1) % STOPS.length;
+  const b = STOPS[next];
+  const pull = Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.1;
+  return Array.from({ length: STEPS }, (_, k): Point => {
+    const t = k / STEPS;
+    const t2 = t * t;
+    const t3 = t2 * t;
+    const at = (n: 0 | 1) =>
+      (2 * t3 - 3 * t2 + 1) * a[n] +
+      (t3 - 2 * t2 + t) * pull * HEADINGS[i][n] +
+      (3 * t2 - 2 * t3) * b[n] +
+      (t3 - t2) * pull * HEADINGS[next][n];
+    return [at(0), at(1)];
+  });
+});
+
+const DISTANCE = LOOP.reduce<number[]>((acc, p, i) => {
+  const next = LOOP[(i + 1) % LOOP.length];
+  acc.push(acc[i] + Math.hypot(next[0] - p[0], next[1] - p[1]));
+  return acc;
+}, [0]);
+const TOTAL = DISTANCE[LOOP.length];
+
+/** Point at a share (0 to 1) of the loop, and the last stop passed. Even speed all the way round. */
+function along(share: number): { p: Point; stop: number } {
+  const d = (((share % 1) + 1) % 1) * TOTAL;
+  let lo = 0;
+  let hi = LOOP.length;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (DISTANCE[mid] <= d) lo = mid;
+    else hi = mid;
+  }
+  const a = LOOP[lo];
+  const b = LOOP[(lo + 1) % LOOP.length];
+  const t = (d - DISTANCE[lo]) / (DISTANCE[lo + 1] - DISTANCE[lo]);
+  return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], stop: Math.floor(lo / STEPS) };
+}
+
+const PAD = 40;
+const BOX = {
+  x: Math.min(...LOOP.map((p) => p[0])) - PAD,
+  y: Math.min(...LOOP.map((p) => p[1])) - PAD,
+  w: Math.max(...LOOP.map((p) => p[0])) - Math.min(...LOOP.map((p) => p[0])) + PAD * 2,
+  h: Math.max(...LOOP.map((p) => p[1])) - Math.min(...LOOP.map((p) => p[1])) + PAD * 2,
+};
+
+/**
+ * The moving dot and its trail. It has its own small canvas so the detailed map
+ * underneath never repaints, and it only runs while it is on screen.
+ */
+function Comet({ onPass }: { onPass: (code: MapCode) => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setMounted(true), 0);
-    return () => window.clearTimeout(timer);
-  }, []);
+    const canvas = ref.current;
+    const parent = canvas?.closest<HTMLElement>("[data-map]");
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !parent || !ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  if (!mounted) return null;
+    let ratio = 1;
+    let frame = 0;
+    let last = 0;
+    let elapsed = 0;
+    let stop = 0;
+    let lastScroll = 0;
+
+    const place = () => {
+      const { clientWidth: w, clientHeight: h } = parent;
+      ratio = Math.max(w / W, h / H) * Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(BOX.w * ratio);
+      canvas.height = Math.round(BOX.h * ratio);
+    };
+
+    const draw = (now: number) => {
+      elapsed += Math.min(now - last, 50);
+      last = now;
+      const head = elapsed / LAP_MS;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(ratio, 0, 0, ratio, -BOX.x * ratio, -BOX.y * ratio);
+
+      // Rings leaving Barcelona.
+      const ring = (elapsed % 2200) / 2200;
+      ctx.beginPath();
+      ctx.arc(STOPS[0][0], STOPS[0][1], 8 + ring * 24, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(0,0,0,${0.45 * (1 - ring)})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // The trail is a row of overlapping dots, one per map unit, like a soft brush.
+      // Each dot is faint enough that together they reach the wanted darkness.
+      ctx.fillStyle = "#000";
+      const dots = Math.round(TOTAL * TRAIL);
+      for (let i = 1; i < dots; i++) {
+        const f = i / dots;
+        const width = 0.8 + 4 * f;
+        const [x, y] = along(head - TRAIL * (1 - f)).p;
+        ctx.globalAlpha = 1 - Math.pow(1 - 0.97 * f * f, 1 / Math.max(width, 1));
+        ctx.beginPath();
+        ctx.arc(x, y, width / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      const from = along(head).p;
+      ctx.beginPath();
+      ctx.arc(from[0], from[1], 11, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,0,0,0.12)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(from[0], from[1], 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#000";
+      ctx.fill();
+
+      // Lighting up a country repaints the map, so it waits while the page scrolls.
+      const at = along(head).stop;
+      if (at !== stop && now - lastScroll > 200) {
+        stop = at;
+        onPass(TOUR[at]);
+      }
+      frame = requestAnimationFrame(draw);
+    };
+
+    const onScroll = () => {
+      lastScroll = performance.now();
+    };
+    const resize = new ResizeObserver(place);
+    resize.observe(parent);
+    const seen = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (!entry.isIntersecting) return;
+      last = performance.now();
+      frame = requestAnimationFrame(draw);
+    });
+    seen.observe(parent);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    place();
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      seen.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [onPass]);
 
   return (
-    <div className="w-full h-full relative select-none">
-      <ComposableMap
-        projection="geoMercator"
-        projectionConfig={{ scale: 620, center: [4, 46.5] }}
-        className="w-full h-full select-none"
-      >
-        <Geographies geography={geoUrl}>
-          {({ geographies }) =>
-            geographies.map((geo) => {
-              const name = geo.properties.name;
-              const isEurope = europeanCountries.includes(name);
+    <canvas
+      ref={ref}
+      className="map-layer absolute"
+      style={{ left: BOX.x, top: BOX.y, width: BOX.w, height: BOX.h }}
+      aria-hidden="true"
+    />
+  );
+}
 
-              let fill = "#FFFFFF";
-              let stroke = "#E2E8F0";
-              let strokeWidth = 0.5;
-              let opacity = 0.5;
+/** Where each name sits next to its city, so that no two names touch in any language. */
+const NAME_AT: Record<MapCode, { x: number; y: number; textAnchor: "start" | "middle" | "end" }> = {
+  ES: { x: -16, y: 6, textAnchor: "end" },
+  DE: { x: 14, y: -16, textAnchor: "end" },
+  CH: { x: 0, y: 28, textAnchor: "middle" },
+  FR: { x: 0, y: -16, textAnchor: "middle" },
+  AT: { x: 14, y: -16, textAnchor: "end" },
+  NL: { x: -14, y: 6, textAnchor: "end" },
+  PT: { x: 0, y: 28, textAnchor: "middle" },
+  IT: { x: 14, y: 6, textAnchor: "start" },
+  CZ: { x: 14, y: -14, textAnchor: "end" },
+};
 
-              if (isEurope) {
-                fill = "#FAFAFA";
-                stroke = "#CBD5E1";
-                strokeWidth = 0.6;
-                opacity = 0.7;
+interface Shape {
+  code: MapCode;
+  d: string;
+  box: { x: number; y: number; w: number; h: number };
+}
 
-                if (name === "Spain") {
-                  fill = "#09090B";
-                  stroke = "#000000";
-                  strokeWidth = 1.2;
-                  opacity = 0.92;
-                } else if (name === "Switzerland" || name === "Germany" || name === "France") {
-                  fill = "#18181B";
-                  stroke = "#27272A";
-                  strokeWidth = 0.8;
-                  opacity = 0.42;
-                } else if (name === "Italy" || name === "Portugal" || name === "Netherlands" || name === "Austria") {
-                  fill = "#27272A";
-                  stroke = "#52525B";
-                  strokeWidth = 0.7;
-                  opacity = 0.22;
-                }
-              }
+/** Outline of a country and the part of the map it covers, without far-off islands. */
+function toShape(code: MapCode, d: string): Shape {
+  const points = [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)]
+    .map((m) => [Number(m[1]), Number(m[2])])
+    .filter(([x, y]) => x >= 0 && x <= W && y >= 0 && y <= H);
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  const x = Math.floor(Math.min(...xs)) - 1;
+  const y = Math.floor(Math.min(...ys)) - 1;
+  return { code, d, box: { x, y, w: Math.ceil(Math.max(...xs)) + 1 - x, h: Math.ceil(Math.max(...ys)) + 1 - y } };
+}
 
+function ReportShapes({ geographies, onReady }: { geographies: Geo[]; onReady: (shapes: Shape[]) => void }) {
+  useEffect(() => {
+    const shapes = geographies.flatMap((g) => {
+      const country = BY_MAP_NAME.get(g.properties.name);
+      return country && g.svgPath ? [toShape(country.code, g.svgPath)] : [];
+    });
+    if (shapes.length) onReady(shapes);
+  }, [geographies, onReady]);
+  return null;
+}
+
+/** The detailed map. It is drawn once and never changes while the dot moves. */
+const Base = memo(function Base({
+  onReady,
+}: {
+  onReady: (shapes: Shape[]) => void;
+}) {
+  return (
+    <ComposableMap
+      projection="geoMercator"
+      projectionConfig={{ scale: SCALE, center: CENTER }}
+      width={W}
+      height={H}
+      preserveAspectRatio="xMidYMid slice"
+      className="country-map h-full w-full select-none"
+      aria-hidden="true"
+    >
+      <Geographies geography={geoUrl}>
+        {({ geographies }) => (
+          <>
+            <ReportShapes geographies={geographies} onReady={onReady} />
+            <Land geographies={geographies} />
+            {geographies.map((geo) => {
+              const country = BY_MAP_NAME.get(geo.properties.name);
+              if (!country) return null;
+              const style = {
+                fill: FILL[country.status],
+                stroke: "#fff",
+                strokeWidth: 0.9,
+                outline: "none",
+              };
               return (
                 <Geography
                   key={geo.rsmKey}
                   geography={geo}
-                  style={{
-                    default: { fill, stroke, strokeWidth, opacity, outline: "none" },
-                    hover: { fill: isEurope ? "#000000" : fill, stroke: isEurope ? "#71717A" : stroke, strokeWidth: 0.8, opacity: isEurope ? 0.45 : opacity, outline: "none", cursor: isEurope ? "pointer" : "default" },
-                    pressed: { fill, stroke, strokeWidth, opacity, outline: "none" }
-                  }}
+                  tabIndex={-1}
+                  style={{ default: style, hover: style, pressed: style }}
                 />
               );
-            })
-          }
-        </Geographies>
+            })}
+          </>
+        )}
+      </Geographies>
+    </ComposableMap>
+  );
+});
 
-        {/* Connection lines from Barcelona HQ to European hubs */}
-        {(["switzerland", "france", "germany"] as const).map((key) => (
-          <Line
-            key={key}
-            from={hubs.spain.coords}
-            to={hubs[key].coords}
-            stroke="#000000"
-            strokeWidth={1.5}
-            strokeDasharray="4,4"
-            className="animate-[dash_4s_linear_infinite]"
-            opacity={0.75}
-          />
+export default memo(function CountryMap({
+  selected,
+  names,
+  hq,
+  onPass,
+}: {
+  selected: MapCode;
+  names: Record<MapCode, string>;
+  hq: string;
+  onPass: (code: MapCode) => void;
+}) {
+  const [shapes, setShapes] = useState<Shape[]>([]);
+  const root = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+
+  // Lines the layers up with the map, which fills its box like "background-size: cover".
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const fit = new ResizeObserver(() => {
+      const zoom = Math.max(el.clientWidth / W, el.clientHeight / H);
+      const x = (el.clientWidth - W * zoom) / 2;
+      const y = (el.clientHeight - H * zoom) / 2;
+      if (stage.current) stage.current.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+    });
+    fit.observe(el);
+    return () => fit.disconnect();
+  }, []);
+
+  return (
+    <div ref={root} data-map className="relative h-full w-full overflow-hidden">
+      <Base onReady={setShapes} />
+
+      <div
+        ref={stage}
+        className="pointer-events-none absolute top-0 left-0 origin-top-left"
+        style={{ width: W, height: H }}
+        aria-hidden="true"
+      >
+        {/* Lit countries fade by opacity alone, so the map underneath is not redrawn. */}
+        {shapes.map(({ code, d, box }) => (
+          <svg
+            key={code}
+            viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
+            className="map-layer map-lit absolute"
+            style={{ left: box.x, top: box.y, width: box.w, height: box.h, opacity: code === selected ? 1 : 0 }}
+          >
+            <path d={d} fill="#525252" stroke="#fff" strokeWidth={0.9} />
+          </svg>
         ))}
-        {(["italy", "portugal", "netherlands", "austria"] as const).map((key) => (
-          <Line
-            key={key}
-            from={hubs.spain.coords}
-            to={hubs[key].coords}
-            stroke="#000000"
-            strokeWidth={1}
-            strokeDasharray="3,5"
-            opacity={0.35}
-          />
-        ))}
 
-        {/* Barcelona HQ Marker */}
-        <Marker coordinates={hubs.spain.coords}>
-          <circle r={12} fill="none" stroke="#000000" strokeWidth={1.5} className="animate-ping opacity-35" />
-          <circle r={4} fill="#000000" stroke="#FFFFFF" strokeWidth={1.8} />
-          <foreignObject x={-65} y={-22} width={130} height={20}>
-            <div className="flex items-center justify-center text-center px-2 py-0.5 bg-white/90 backdrop-blur-xs rounded-full shadow-xs border border-black/15 select-none pointer-events-none mx-auto w-fit">
-              <span className="font-mono text-[6.5px] font-extrabold uppercase tracking-wider text-black whitespace-nowrap text-center">
-                PAPRS HQ · BARCELONA
-              </span>
-            </div>
-          </foreignObject>
-        </Marker>
+        <svg viewBox={`0 0 ${W} ${H}`} className="map-layer absolute inset-0 h-full w-full">
+          {MAP_COUNTRIES.map((c) => {
+            const on = c.code === selected;
+            const [x, y] = project(c.coords);
+            return (
+              <g key={c.code} transform={`translate(${x} ${y})`}>
+                <circle r={on ? 6 : 4} fill={on ? "#fff" : "#000"} stroke={on ? "#000" : "#fff"} strokeWidth={2} />
+                <text {...NAME_AT[c.code]} className="map-label">
+                  {names[c.code]}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
 
-        {/* Expansion Hub Markers (Q1 > Q2 > Q3 Visual Hierarchy) */}
-        {Object.entries(hubs).map(([key, hub]) => {
-          if (key === "spain") return null;
+        <span className="map-hq" style={{ left: STOPS[0][0] + 10, top: STOPS[0][1] + 14 }}>
+          {MAP_COUNTRIES[0].city} · {hq}
+        </span>
 
-          const isQ1 = hub.label === "Q1 2026";
-          const isQ2 = hub.label === "Q2 2026";
-
-          const width = isQ1 ? 110 : isQ2 ? 96 : 84;
-          const height = isQ1 ? 18 : isQ2 ? 16 : 15;
-          const xOffset = -width / 2;
-          const yOffset = isQ1 ? -20 : isQ2 ? -18 : -16;
-
-          const dotRadius = isQ1 ? 3.5 : isQ2 ? 2.8 : 2.2;
-          const dotFill = isQ1 ? "#000000" : isQ2 ? "#3F3F46" : "#71717A";
-
-          const containerStyle = isQ1
-            ? "bg-white/85 border-black/20 text-black px-2 py-0.5 text-[6px] font-bold"
-            : isQ2
-            ? "bg-white/75 border-zinc-300 text-zinc-800 px-1.5 py-0.5 text-[5.2px] font-bold"
-            : "bg-white/65 border-zinc-300 text-zinc-700 px-1.5 py-0.25 text-[4.6px] font-semibold";
-
-          return (
-            <Marker key={key} coordinates={hub.coords}>
-              <circle
-                r={dotRadius}
-                fill={dotFill}
-                fillOpacity={isQ1 ? 0.85 : isQ2 ? 0.75 : 0.6}
-                stroke="#FFFFFF"
-                strokeWidth={1.2}
-              />
-              <foreignObject x={xOffset} y={yOffset} width={width} height={height}>
-                <div className={`flex items-center justify-center text-center rounded-full backdrop-blur-xs shadow-xs border select-none pointer-events-none mx-auto w-fit ${containerStyle}`}>
-                  <span className="font-mono uppercase tracking-wider whitespace-nowrap text-center">
-                    {hub.name.toUpperCase()} · {hub.label}
-                  </span>
-                </div>
-              </foreignObject>
-            </Marker>
-          );
-        })}
-      </ComposableMap>
-
-      <style jsx global>{`@keyframes dash { to { stroke-dashoffset: -20; } }`}</style>
+        <Comet onPass={onPass} />
+      </div>
     </div>
   );
-}
+});

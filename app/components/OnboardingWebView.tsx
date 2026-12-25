@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import {
   Check,
   ChevronDown,
@@ -14,14 +14,28 @@ import {
   Home as HomeIcon,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { useEurope, useShowcaseCountry } from "../context/ShowcaseCountry";
+import type { CountryCode } from "../data/countries";
 
 interface OnboardingWebViewProps {
   s1p?: number; // 0 to 1 progress inside Slide 1
   className?: string;
 }
 
-export function OnboardingWebView({ s1p = 0.5, className = "" }: OnboardingWebViewProps) {
+const OTHER_CITIES: Record<CountryCode, [string, string]> = {
+  ES: ["Madrid", "Valencia"],
+  DE: ["München", "Hamburg"],
+  CH: ["Genève", "Basel"],
+  FR: ["Lyon", "Lille"],
+  AT: ["Graz", "Linz"],
+  NL: ["Utrecht", "Rotterdam"],
+};
+
+export const OnboardingWebView = memo(function OnboardingWebView({ s1p = 0.5, className = "" }: OnboardingWebViewProps) {
   const { dict } = useLanguage();
+  const copy = useEurope();
+  const { country } = useShowcaseCountry();
+  const nearby = OTHER_CITIES[country.code];
   // Derive active stage and percentage based on s1p
   // s1p < 0.35 => Stage 0 (Identity & Legal Status, ~28%)
   // 0.35 <= s1p < 0.65 => Stage 1 (Purpose & Studies, ~64%)
@@ -180,7 +194,7 @@ export function OnboardingWebView({ s1p = 0.5, className = "" }: OnboardingWebVi
             <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
             Logic Engine
           </span>
-          <span>Spain Route</span>
+          <span className="first-letter:uppercase">{copy.app.route} · {copy.names[country.code]}</span>
         </div>
       </aside>
 
@@ -409,7 +423,7 @@ export function OnboardingWebView({ s1p = 0.5, className = "" }: OnboardingWebVi
                         s1p > 0.74 ? "text-black font-bold" : "text-zinc-500 font-medium"
                       }`}
                     >
-                      {dict.onboarding.stage2.q1Selected}
+                      {country.city}
                     </span>
                     {s1p > 0.74 ? (
                       <div className="w-3.5 h-3.5 rounded-full bg-black flex items-center justify-center anim-pop shadow-xs">
@@ -422,10 +436,10 @@ export function OnboardingWebView({ s1p = 0.5, className = "" }: OnboardingWebVi
 
                   <div className="flex gap-1.5">
                     <div className="py-1 px-2 border border-zinc-200 bg-white rounded-lg flex-1 text-center opacity-50">
-                      <span className="text-[7.5px] text-zinc-400 font-mono">Madrid</span>
+                      <span className="text-[7.5px] text-zinc-400 font-mono">{nearby[0]}</span>
                     </div>
                     <div className="py-1 px-2 border border-zinc-200 bg-white rounded-lg flex-1 text-center opacity-50">
-                      <span className="text-[7.5px] text-zinc-400 font-mono">Valencia</span>
+                      <span className="text-[7.5px] text-zinc-400 font-mono">{nearby[1]}</span>
                     </div>
                   </div>
                 </div>
@@ -501,4 +515,4 @@ export function OnboardingWebView({ s1p = 0.5, className = "" }: OnboardingWebVi
       </section>
     </div>
   );
-}
+});

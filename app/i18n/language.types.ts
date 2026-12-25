@@ -1,4 +1,13 @@
-export type Language = "en" | "es" | "ca";
+import type { EuropeCopy } from "./europe";
+
+/** Languages bundled with the page. The others are fetched when picked. */
+export type BaseLanguage = "en" | "es" | "ca";
+export type Language = BaseLanguage | "fr" | "de" | "nl";
+
+export interface Locale {
+  dict: Translations;
+  europe: EuropeCopy;
+}
 
 export interface Translations {
   nav: {
@@ -6,7 +15,7 @@ export interface Translations {
     howItWorks: string;
     autonomoEngine: string;
     intelligence: string;
-    europe: string;
+    countries: string;
     faq: string;
     calculator: string;
     career: string;
@@ -26,127 +35,6 @@ export interface Translations {
     getStarted: string;
     scroll: string;
     scrollToContinue: string;
-  };
-  pain: {
-    slideLabels: string[];
-    // Slide 0: The First Request / Document Pile
-    mondayTime: string;
-    moveDone: string;
-    moveDoneSub: string;
-    employerAsks: string;
-    alertOneQuestion: string;
-    // Slide 1: The Circular Trap
-    circularTrapTag: string;
-    circularTrapTitle: string;
-    circularTrapSub: string;
-    circularTrapDesc: string;
-    circularTrapAlert: string;
-    deadlockCenter: {
-      question: string;
-      sub: string;
-      badge: string;
-    };
-    circularNodes: {
-      nie: { title: string; subtitle: string; blockReason: string; startTag: string; docCode: string; status: string };
-      padron: { title: string; subtitle: string; blockReason: string; startTag: string; docCode: string; status: string };
-      rental: { title: string; subtitle: string; blockReason: string; startTag: string; docCode: string; status: string };
-      bank: { title: string; subtitle: string; blockReason: string; startTag: string; docCode: string; status: string };
-    };
-    // Slide 1: The Cita Blackout
-    citaBlackoutTag: string;
-    citaBlackoutTitle: string;
-    citaBlackoutSub: string;
-    citaBlackoutDesc: string;
-    noSlotsStatus: string;
-    alt060: string;
-    sedeAlertTitle: string;
-    sedeAlertMessage: string;
-    sedeSim: {
-      portalTitle: string;
-      provinceLabel: string;
-      provinceVal: string;
-      procedureLabel: string;
-      procedureVal: string;
-      attemptsLabel: string;
-      caseMatchCaption: string;
-      callCenterStatus: string;
-    };
-    painPath: {
-      pathTitle: string;
-      pathSub: string;
-      step1: {
-        num: string;
-        tag: string;
-        title: string;
-        action: string;
-        trap: string;
-      };
-      step2: {
-        num: string;
-        tag: string;
-        title: string;
-        action: string;
-        trap: string;
-      };
-      step3: {
-        num: string;
-        tag: string;
-        title: string;
-        action: string;
-        trap: string;
-      };
-      failDesk: {
-        stepNum: string;
-        badge: string;
-        title: string;
-        officerLabel: string;
-        quote: string;
-        auditRow1Label: string;
-        auditRow1Val: string;
-        auditRow2Label: string;
-        auditRow2Val: string;
-        impact1: string;
-        impact2: string;
-        impact3: string;
-        footnote: string;
-      };
-    };
-    // Slide 2: The Window Ambush
-    windowAmbushTag: string;
-    windowAmbushTitle: string;
-    windowAmbushSub: string;
-    windowAmbushDesc: string;
-    deskAudit: {
-      windowLabel: string;
-      dossierTitle: string;
-      rejectionStamp: string;
-      item1Title: string;
-      item1Sub: string;
-      item1Reason: string;
-      item2Title: string;
-      item2Sub: string;
-      item2Reason: string;
-      item3Title: string;
-      item3Sub: string;
-      item3Reason: string;
-      resetWarning: string;
-    };
-    // Slide 3: The Hidden Workload (KEPT AS IT IS)
-    hiddenWorkloadTag: string;
-    hardPartTitle: string;
-    hardPartDesc: string;
-    repeatedDetailsBullet: string;
-    similarAcronymsBullet: string;
-    unavailableSlotBullet: string;
-    stats: {
-      officialSystems: { label: string; sublabel: string };
-      similarForms: { label: string; sublabel: string };
-      bookingPortals: { label: string; sublabel: string };
-      missingSignature: { label: string; sublabel: string };
-      repeatedDetails: { label: string; sublabel: string };
-      openTabs: { label: string };
-    };
-    noSingleStep: string;
   };
   howItWorks: {
     slideLabels: string[];
@@ -312,27 +200,6 @@ export interface Translations {
     p1: string;
     p2: string;
     securityDisclaimer: string;
-  };
-  countries: {
-    tag: string;
-    title: string;
-    desc: string;
-    liveNow: string;
-    spain: string;
-    available: string;
-    q1Label: string;
-    q2Label: string;
-    q3Label: string;
-    moreIn2027: string;
-    countryNames: {
-      CH: string;
-      DE: string;
-      FR: string;
-      IT: string;
-      PT: string;
-      NL: string;
-      AT: string;
-    };
   };
   finalCTA: {
     badge: string;
