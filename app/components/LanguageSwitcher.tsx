@@ -4,6 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { Language } from "../i18n/language.types";
+import { homePath } from "../i18n/routes";
 import { LanguageFlag } from "./LanguageFlag";
 
 const LANGUAGES: { code: Language; title: string }[] = [
@@ -17,11 +18,11 @@ const LANGUAGES: { code: Language; title: string }[] = [
 
 /** Pull-down menu: the current language is ticked, arrow keys move, Escape closes. */
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, hasOwnUrl } = useLanguage();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const items = useRef<Array<HTMLButtonElement | null>>([]);
+  const items = useRef<Array<HTMLElement | null>>([]);
   const menuId = useId();
   const current = LANGUAGES.findIndex((l) => l.code === language);
 
@@ -74,7 +75,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label={`Language: ${LANGUAGES[current]?.title}`}
+        aria-label={`${language.toUpperCase()}, language: ${LANGUAGES[current]?.title}`}
         onClick={() => (open ? close() : openAt(current))}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -106,26 +107,46 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       >
         {LANGUAGES.map((lang, i) => {
           const on = lang.code === language;
-          return (
-            <button
-              key={lang.code}
-              ref={(el) => {
-                items.current[i] = el;
-              }}
-              type="button"
-              role="menuitemradio"
-              aria-checked={on}
-              tabIndex={-1}
-              lang={lang.code}
-              onClick={() => {
-                setLanguage(lang.code);
-                close();
-              }}
-              className="relative flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[10px] px-2.5 text-left text-[15px] text-black outline-none hover:bg-black/5 focus-visible:bg-black/5 active:bg-black/10 not-last:after:absolute not-last:after:right-2.5 not-last:after:-bottom-px not-last:after:left-[43px] not-last:after:h-px not-last:after:bg-black/10 sm:min-h-10"
-            >
+          const shared = {
+            ref: (el: HTMLElement | null) => {
+              items.current[i] = el;
+            },
+            role: "menuitemradio",
+            "aria-checked": on,
+            tabIndex: -1,
+            lang: lang.code,
+            className:
+              "relative flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-[10px] px-2.5 text-left text-[15px] text-black outline-none hover:bg-black/5 focus-visible:bg-black/5 active:bg-black/10 not-last:after:absolute not-last:after:right-2.5 not-last:after:-bottom-px not-last:after:left-[43px] not-last:after:h-px not-last:after:bg-black/10 sm:min-h-10",
+          };
+          const content = (
+            <>
               <LanguageFlag code={lang.code} />
               <span className={`flex-1 ${on ? "font-semibold" : ""}`}>{lang.title}</span>
               {on && <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
+            </>
+          );
+          const choose = () => {
+            setLanguage(lang.code);
+            close();
+          };
+          // On the home page each language is a real link, so search engines can follow it.
+          return hasOwnUrl ? (
+            <a
+              key={lang.code}
+              {...shared}
+              href={homePath(lang.code)}
+              hrefLang={lang.code}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                choose();
+              }}
+            >
+              {content}
+            </a>
+          ) : (
+            <button key={lang.code} {...shared} type="button" onClick={choose}>
+              {content}
             </button>
           );
         })}

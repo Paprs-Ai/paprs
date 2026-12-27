@@ -21,9 +21,9 @@ export const translations: Record<BaseLanguage, Translations> = {
       withoutPaprs: "WITHOUT PAPRS",
       withPaprs: "WITH PAPRS",
       headlineLeft: "Drowning in paperwork?",
-      descLeft: "The answer changes with your passport, job, family, address, and length of stay. Every official page solves one piece. You have to connect them.",
-      headlineRight: "Everything sorted. Step by step.",
-      descRight: "One clear sequence for your move, built from official rules. Live in Spain today. Germany, Switzerland, France, Austria and the Netherlands come next.",
+      descLeft: "The answer changes with your nationality, job, family, address and length of stay. Every official page solves one piece. You have to connect them.",
+      headlineRight: "European paperwork, step by step.",
+      descRight: "Your NIE, TIE, padrón and other paperwork in the right order, with deadlines and official links. Live in Spain today. Austria, France and the Netherlands come next.",
       getStarted: "Learn more",
       scroll: "Scroll",
       scrollToContinue: "scroll to continue",
@@ -37,12 +37,12 @@ export const translations: Record<BaseLanguage, Translations> = {
       ],
       fromConfusionTag: "From confusion to action",
       turnsMazeTitle: "Paprs turns the maze into your next move.",
-      turnsMazeDesc: "Instead of opening ten tabs and translating legal language yourself, you get one personal plan showing what matters now, what can wait, and what Paprs can prepare for you.",
+      turnsMazeDesc: "Instead of opening ten tabs and decoding legal language, you get one personal plan. It shows what matters now, what can wait, and which forms Paprs can fill in with your details.",
       pillsSlide0: ["One route", "One next action", "No wasted steps"],
       segSocialRouteReady: "Seguridad Social route ready",
       step01Tag: "Step 01",
       tellOnceTitle: "Tell Paprs once.",
-      tellOnceDesc: "Paprs asks only the questions that change your route—where you are from, which country you are moving to, why, and what is time-sensitive. Every answer removes irrelevant procedures.",
+      tellOnceDesc: "Paprs asks only the questions that change your route: where you are from, which country you are moving to, why, and what is urgent. Every answer removes procedures that don't apply to you.",
       pillsSlide1: ["Plain-language questions", "No generic checklist"],
       step02Tag: "Step 02",
       phase1Title: "First, Paprs understands the case.",
@@ -60,7 +60,7 @@ export const translations: Record<BaseLanguage, Translations> = {
       pillsSlide3: ["Ready", "Waiting", "Blocked"],
       step04Tag: "Step 04",
       deadlinesTitle: "Deadlines stop living in your head.",
-      deadlinesDesc: "Paprs reads the dates that matter, counts backwards from the deadline, and tells you what must happen first—while there is still time to fix a missing document or unavailable appointment.",
+      deadlinesDesc: "Paprs reads the dates that matter, counts back from the deadline and tells you what to do first, while there is still time to fix a missing document or find an appointment.",
       pillsSlide4: ["Deadline watch", "Early warning", "Recovery time"],
       step05Tag: "Step 05",
       whoHasTheBallTitle: "Know who has the ball.",
@@ -226,15 +226,15 @@ export const translations: Record<BaseLanguage, Translations> = {
       tag: "Adaptive System",
       title: "The more you use Paprs,\nthe better it knows you.",
       p1: "Every document you upload. Every step you complete. Every question you ask.",
-      p2: "Paprs learns your situation and gets better at anticipating what you need next — before you even think to ask.",
-      securityDisclaimer: "Your data is encrypted & belongs to you. We never share it. Ever.",
+      p2: "Paprs learns your situation and gets better at showing what you need next, before you have to ask.",
+      securityDisclaimer: "Your data is encrypted and belongs to you. We never sell it.",
     },
     finalCTA: {
       badge: "Live in Spain",
       title: "Your move,\nin the right order.",
-      desc: "Moving to Spain? You can use Paprs today. Moving elsewhere in Europe? Germany is next.",
+      desc: "Moving to Spain? You can use Paprs today. Moving elsewhere in Europe? Austria is next.",
       openAppBtn: "Open Paprs",
-      limitNotice: "Early release: there is a limit of 3 tasks per user while we work on making the system better and giving you a better experience.",
+      limitNotice: "Early release: Paprs is free for up to 3 tasks per person while we keep improving it.",
       feedbackPrompt: "Used the platform? Share your feedback at",
       seeHowItWorks: "See how it works ↑",
       freeToUse: "Free to use",
@@ -247,7 +247,7 @@ export const translations: Record<BaseLanguage, Translations> = {
       termsOfService: "Terms of Service",
       legalNotice: "Legal Notice",
       cookies: "Cookies",
-      disclaimer: "Legal Disclaimer: Paprs is a self-service administrative productivity software tool. Paprs does not provide binding legal or tax advice, nor does it act as an authorized gestoría administrativa. Official submissions are conducted directly by users or via our certified partner network.",
+      disclaimer: "Legal Disclaimer: Paprs is a self-service software tool for administrative paperwork. Paprs does not provide binding legal or tax advice, nor does it act as an authorized gestoría administrativa. Users check, sign and submit every official application themselves.",
     },
     onboarding: {
       title: "Onboarding",
@@ -298,7 +298,7 @@ export const translations: Record<BaseLanguage, Translations> = {
     },
     faq: {
       badge: "Everything About Paprs",
-      title: "Moving in Europe:\nquestions and answers",
+      title: "Moving to Spain and Europe:\nquestions and answers",
       subtitle: "What Paprs does, where it works today, and what comes next.",
       factsTitle: "Settling in, by the numbers",
       facts: [
@@ -307,43 +307,71 @@ export const translations: Record<BaseLanguage, Translations> = {
         { value: "30th", label: "of 46: Switzerland for Expat Essentials (InterNations Expat Insider 2025)" },
         { value: "55%", label: "of expats in Spain say local paperwork is not easy, versus 41% globally (InterNations Expat Insider 2025)" },
       ],
+      sourcesLabel: "Official sources, checked 27 December 2026:",
       items: [
         {
           tag: "Product & Concept",
           question: "What is Paprs?",
-          answer: "Paprs is a step-by-step guide to the paperwork of moving country. You say where you come from, where you are going and why. Paprs shows which papers you need, in what order and by when, with a link to the official source. You check, sign and submit everything yourself."
+          answer: "Paprs is a step-by-step guide to the paperwork of moving country. You say where you come from, where you are going and why. Paprs shows which papers you need, in what order and by when, with a link to the official source. You check, sign and submit everything yourself.",
         },
         {
-          tag: "Countries",
-          question: "Which countries does Paprs cover?",
-          answer: "Spain is live today. Germany, Switzerland and France are planned for the first quarter of 2027, Germany first. Austria and the Netherlands are in progress. Portugal, Italy and Czechia are planned for the third quarter of 2027. We open one country at a time, once its rules have been checked against official sources and reviewed locally. Scenes for other countries on this page are previews."
+          tag: "NIE, TIE, green certificate",
+          question: "NIE vs TIE: what is the difference, and which one do I need?",
+          answer: "The NIE is a number, not a card. If you are from outside the EU and your visa or permit lasts more than six months, you need the TIE card. If you are an EU, EEA or Swiss citizen staying more than three months, you need the green registration certificate, often called the green NIE. Both show your NIE. If you don't live in Spain but need the number, for example to buy a home, you request the NIE on its own with form EX-15.",
+          sources: [
+            { label: "BOE: Real Decreto 1155/2024", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099" },
+            { label: "BOE: Real Decreto 240/2007", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2007-4184" },
+          ],
         },
         {
-          tag: "Paprs vs. Gestorías",
-          question: "How does Paprs compare to hiring a gestoría in Spain?",
-          answer: "Traditional gestorías can charge hundreds of euros and often take days to answer basic questions. Paprs gives you instant, 24/7 clarity, pre-checks paperwork for missing prerequisites, and prepares official drafts with complete transparency. Paprs is an administrative self-management tool—for regulated filings, users can submit with their digital certificate or connect with our certified partner gestores."
+          tag: "First steps in Spain",
+          question: "What paperwork comes first when you move to Spain?",
+          answer: "Start with the step that has a deadline. From outside the EU, that is usually the TIE: you have one month to apply, normally from the day you enter Spain, or from your Social Security registration if you came with a work permit. EU, EEA and Swiss citizens have three months from arrival to apply for their registration certificate. Everyone who lives in Spain also has to register their address (padrón). Do it early, because many offices ask for it.",
+          sources: [
+            { label: "BOE: Real Decreto 1155/2024", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099" },
+            { label: "BOE: Real Decreto 240/2007", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2007-4184" },
+          ],
+        },
+        {
+          tag: "Padrón",
+          question: "Can I do my empadronamiento (padrón) without a rental contract?",
+          answer: "Often, yes. The padrón records where you really live, and a contract is only one way to prove it. In Barcelona, the owner or main tenant can sign an authorisation instead. If you have no document for the address at all, you can still apply, and the city checks that you live there. In Barcelona it is free, and you don't need a NIE first.",
+          sources: [
+            { label: "BOE: instrucciones sobre el padrón (2020)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2020-4784" },
+            { label: "Ajuntament de Barcelona: padró", url: "https://www.barcelona.cat/internationalwelcome/en/procedure/registration-municipal-register-residents-city-barcelona" },
+          ],
         },
         {
           tag: "Supported Procedures",
           question: "Which procedures can I use in Spain today?",
-          answer: "In Spain, Paprs guides you through NIE number applications (EX-15), TIE cards (EX-17), EU Citizen Registration (EX-18), Empadronamiento (Padrón) across all autonomous communities, Autónomo setup (Modelos 036/037 & RETA), quarterly tax filings (Modelos 303 & 130), Digital Nomad Visas, and Beckham Law tax applications."
+          answer: "Paprs guides you through the NIE (EX-15), the TIE card (EX-17), EU citizen registration (EX-18), the padrón, the Social Security number, the health card and registering as autónomo (Modelo 036 and RETA). For the digital nomad visa, you get a personal plan with the route, documents, fees and deadlines, whether you apply from Spain or from abroad. It can also fill in some official forms with your details, such as EX-15 and EX-18. You check, sign and submit every application yourself.",
+        },
+        {
+          tag: "Cita previa",
+          question: "How does Paprs help with cita previa appointments in Spain?",
+          answer: "Appointments go quickly, and it is easy to pick the wrong procedure. Paprs tells you which office and which official procedure name to look for, and gives you a checklist so you can review your papers before the day. You book the appointment yourself.",
+        },
+        {
+          tag: "Paprs vs. Gestorías",
+          question: "How does Paprs compare to hiring a gestoría in Spain?",
+          answer: "A gestoría is a professional you pay to handle and file paperwork for you. Paprs is a tool for doing it yourself: it shows which steps apply to you, in what order, and what each office asks for. Paprs is not a gestoría or a legal service and never files anything for you. If your case is complex, such as an appeal after a refusal, talk to a lawyer or a gestor.",
         },
         {
           tag: "Security & Vault",
           question: "How does the Paprs Document Vault protect my sensitive files?",
-          answer: "Security is paramount. The Paprs Vault uses bank-grade AES-256 encryption at rest and TLS in transit. Your documents, certificates, and tax records are stored securely in EU-compliant infrastructure, organized automatically with expiration alerts, and are never shared or sold to third parties."
+          answer: "Your documents are encrypted when they are stored (AES-256) and when they are sent (TLS), on servers in the EU. Paprs organizes them and shows when one is about to expire. Your data belongs to you, and we never sell it.",
         },
         {
-          tag: "Cita Previa Navigator",
-          question: "How does Paprs help with cita previa appointments in Spain?",
-          answer: "Booking Spanish appointments is notorious for fast-expiring slots and wrong procedure codes. Paprs directs you to the exact office, province, and official procedure name, alerts you to province-specific appointment release patterns, and generates a checklist so you can review your paperwork before the day."
+          tag: "Countries",
+          question: "Which countries does Paprs cover?",
+          answer: "Spain is live today. We plan to open Austria next, then France, the Netherlands, Germany and Switzerland. We open one country at a time, when each one is ready. Scenes for other countries on this page are previews.",
         },
         {
           tag: "Access & Pricing",
-          question: "How do I get access to Paprs and is there a free plan?",
-          answer: "Paprs is live and free to use. Open app.paprs.app and create your account. During this early release there is a limit of 3 tasks per user while we improve the system. Share your feedback at people@paprs.app."
-        }
-      ]
+          question: "How do I get access to Paprs, and is it free?",
+          answer: "Open app.paprs.app and create your account. During this early release, Paprs is free for up to 3 tasks per person while we improve it. Share your feedback at people@paprs.app.",
+        },
+      ],
     },
   },
   es: {
@@ -366,9 +394,9 @@ export const translations: Record<BaseLanguage, Translations> = {
       withoutPaprs: "SIN PAPRS",
       withPaprs: "CON PAPRS",
       headlineLeft: "¿Ahogándote en papeleo?",
-      descLeft: "La respuesta cambia según tu pasaporte, trabajo, familia, dirección y tiempo de estancia. Cada web oficial resuelve una sola pieza. Tú tienes que unirlas.",
-      headlineRight: "Todo resuelto. Paso a paso.",
-      descRight: "Una secuencia clara para tu mudanza, basada en reglas oficiales. Hoy en España. Después, Alemania, Suiza, Francia, Austria y los Países Bajos.",
+      descLeft: "La respuesta cambia según tu nacionalidad, trabajo, familia, dirección y tiempo de estancia. Cada web oficial resuelve una sola pieza. Tú tienes que unirlas.",
+      headlineRight: "Trámites en Europa, paso a paso.",
+      descRight: "Tu NIE, TIE, padrón y otros trámites en el orden correcto, con plazos y enlaces oficiales. Hoy en España. Después, Austria, Francia y los Países Bajos.",
       getStarted: "Saber más",
       scroll: "Desplazar",
       scrollToContinue: "desplaza para continuar",
@@ -382,12 +410,12 @@ export const translations: Record<BaseLanguage, Translations> = {
       ],
       fromConfusionTag: "De la confusión a la acción",
       turnsMazeTitle: "Paprs convierte el laberinto en tu siguiente paso.",
-      turnsMazeDesc: "En lugar de abrir diez pestañas y descifrar lenguaje jurídico, recibes un plan personal que indica qué urge ahora, qué puede esperar y qué puede preparar Paprs por ti.",
+      turnsMazeDesc: "En lugar de abrir diez pestañas y descifrar lenguaje jurídico, recibes un plan personal. Te dice qué urge ahora, qué puede esperar y qué formularios puede rellenar Paprs con tus datos.",
       pillsSlide0: ["Una sola ruta", "Una acción clara", "Cero pasos en vano"],
       segSocialRouteReady: "Ruta de Seguridad Social lista",
       step01Tag: "Paso 01",
       tellOnceTitle: "Díselo a Paprs una sola vez.",
-      tellOnceDesc: "Paprs solo pregunta aquello que cambia tu vía legal: procedencia, país de destino, motivo de estancia y plazos críticos. Cada respuesta descarta trámites innecesarios.",
+      tellOnceDesc: "Paprs solo pregunta lo que cambia tu ruta: de dónde vienes, a qué país vas, por qué y qué es urgente. Cada respuesta descarta trámites que no te afectan.",
       pillsSlide1: ["Preguntas directas", "Sin listas genéricas"],
       step02Tag: "Paso 02",
       phase1Title: "Primero, Paprs comprende tu caso.",
@@ -405,7 +433,7 @@ export const translations: Record<BaseLanguage, Translations> = {
       pillsSlide3: ["Listo", "En espera", "Bloqueado"],
       step04Tag: "Paso 04",
       deadlinesTitle: "Los plazos dejan de ser una preocupación.",
-      deadlinesDesc: "Paprs monitoriza las fechas clave, calcula el tiempo restante y te avisa con antelación suficiente para subsanar cualquier documento o cita.",
+      deadlinesDesc: "Paprs lee las fechas importantes, cuenta hacia atrás desde el plazo y te dice qué hacer primero, cuando aún hay tiempo para conseguir un documento o una cita.",
       pillsSlide4: ["Control de plazos", "Alertas tempranas", "Margen de reacción"],
       step05Tag: "Paso 05",
       whoHasTheBallTitle: "Ten claro de quién es el turno.",
@@ -571,15 +599,15 @@ export const translations: Record<BaseLanguage, Translations> = {
       tag: "Sistema Adaptativo",
       title: "Cuanto más usas Paprs,\nmejor te conoce.",
       p1: "Cada documento que subes. Cada trámite que completas. Cada duda que resuelves.",
-      p2: "Paprs comprende tu situación y se anticipa a lo que vas a necesitar, antes incluso de que tengas que buscarlo.",
-      securityDisclaimer: "Tus datos están cifrados y te pertenecen exclusivamente a ti. Nunca los compartimos.",
+      p2: "Paprs comprende tu situación y te muestra cada vez mejor lo que necesitas después, antes de que tengas que preguntar.",
+      securityDisclaimer: "Tus datos están cifrados y te pertenecen. Nunca los vendemos.",
     },
     finalCTA: {
       badge: "Disponible en España",
       title: "Tu mudanza,\nen el orden correcto.",
-      desc: "¿Te mudas a España? Ya puedes usar Paprs. ¿A otro país de Europa? Alemania es la siguiente.",
+      desc: "¿Te mudas a España? Ya puedes usar Paprs. ¿A otro país de Europa? Austria es la siguiente.",
       openAppBtn: "Abrir Paprs",
-      limitNotice: "Primera versión: hay un límite de 3 tareas por usuario mientras mejoramos el sistema para ofrecerte una mejor experiencia.",
+      limitNotice: "Primera versión: Paprs es gratis para un máximo de 3 tareas por persona mientras seguimos mejorándolo.",
       feedbackPrompt: "¿Has usado la plataforma? Envíanos tu opinión a",
       seeHowItWorks: "Ver cómo funciona ↑",
       freeToUse: "Gratis",
@@ -592,7 +620,7 @@ export const translations: Record<BaseLanguage, Translations> = {
       termsOfService: "Términos del Servicio",
       legalNotice: "Aviso Legal",
       cookies: "Cookies",
-      disclaimer: "Aviso Legal: Paprs es un software de productividad y auto-gestión administrativa. Paprs no presta asesoramiento jurídico ni fiscal vinculante, ni actúa como gestoría administrativa colegiada. Las presentaciones oficiales son realizadas por el propio interesado o mediante nuestra red de gestores colaboradores.",
+      disclaimer: "Aviso Legal: Paprs es un software de autogestión de trámites administrativos. Paprs no presta asesoramiento jurídico ni fiscal vinculante, ni actúa como gestoría administrativa colegiada. Cada usuario revisa, firma y presenta sus propias solicitudes oficiales.",
     },
     onboarding: {
       title: "Onboarding",
@@ -643,7 +671,7 @@ export const translations: Record<BaseLanguage, Translations> = {
     },
     faq: {
       badge: "Todo sobre la app Paprs",
-      title: "Mudarse en Europa:\npreguntas y respuestas",
+      title: "Mudarse a España y Europa:\npreguntas y respuestas",
       subtitle: "Qué hace Paprs, dónde funciona hoy y qué viene después.",
       factsTitle: "Instalarse, en cifras",
       facts: [
@@ -652,43 +680,71 @@ export const translations: Record<BaseLanguage, Translations> = {
         { value: "30.º", label: "de 46: Suiza en Expat Essentials (InterNations Expat Insider 2025)" },
         { value: "55%", label: "de los expatriados en España dicen que el papeleo local no es fácil, frente al 41% global (InterNations Expat Insider 2025)" },
       ],
+      sourcesLabel: "Fuentes oficiales, consultadas el 27 de diciembre de 2026:",
       items: [
         {
           tag: "Producto y Concepto",
           question: "¿Qué es Paprs?",
-          answer: "Paprs es una guía paso a paso para los trámites de cambiar de país. Tú dices de dónde vienes, adónde vas y por qué. Paprs te muestra qué papeles necesitas, en qué orden y para cuándo, con un enlace a la fuente oficial. Tú revisas, firmas y presentas todo."
+          answer: "Paprs es una guía paso a paso para los trámites de cambiar de país. Tú dices de dónde vienes, adónde vas y por qué. Paprs te muestra qué papeles necesitas, en qué orden y para cuándo, con un enlace a la fuente oficial. Tú revisas, firmas y presentas todo.",
         },
         {
-          tag: "Países",
-          question: "¿Qué países cubre Paprs?",
-          answer: "España está disponible hoy. Alemania, Suiza y Francia están previstas para el primer trimestre de 2027, empezando por Alemania. Austria y los Países Bajos están en curso. Portugal, Italia y Chequia están previstas para el tercer trimestre de 2027. Abrimos un país cada vez, cuando sus reglas se han comprobado con fuentes oficiales y se han revisado localmente. Las escenas de otros países en esta página son vistas previas."
+          tag: "NIE, TIE, certificado verde",
+          question: "¿Necesito el NIE, la TIE o el certificado verde?",
+          answer: "El NIE es un número, no una tarjeta. Si no eres de la UE y tu visado o permiso dura más de seis meses, necesitas la tarjeta TIE. Si eres ciudadano de la UE, del EEE o de Suiza y te quedas más de tres meses, necesitas el certificado de registro, de color verde. En los dos aparece tu NIE. Si no vives en España pero necesitas el número, por ejemplo para comprar una vivienda, solicitas solo el NIE con el formulario EX-15.",
+          sources: [
+            { label: "BOE: Real Decreto 1155/2024", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099" },
+            { label: "BOE: Real Decreto 240/2007", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2007-4184" },
+          ],
         },
         {
-          tag: "Paprs vs. Gestorías",
-          question: "¿En qué se diferencia Paprs de contratar una gestoría tradicional?",
-          answer: "Las gestorías tradicionales cobran cientos de euros y tardan días en responder dudas básicas. Paprs te ofrece claridad 24/7, detecta requisitos faltantes y prepara borradores oficiales con total transparencia. Paprs es un software de auto-gestión; para trámites regulados, los usuarios presentan directamente con su certificado digital o a través de nuestros gestores colaboradores."
+          tag: "Primeros pasos en España",
+          question: "¿Qué trámite va primero al mudarse a España?",
+          answer: "Empieza por el que tiene plazo. Si no eres de la UE, suele ser la TIE: tienes un mes para solicitarla, normalmente desde que entras en España, o desde tu alta en la Seguridad Social si vienes con un permiso de trabajo. Los ciudadanos de la UE, del EEE y de Suiza tienen tres meses desde su llegada para solicitar el certificado de registro. Además, toda persona que vive en España debe empadronarse. Hazlo pronto, porque muchas oficinas lo piden.",
+          sources: [
+            { label: "BOE: Real Decreto 1155/2024", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099" },
+            { label: "BOE: Real Decreto 240/2007", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2007-4184" },
+          ],
+        },
+        {
+          tag: "Padrón",
+          question: "¿Puedo empadronarme sin contrato de alquiler?",
+          answer: "A menudo, sí. El padrón refleja dónde vives de verdad, y el contrato es solo una forma de demostrarlo. En Barcelona, el propietario o el inquilino titular puede firmar una autorización. Si no tienes ningún documento del domicilio, también puedes solicitarlo, y el ayuntamiento comprueba que vives allí. En Barcelona es gratis y no necesitas tener antes el NIE.",
+          sources: [
+            { label: "BOE: instrucciones sobre el padrón (2020)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2020-4784" },
+            { label: "Ajuntament de Barcelona: padró", url: "https://www.barcelona.cat/internationalwelcome/en/procedure/registration-municipal-register-residents-city-barcelona" },
+          ],
         },
         {
           tag: "Trámites Disponibles",
           question: "¿Qué trámites puedo usar hoy en España?",
-          answer: "En España, Paprs te guía en la asignación de NIE (EX-15), expedición de tarjeta TIE (EX-17), Certificado de Registro UE (EX-18), Empadronamiento en cualquier ayuntamiento, alta de Autónomo (Modelos 036/037 y RETA), declaraciones trimestrales de impuestos (Modelos 303 e 130), Visado para Nómadas Digitales y solicitud de Ley Beckham."
+          answer: "Paprs te guía con el NIE (EX-15), la tarjeta TIE (EX-17), el registro de ciudadano de la UE (EX-18), el empadronamiento, el número de la Seguridad Social, la tarjeta sanitaria y el alta de autónomo (Modelo 036 y RETA). Para el visado de nómada digital, recibes un plan personal con la vía, los documentos, las tasas y los plazos, tanto si lo solicitas desde España como desde el extranjero. También puede rellenar con tus datos algunos formularios oficiales, como el EX-15 y el EX-18. Tú revisas, firmas y presentas cada solicitud.",
+        },
+        {
+          tag: "Cita previa",
+          question: "¿Cómo me ayuda Paprs con las citas previas de Extranjería y Policía?",
+          answer: "Las citas se agotan rápido y es fácil elegir el trámite equivocado. Paprs te dice qué oficina y qué nombre oficial del trámite buscar, y te da una lista para revisar tus papeles antes de la cita. La cita la reservas tú.",
+        },
+        {
+          tag: "Paprs vs. Gestorías",
+          question: "¿En qué se diferencia Paprs de contratar una gestoría?",
+          answer: "Una gestoría es un profesional al que pagas para que tramite y presente los papeles por ti. Paprs es una herramienta para hacerlo tú: te muestra qué pasos te corresponden, en qué orden y qué pide cada oficina. Paprs no es una gestoría ni un servicio jurídico, y nunca presenta nada por ti. Si tu caso es complejo, como un recurso tras una denegación, habla con un abogado o un gestor.",
         },
         {
           tag: "Seguridad y Bóveda",
           question: "¿Cómo protege la Bóveda de Documentos de Paprs mi información privada?",
-          answer: "La privacidad es fundamental. La Bóveda de Paprs utiliza cifrado de nivel bancario AES-256 en reposo y TLS en tránsito. Tus certificados y documentos se almacenan en servidores seguros dentro de la UE, con alertas automáticas de caducidad, y nunca se venden a terceros."
+          answer: "Tus documentos se cifran al guardarse (AES-256) y al enviarse (TLS), en servidores dentro de la UE. Paprs los organiza y te muestra cuándo uno está a punto de caducar. Tus datos son tuyos y nunca los vendemos.",
         },
         {
-          tag: "Gestor de Citas Previas",
-          question: "¿Cómo me ayuda Paprs con las citas previas de Extranjería y Policía?",
-          answer: "Conseguir cita previa en España suele ser caótico por los cupos limitados y errores de código. Paprs te indica la oficina, provincia y denominación exacta del trámite, te alerta de los horarios de apertura de citas y genera una lista para que revises la documentación antes de la cita."
+          tag: "Países",
+          question: "¿Qué países cubre Paprs?",
+          answer: "España está disponible hoy. Después tenemos previsto abrir Austria y, a continuación, Francia, los Países Bajos, Alemania y Suiza. Abrimos un país cada vez, cuando está listo. Las escenas de otros países en esta página son vistas previas.",
         },
         {
           tag: "Acceso y precios",
-          question: "¿Cómo puedo acceder a Paprs y existe una versión gratuita?",
-          answer: "Paprs ya está disponible y es gratis. Entra en app.paprs.app y crea tu cuenta. En esta primera versión hay un límite de 3 tareas por usuario mientras mejoramos el sistema. Envíanos tu opinión a people@paprs.app."
-        }
-      ]
+          question: "¿Cómo puedo acceder a Paprs? ¿Es gratis?",
+          answer: "Entra en app.paprs.app y crea tu cuenta. En esta primera versión, Paprs es gratis para un máximo de 3 tareas por persona mientras lo mejoramos. Envíanos tu opinión a people@paprs.app.",
+        },
+      ],
     },
   },
   ca: {
@@ -711,9 +767,9 @@ export const translations: Record<BaseLanguage, Translations> = {
       withoutPaprs: "SENSE PAPRS",
       withPaprs: "AMB PAPRS",
       headlineLeft: "Ofegant-te en paperassa?",
-      descLeft: "La resposta canvia segons el teu passaport, feina, família, adreça i durada de l'estada. Cada web oficial resol una sola peça. Tu has d'unir-les totes.",
-      headlineRight: "Tot resolt. Pas a pas.",
-      descRight: "Una seqüència clara per al teu trasllat, basada en regles oficials. Avui a Espanya. Després, Alemanya, Suïssa, França, Àustria i els Països Baixos.",
+      descLeft: "La resposta canvia segons la teva nacionalitat, feina, família, adreça i durada de l'estada. Cada web oficial resol una sola peça. Tu has d'unir-les totes.",
+      headlineRight: "Tràmits a Europa, pas a pas.",
+      descRight: "El teu NIE, TIE, padró i altres tràmits en l'ordre correcte, amb terminis i enllaços oficials. Avui a Espanya. Després, Àustria, França i els Països Baixos.",
       getStarted: "Més informació",
       scroll: "Desplaçar",
       scrollToContinue: "desplaça per continuar",
@@ -727,12 +783,12 @@ export const translations: Record<BaseLanguage, Translations> = {
       ],
       fromConfusionTag: "De la confusió a l'acció",
       turnsMazeTitle: "Paprs converteix el laberint en el teu proper pas.",
-      turnsMazeDesc: "En lloc d'obrir deu pestanyes i desxifrar terminologia jurídica, reps un pla personal que t'indica què és prioritari, què pot esperar i què pot preparar Paprs per tu.",
+      turnsMazeDesc: "En lloc d'obrir deu pestanyes i desxifrar llenguatge jurídic, reps un pla personal. Et diu què és urgent ara, què pot esperar i quins formularis pot omplir Paprs amb les teves dades.",
       pillsSlide0: ["Una sola ruta", "Una acció clara", "Cap pas en va"],
       segSocialRouteReady: "Ruta de Seguretat Social a punt",
       step01Tag: "Pas 01",
       tellOnceTitle: "Explica-ho a Paprs una sola vegada.",
-      tellOnceDesc: "Paprs només pregunta allò que canvia la teva via legal: d'on vens, a quin país vas, per què i quins terminis són crítics. Cada resposta descarta tràmits innecessaris.",
+      tellOnceDesc: "Paprs només pregunta el que canvia la teva ruta: d'on vens, a quin país vas, per què i què és urgent. Cada resposta descarta tràmits que no t'afecten.",
       pillsSlide1: ["Preguntes directes", "Sense llistes genèriques"],
       step02Tag: "Pas 02",
       phase1Title: "Primer, Paprs comprèn el cas.",
@@ -750,7 +806,7 @@ export const translations: Record<BaseLanguage, Translations> = {
       pillsSlide3: ["Llest", "En espera", "Bloquejat"],
       step04Tag: "Pas 04",
       deadlinesTitle: "Els terminis deixen de viure al teu cap.",
-      deadlinesDesc: "Paprs monitora les dates clau, compta enrere des del límit i t'avisa amb temps suficient per esmenar qualsevol document o cita.",
+      deadlinesDesc: "Paprs llegeix les dates importants, compta enrere des del termini i et diu què has de fer primer, quan encara hi ha temps per aconseguir un document o una cita.",
       pillsSlide4: ["Control de terminis", "Alertes primerenques", "Marge de reacció"],
       step05Tag: "Pas 05",
       whoHasTheBallTitle: "Tingues clar de qui és el torn.",
@@ -916,15 +972,15 @@ export const translations: Record<BaseLanguage, Translations> = {
       tag: "Sistema Adaptatiu",
       title: "Com més fas servir Paprs,\nmillor et coneix.",
       p1: "Cada document que penges. Cada tràmit que completes. Cada dubte que resols.",
-      p2: "Paprs comprèn la teva situació i s'anticipa al que necessitaràs, abans i tot que hagis de buscar-ho.",
-      securityDisclaimer: "Les teves dades estan xifrades i et pertanyen exclusivament a tu. Mai les compartim.",
+      p2: "Paprs comprèn la teva situació i et mostra cada vegada millor què necessites després, abans que ho hagis de preguntar.",
+      securityDisclaimer: "Les teves dades estan xifrades i et pertanyen. No les venem mai.",
     },
     finalCTA: {
       badge: "Disponible a Espanya",
       title: "El teu trasllat,\nen l'ordre correcte.",
-      desc: "Et trasllades a Espanya? Ja pots fer servir Paprs. A un altre país d'Europa? Alemanya és la següent.",
+      desc: "Et trasllades a Espanya? Ja pots fer servir Paprs. A un altre país d'Europa? Àustria és la següent.",
       openAppBtn: "Obrir Paprs",
-      limitNotice: "Primera versió: hi ha un límit de 3 tasques per usuari mentre millorem el sistema per oferir-te una millor experiència.",
+      limitNotice: "Primera versió: Paprs és gratuït per a un màxim de 3 tasques per persona mentre el continuem millorant.",
       feedbackPrompt: "Has fet servir la plataforma? Envia'ns la teva opinió a",
       seeHowItWorks: "Veure com funciona ↑",
       freeToUse: "Gratuït",
@@ -937,7 +993,7 @@ export const translations: Record<BaseLanguage, Translations> = {
       termsOfService: "Termes del Servei",
       legalNotice: "Avís Legal",
       cookies: "Cookies",
-      disclaimer: "Avís Legal: Paprs és un programari de productivitat i autogestió administrativa. Paprs no presta assessorament jurídic ni fiscal vinculant, ni actua com a gestoria administrativa col·legiada. Les presentacions oficials són realitzades pel propi interessat o mitjançant la nostra xarxa de gestors col·laboradors.",
+      disclaimer: "Avís Legal: Paprs és un programari d'autogestió de tràmits administratius. Paprs no presta assessorament jurídic ni fiscal vinculant, ni actua com a gestoria administrativa col·legiada. Cada usuari revisa, signa i presenta les seves pròpies sol·licituds oficials.",
     },
     onboarding: {
       title: "Onboarding",
@@ -988,7 +1044,7 @@ export const translations: Record<BaseLanguage, Translations> = {
     },
     faq: {
       badge: "Tot sobre l'app Paprs",
-      title: "Traslladar-se per Europa:\npreguntes i respostes",
+      title: "Traslladar-se a Espanya i Europa:\npreguntes i respostes",
       subtitle: "Què fa Paprs, on funciona avui i què ve després.",
       factsTitle: "Instal·lar-se, en xifres",
       facts: [
@@ -997,43 +1053,71 @@ export const translations: Record<BaseLanguage, Translations> = {
         { value: "30è", label: "de 46: Suïssa a Expat Essentials (InterNations Expat Insider 2025)" },
         { value: "55%", label: "dels expatriats a Espanya diuen que el paperam local no és fàcil, davant del 41% global (InterNations Expat Insider 2025)" },
       ],
+      sourcesLabel: "Fonts oficials, consultades el 27 de desembre de 2026:",
       items: [
         {
           tag: "Producte i Concepte",
           question: "Què és Paprs?",
-          answer: "Paprs és una guia pas a pas per als tràmits de canviar de país. Tu dius d'on vens, on vas i per què. Paprs et mostra quins papers necessites, en quin ordre i per a quan, amb un enllaç a la font oficial. Tu revises, signes i presentes tot."
+          answer: "Paprs és una guia pas a pas per als tràmits de canviar de país. Tu dius d'on vens, on vas i per què. Paprs et mostra quins papers necessites, en quin ordre i per a quan, amb un enllaç a la font oficial. Tu revises, signes i presentes tot.",
         },
         {
-          tag: "Països",
-          question: "Quins països cobreix Paprs?",
-          answer: "Espanya està disponible avui. Alemanya, Suïssa i França estan previstes per al primer trimestre del 2027, començant per Alemanya. Àustria i els Països Baixos estan en curs. Portugal, Itàlia i Txèquia estan previstes per al tercer trimestre del 2027. Obrim un país cada vegada, quan les seves regles s'han comprovat amb fonts oficials i s'han revisat localment. Les escenes d'altres països en aquesta pàgina són vistes prèvies."
+          tag: "NIE, TIE, certificat verd",
+          question: "Necessito el NIE, la TIE o el certificat verd?",
+          answer: "El NIE és un número, no una targeta. Si no ets de la UE i el teu visat o permís dura més de sis mesos, necessites la targeta TIE. Si ets ciutadà de la UE, de l'EEE o de Suïssa i et quedes més de tres mesos, necessites el certificat de registre, de color verd. En tots dos apareix el teu NIE. Si no vius a Espanya però necessites el número, per exemple per comprar un habitatge, demanes només el NIE amb el formulari EX-15.",
+          sources: [
+            { label: "BOE: Real Decreto 1155/2024", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099" },
+            { label: "BOE: Real Decreto 240/2007", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2007-4184" },
+          ],
         },
         {
-          tag: "Paprs vs. Gestories",
-          question: "En què es diferencia Paprs de contractar una gestoria tradicional?",
-          answer: "Les gestories tradicionals cobren centenars d'euros i sovint triguen dies a respondre preguntes bàsiques. Paprs t'ofereix claredat instantània 24/7, detecta requisits que falten i prepara esborranys oficials amb total transparència. Paprs és un programari d'autogestió; per a tràmits regulats, els usuaris presenten directament amb el seu certificat digital o a través dels nostres gestors col·laboradors."
+          tag: "Primers passos a Espanya",
+          question: "Quin tràmit va primer quan et trasllades a Espanya?",
+          answer: "Comença pel que té termini. Si no ets de la UE, sol ser la TIE: tens un mes per demanar-la, normalment des que entres a Espanya, o des de la teva alta a la Seguretat Social si vens amb un permís de treball. Els ciutadans de la UE, de l'EEE i de Suïssa tenen tres mesos des de l'arribada per demanar el certificat de registre. A més, tothom qui viu a Espanya s'ha d'empadronar. Fes-ho aviat, perquè moltes oficines ho demanen.",
+          sources: [
+            { label: "BOE: Real Decreto 1155/2024", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099" },
+            { label: "BOE: Real Decreto 240/2007", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2007-4184" },
+          ],
+        },
+        {
+          tag: "Padró",
+          question: "Em puc empadronar sense contracte de lloguer?",
+          answer: "Sovint, sí. El padró reflecteix on vius de debò, i el contracte és només una manera de demostrar-ho. A Barcelona, el propietari o el llogater titular pot signar una autorització. Si no tens cap document del domicili, també ho pots sol·licitar, i l'ajuntament comprova que hi vius. A Barcelona és gratuït i no cal tenir abans el NIE.",
+          sources: [
+            { label: "BOE: instrucciones sobre el padrón (2020)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2020-4784" },
+            { label: "Ajuntament de Barcelona: padró", url: "https://www.barcelona.cat/internationalwelcome/en/procedure/registration-municipal-register-residents-city-barcelona" },
+          ],
         },
         {
           tag: "Tràmits Disponibles",
           question: "Quins tràmits puc fer servir avui a Espanya?",
-          answer: "A Espanya, Paprs et guia en l'assignació de NIE (EX-15), expedició de targeta TIE (EX-17), Certificat de Registre UE (EX-18), Empadronament a qualsevol ajuntament, alta d'Autònom (Models 036/037 i RETA), declaracions trimestrals d'impostos (Models 303 i 130), Visat per a Nòmades Digitals i Llei Beckham."
+          answer: "Paprs et guia amb el NIE (EX-15), la targeta TIE (EX-17), el registre de ciutadà de la UE (EX-18), l'empadronament, el número de la Seguretat Social, la targeta sanitària i l'alta d'autònom (Model 036 i RETA). Per al visat de nòmada digital, reps un pla personal amb la via, els documents, les taxes i els terminis, tant si el demanes des d'Espanya com des de l'estranger. També pot omplir amb les teves dades alguns formularis oficials, com l'EX-15 i l'EX-18. Tu revises, signes i presentes cada sol·licitud.",
+        },
+        {
+          tag: "Cita prèvia",
+          question: "Com m'ajuda Paprs amb les cites prèvies d'Estrangeria i Policia?",
+          answer: "Les cites s'esgoten de pressa i és fàcil triar el tràmit equivocat. Paprs et diu quina oficina i quin nom oficial del tràmit has de buscar, i et dona una llista per revisar els papers abans de la cita. La cita la reserves tu.",
+        },
+        {
+          tag: "Paprs vs. Gestories",
+          question: "En què es diferencia Paprs de contractar una gestoria?",
+          answer: "Una gestoria és un professional a qui pagues perquè tramiti i presenti els papers per tu. Paprs és una eina per fer-ho tu: et mostra quins passos et corresponen, en quin ordre i què demana cada oficina. Paprs no és una gestoria ni un servei jurídic, i mai no presenta res per tu. Si el teu cas és complex, com un recurs després d'una denegació, parla amb un advocat o un gestor.",
         },
         {
           tag: "Seguretat i Caixa Forta",
           question: "Com protegeix la Caixa Forta de Paprs la meva informació privada?",
-          answer: "La privadesa és fonamental. La Caixa Forta de Paprs utilitza xifratge de nivell bancari AES-256 en repòs i TLS en trànsit. Els teus certificats i documents s'emmagatzemen en servidors segurs dins de la UE, amb alertes automàtiques de caducitat, i mai no es venen a tercers."
+          answer: "Els teus documents es xifren quan es desen (AES-256) i quan s'envien (TLS), en servidors dins de la UE. Paprs els organitza i et mostra quan un està a punt de caducar. Les teves dades són teves i no les venem mai.",
         },
         {
-          tag: "Gestor de Cites Prèvies",
-          question: "Com m'ajuda Paprs amb les cites prèvies d'Estrangeria i Policia?",
-          answer: "Aconseguir cita prèvia a Espanya sol ser caòtic pels torns limitats i errors de codi de tràmit. Paprs t'indica l'oficina, província i denominació exacta del tràmit, t'alerta dels patrons d'alliberament de torns i genera una llista perquè revisis la documentació abans de la cita."
+          tag: "Països",
+          question: "Quins països cobreix Paprs?",
+          answer: "Espanya està disponible avui. Després tenim previst obrir Àustria i, a continuació, França, els Països Baixos, Alemanya i Suïssa. Obrim un país cada vegada, quan està a punt. Les escenes d'altres països en aquesta pàgina són vistes prèvies.",
         },
         {
           tag: "Accés i preus",
-          question: "Com puc accedir a Paprs i hi ha una versió gratuïta?",
-          answer: "Paprs ja està disponible i és gratuït. Entra a app.paprs.app i crea el teu compte. En aquesta primera versió hi ha un límit de 3 tasques per usuari mentre millorem el sistema. Envia'ns la teva opinió a people@paprs.app."
-        }
-      ]
+          question: "Com puc accedir a Paprs? És gratuït?",
+          answer: "Entra a app.paprs.app i crea el teu compte. En aquesta primera versió, Paprs és gratuït per a un màxim de 3 tasques per persona mentre el millorem. Envia'ns la teva opinió a people@paprs.app.",
+        },
+      ],
     },
   },
 };

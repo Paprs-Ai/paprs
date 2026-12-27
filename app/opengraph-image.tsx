@@ -64,7 +64,7 @@ export default async function Image() {
               color: "#a1a1aa",
             }}
           >
-            Live in Spain · Germany next
+            Live in Spain · Austria next
           </div>
         </div>
 
@@ -110,11 +110,11 @@ export default async function Image() {
         >
           {[
             "Spain",
+            "Austria",
+            "France",
+            "Netherlands",
             "Germany",
             "Switzerland",
-            "France",
-            "Austria",
-            "Netherlands",
           ].map((tag) => (
             <div
               key={tag}

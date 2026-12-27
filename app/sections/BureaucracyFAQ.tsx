@@ -42,7 +42,7 @@ export default function BureaucracyFAQ() {
           </div>
 
           <div>
-            <p className="mb-2.5 font-mono text-[9px] font-bold uppercase tracking-widest text-zinc-400">
+            <p className="mb-2.5 font-mono text-[9px] font-bold uppercase tracking-widest text-zinc-500">
               {dict.faq.factsTitle}
             </p>
             <div className="grid grid-cols-2 gap-2.5">
@@ -110,6 +110,25 @@ export default function BureaucracyFAQ() {
                   >
                     <div className="border-t border-zinc-200/60 px-4 pt-2 pb-3.5 font-sans text-xs leading-relaxed text-zinc-600 sm:px-5 sm:pb-4 sm:text-[13px]">
                       <p>{item.answer}</p>
+                      {item.sources && (
+                        <p className="mt-2 text-[11px] text-zinc-500">
+                          {dict.faq.sourcesLabel}{" "}
+                          {item.sources.map((source, i) => (
+                            <React.Fragment key={source.url}>
+                              {i > 0 && " · "}
+                              <a
+                                href={source.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                tabIndex={isOpen ? undefined : -1}
+                                className="underline underline-offset-2 hover:text-black"
+                              >
+                                {source.label}
+                              </a>
+                            </React.Fragment>
+                          ))}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

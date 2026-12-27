@@ -174,39 +174,6 @@ export default function HeroAndPain() {
               />
             </div>
 
-            {/* Legacy combined mobile hero is replaced by the stacked split below. */}
-            <div
-              className="mobile-hero hidden"
-              style={{ opacity: heroTextOpacity }}
-            >
-              <div className="inline-flex items-center gap-1.5 bg-zinc-100 border border-zinc-300/80 px-3 py-1 rounded-full text-[9px] font-mono font-bold uppercase tracking-widest text-black mb-4 shadow-2xs">
-                <span className="text-zinc-500">{dict.hero.withoutPaprs}</span>
-                <span className="text-zinc-400">→</span>
-                <span className="text-black">{dict.hero.withPaprs}</span>
-              </div>
-
-              <div className="max-w-md w-full p-5 sm:p-7 rounded-3xl glass-card-subtle transition-all pointer-events-auto border border-zinc-200/80 shadow-xl bg-white/90 backdrop-blur-md">
-                <h1 className="text-3xl sm:text-4xl font-black tracking-[-0.04em] font-syne leading-[1.05] mb-2.5 text-black">
-                  {headlineLeft}
-                  <span className="block text-zinc-500 font-semibold text-2xl sm:text-3xl mt-1">
-                    {headlineRight}
-                  </span>
-                </h1>
-
-                <p className="font-sans text-xs sm:text-sm text-zinc-600 leading-relaxed font-medium mb-5 max-w-xs mx-auto">
-                  {dict.hero.descRight}
-                </p>
-
-                <a
-                  href="#pain"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-black text-white border border-black hover:bg-zinc-800 transition-all font-syne font-bold text-xs tracking-wider uppercase shadow-md active:scale-95"
-                >
-                  {dict.hero.getStarted}
-                  <ChevronRight className="w-3.5 h-3.5 text-white" />
-                </a>
-              </div>
-            </div>
-
             {/* Problem / solution split: horizontal on desktop, vertical on narrow screens. */}
             <div
               className="hero-split pointer-events-none absolute inset-0 z-30 flex flex-col lg:flex-row"
@@ -217,7 +184,7 @@ export default function HeroAndPain() {
                 <div
                   className="hero-split-card glass-card-subtle max-w-xl rounded-3xl p-4 transition-all sm:p-6 lg:p-8"
                 >
-                  <h1 className="hero-split-heading mb-2 font-syne text-2xl leading-[0.98] font-black tracking-[-0.04em] text-black sm:mb-3 sm:text-4xl lg:mb-5 lg:text-[4rem] xl:text-[4.75rem]">
+                  <div className="hero-split-heading heading-type mb-2 font-syne text-2xl leading-[0.98] font-black tracking-[-0.04em] text-black sm:mb-3 sm:text-4xl lg:mb-5 lg:text-[4rem] xl:text-[4.75rem]">
                     {headlineLeft.split(" ").map((word, wi) => (
                       <span key={wi} className="inline-block whitespace-nowrap mr-[0.16em]">
                         {word.split("").map((ch, ci) => (
@@ -231,9 +198,11 @@ export default function HeroAndPain() {
                             }}
                           >{ch}</span>
                         ))}
+                        {/* Keeps the words apart for search engines and screen readers; it has no width at the end of a line. */}
+                        {" "}
                       </span>
                     ))}
-                  </h1>
+                  </div>
                   <p className="hero-split-description max-w-md font-sans text-[11px] leading-relaxed font-medium text-zinc-600 sm:text-sm lg:text-base">
                     {dict.hero.descLeft}
                   </p>
@@ -260,6 +229,8 @@ export default function HeroAndPain() {
                             }}
                           >{ch}</span>
                         ))}
+                        {/* Keeps the words apart for search engines and screen readers; it has no width at the end of a line. */}
+                        {" "}
                       </span>
                     ))}
                   </h1>

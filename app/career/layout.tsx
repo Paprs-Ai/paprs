@@ -1,7 +1,7 @@
 import { pageMetadata } from "../seo";
 
 export const metadata = pageMetadata({
-  title: "Careers — Open Roles in Legal, Tax and Product Design",
+  title: "Careers: Legal, Tax and Product Design Roles",
   description:
     "Join Paprs and help expats, freelancers and digital nomads get through Spanish and European bureaucracy. Open roles: co-founder (legal, tax and ops), product designer and startup mentor.",
   path: "/career",

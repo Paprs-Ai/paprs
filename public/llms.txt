@@ -1,27 +1,21 @@
 # Paprs (paprs.app)
 
-> Paprs is a step-by-step guide to the paperwork of moving country in Europe. It is live in Spain. Germany, Switzerland and France are planned for Q1 2027, Germany first. Austria and the Netherlands are in progress. Portugal, Italy and Czechia are planned for Q3 2027. None of these eight is available yet.
+> Paprs is a step-by-step guide to the paperwork of moving country in Europe. It is live in Spain. Austria, France, the Netherlands, Germany and Switzerland are planned next, in that order, one at a time. None of those five is available yet.
 
-## Overview
-Paprs helps expats, digital nomads, remote workers, students, and autonomous contractors in Spain handle complex administrative processes without stress or exorbitant gestoría fees.
+Paprs shows people which papers they need, in what order and by when, with links to official sources. Users check, sign and submit everything themselves. Paprs is not a gestoría or a legal service.
 
-## Core Features & Modules (Spain)
-- **NIE & TIE**: Step-by-step appointment booking (Cita Previa), document checklists, form completion guides (EX-15, EX-18, EX-17), and regional requirements.
-- **Empadronamiento (Padrón)**: Town hall registration guides for Madrid, Barcelona, Valencia, and across all Spanish autonomous communities.
-- **Autónomo Engine**: Freelancer registration (Alta en Hacienda Modelo 036/037, Seguridad Social RETA), quarterly VAT (IVA Modelo 303), income tax (IRPF Modelo 130), and flat-rate cuota reducida optimization.
-- **Digital Nomad Visa & Beckham Law**: Eligibility calculation, application timeline, required documents, apostilles, and sworn translations.
-- **Document Vault**: Encrypted cloud storage for certificates, padrón volante, bank statements, and tax returns with expiration alerts.
-- **Dynamic Timeline**: Personalized relocation roadmap tailored to citizenship, visa type, and destination city.
+## What it covers in Spain
+- NIE (form EX-15), TIE card (EX-17) and EU citizen registration certificate (EX-18)
+- Padrón (empadronamiento)
+- Social Security number and health card
+- Registering as autónomo (Modelo 036 and RETA)
+- Digital nomad visa: a personal plan with route, documents, fees and deadlines. Users file the application themselves
+- Checklists for cita previa appointments; users book the appointment themselves
+- Encrypted document vault that shows when a document is about to expire
 
-## Technical Architecture
-- **Framework**: Next.js 16 (App Router), React 19, TypeScript
-- **Styling**: Tailwind CSS v4, dark mode first
-- **Internationalization**: English and Spanish multi-language support
-- **Hosting & APIs**: Edge-optimized, Supabase PostgreSQL & Auth
-
-## Links & Resources
-- Website: https://www.paprs.app
-- App (live, free, limit of 3 tasks per user for now): https://app.paprs.app
-- Feedback: people@paprs.app
-- Documentation: https://www.paprs.app/llms-full.txt
+## Links
+- Website: https://www.paprs.app (also in Spanish /es, Catalan /ca, German /de, French /fr and Dutch /nl)
+- App (free for up to 3 tasks per person): https://app.paprs.app
+- Questions and answers: https://www.paprs.app/llms-full.txt
 - Sitemap: https://www.paprs.app/sitemap.xml
+- Feedback: people@paprs.app

@@ -1,9 +1,9 @@
 /**
  * One source of truth for the countries shown on the marketing page.
  *
- * Spain is live. The launch quarters ("next" is Q1 2027, "later" is Q3 2027) were
- * decided in December 2026; the labels are in app/i18n. A country only
- * becomes "live" when its gate in the country rollout plan is met.
+ * Spain is live. The planned order (Austria, France, Netherlands, Germany, Switzerland)
+ * is LAUNCH_ORDER below; we publish no dates. A country only becomes "live" when its
+ * gate in the country rollout plan is met.
  *
  * Names of papers and offices stay in the local language on purpose: that is what
  * people see on the real form. Translated text lives in app/i18n/europe.ts.
@@ -92,7 +92,7 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     localName: "Deutschland",
     mapName: "Germany",
     city: "Berlin",
-    status: "next",
+    status: "building",
     coords: [13.405, 52.52],
     paper: {
       title: "Meldebestätigung",
@@ -129,7 +129,7 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     localName: "Schweiz",
     mapName: "Switzerland",
     city: "Zürich",
-    status: "next",
+    status: "building",
     coords: [8.5417, 47.3769],
     paper: {
       title: "Ausländerausweis B",
@@ -203,7 +203,7 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     localName: "Österreich",
     mapName: "Austria",
     city: "Wien",
-    status: "building",
+    status: "next",
     coords: [16.3738, 48.2082],
     paper: {
       title: "Meldezettel",
@@ -240,7 +240,7 @@ export const COUNTRIES: Record<CountryCode, Country> = {
     localName: "Nederland",
     mapName: "Netherlands",
     city: "Amsterdam",
-    status: "building",
+    status: "next",
     coords: [4.9041, 52.3676],
     paper: {
       title: "BRP-inschrijving",
@@ -297,3 +297,6 @@ const LATER: MapCountry[] = [
 ];
 
 export const MAP_COUNTRIES: MapCountry[] = [...COUNTRY_LIST, ...LATER];
+
+/** The order in which countries open, used by the launch list. The map keeps its own route. */
+export const LAUNCH_ORDER: MapCode[] = ["ES", "AT", "FR", "NL", "DE", "CH", "PT", "IT", "CZ"];
