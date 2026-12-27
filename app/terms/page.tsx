@@ -59,10 +59,10 @@ export default function TermsPage() {
         </h1>
         <p className="mt-2 font-mono text-xs text-zinc-400">
           {language === "es"
-            ? "Última actualización: 1 de septiembre de 2026"
+            ? "Última actualización: 27 de diciembre de 2026"
             : language === "ca"
-            ? "Darrera actualització: 1 de setembre de 2026"
-            : "Last updated: September 1, 2026"}
+            ? "Darrera actualització: 27 de desembre de 2026"
+            : "Last updated: December 27, 2026"}
         </p>
 
         <hr className="my-8 border-zinc-200" />
@@ -82,7 +82,7 @@ export default function TermsPage() {
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-zinc-700 sm:text-sm">
               {language === "es"
-                ? "Paprs es una herramienta tecnológica de auto-gestión y productividad administrativa. Paprs NO es una gestoría administrativa colegiada ni una firma jurídica, y en ningún caso presta asesoramiento legal, fiscal o tributario vinculante. El usuario es responsable de verificar los requisitos oficiales y de la veracidad de la información aportada. La presentación de trámites ante organismos públicos es responsabilidad del usuario o, en su caso, de los profesionales colegiados colaboradores que el usuario decida contratar expresamente."
+                ? "Paprs es una herramienta tecnológica de auto-gestión y productividad administrativa. Paprs NO es una gestoría administrativa colegiada ni una firma jurídica, y en ningún caso presta asesoramiento legal, fiscal o tributario vinculante. El usuario es responsable de verificar los requisitos oficiales y de la veracidad de la información aportada. La presentación de trámites ante organismos públicos es responsabilidad del usuario o, en su caso, del profesional que el usuario contrate por su cuenta."
                 : language === "ca"
                 ? "Paprs és una eina tecnològica d'autogestió i productivitat administrativa. Paprs NO és una gestoria administrativa col·legiada ni un bufet jurídic, i en cap cas presta assessorament legal o fiscal vinculant. L'usuari és responsable de verificar els requisits oficials."
                 : "Paprs is a technology self-management and administrative productivity tool. Paprs is NOT a licensed Gestoría Administrativa or law firm, and does not provide binding legal or tax advice. Users remain solely responsible for verifying official requirements and ensuring the veracity of information submitted to government portals."}

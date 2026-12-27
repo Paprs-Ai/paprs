@@ -92,7 +92,7 @@ const jsonLd = {
       url: siteUrl,
       name: "Paprs",
       description:
-        "Step-by-step guide to the paperwork of moving country in Europe. Live in Spain; more countries in progress.",
+        "Step-by-step guide to the paperwork of moving country in Europe. Live in Spain; more countries planned.",
       inLanguage: ["en", "es", "ca", "de", "fr", "nl"],
       publisher: { "@id": `${siteUrl}/#organization` },
     },

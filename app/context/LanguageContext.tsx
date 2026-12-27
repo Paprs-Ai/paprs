@@ -1,10 +1,10 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { europeCopy, type EuropeCopy } from "../i18n/europe";
 import type { BaseLanguage, Language, Locale, Translations } from "../i18n/language.types";
-import { homePath, isLanguage } from "../i18n/routes";
+import { homePath, isHomePath, isLanguage } from "../i18n/routes";
 import { translations } from "../i18n/translations";
 
 interface LanguageContextValue {
@@ -45,7 +45,8 @@ function save(language: Language) {
 /** Every page except the home page: one address, and the text follows the saved choice. */
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState(INITIAL);
-  const wanted = useRef<Language>("en");
+  const wanted = useRef<Language | null>("en");
+  const onHome = isHomePath(usePathname());
 
   const show = useCallback(async (language: Language) => {
     wanted.current = language;
@@ -60,7 +61,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // Runs again when the visitor leaves the home page, where the language may have changed.
   useEffect(() => {
+    if (onHome) {
+      // The address decides there (see HomeLanguage): load nothing, and drop a load still under way.
+      wanted.current = null;
+      return;
+    }
     let saved: string | null = null;
     try {
       saved = window.localStorage.getItem(STORAGE_KEY);
@@ -69,7 +76,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
     // English for everyone until they pick a language themselves.
     if (isLanguage(saved)) show(saved);
-  }, [show]);
+  }, [show, onHome]);
 
   const setLanguage = useCallback(
     (lang: Language) => {
@@ -89,8 +96,9 @@ export function HomeLanguage({ language, locale, children }: { language: Languag
 
   useEffect(() => {
     document.documentElement.lang = language;
-    // The legal and career pages follow the language the visitor was reading.
-    save(language);
+    // The legal and career pages follow the language the visitor was reading. A plain
+    // visit to "/" is not a choice, though, so it must not replace a saved language.
+    if (language !== "en") save(language);
   }, [language]);
 
   const value = useMemo<LanguageContextValue>(

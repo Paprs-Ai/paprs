@@ -8,7 +8,16 @@ import { HOME_META, LANGUAGE_CODES, TRANSLATED, homePath } from "./i18n/routes";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.paprs.app";
 
 /** A page that sets its own Open Graph text loses the image from app/opengraph-image.tsx, so name it. */
-const SHARE_IMAGE = [{ url: "/opengraph-image", width: 1200, height: 630 }];
+const SHARE_IMAGE = [
+  {
+    // Raise the number when the picture changes: social networks keep the old one per address.
+    url: "/opengraph-image?v=2",
+    width: 1200,
+    height: 630,
+    type: "image/png",
+    alt: "Paprs: moving country in Europe, step by step",
+  },
+];
 
 /** Every indexable page, with the date its content last really changed. */
 export const INDEXABLE_PAGES: { path: string; lastModified: string }[] = [
@@ -16,9 +25,9 @@ export const INDEXABLE_PAGES: { path: string; lastModified: string }[] = [
   ...TRANSLATED.map((lang) => ({ path: homePath(lang), lastModified: "2026-12-27" })),
   { path: "/career", lastModified: "2026-12-05" },
   { path: "/privacy", lastModified: "2026-09-01" },
-  { path: "/terms", lastModified: "2026-09-01" },
+  { path: "/terms", lastModified: "2026-12-27" },
   { path: "/cookies", lastModified: "2026-09-01" },
-  { path: "/aviso-legal", lastModified: "2026-09-01" },
+  { path: "/aviso-legal", lastModified: "2026-12-27" },
 ];
 
 /**

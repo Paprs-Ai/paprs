@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Check, ChevronDown } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { Language } from "../i18n/language.types";
@@ -16,9 +17,13 @@ const LANGUAGES: { code: Language; title: string }[] = [
   { code: "nl", title: "Nederlands" },
 ];
 
+/** Set when a choice opens another address: that page mounts a new switcher, which takes the focus back. */
+let refocus = false;
+
 /** Pull-down menu: the current language is ticked, arrow keys move, Escape closes. */
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { language, setLanguage, hasOwnUrl } = useLanguage();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -35,9 +40,18 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open]);
 
+  useEffect(() => {
+    if (!refocus) return;
+    refocus = false;
+    button.current?.focus({ preventScroll: true });
+  }, [language]);
+
   // The menu must be visible before it can take focus, hence the frame.
   const openAt = (index: number) => {
     setOpen(true);
+    if (hasOwnUrl) {
+      for (const { code } of LANGUAGES) if (code !== language) router.prefetch(homePath(code));
+    }
     requestAnimationFrame(() => items.current[index]?.focus({ preventScroll: true }));
   };
 
@@ -61,6 +75,10 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       close();
     } else if (e.key === "Tab") {
       setOpen(false);
+    } else if (e.key === " " && hasOwnUrl && at >= 0) {
+      // Links ignore Space, but menu items must react to it. Buttons already do.
+      e.preventDefault();
+      items.current[at]?.click();
     } else if (target >= 0 && e.key !== " ") {
       e.preventDefault();
       items.current[target]?.focus({ preventScroll: true });
@@ -126,6 +144,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
             </>
           );
           const choose = () => {
+            refocus = hasOwnUrl && !on;
             setLanguage(lang.code);
             close();
           };

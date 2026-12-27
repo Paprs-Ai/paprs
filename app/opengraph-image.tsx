@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Paprs — Moving country, step by step";
+export const alt = "Paprs: moving country in Europe, step by step";
 export const size = {
   width: 1200,
   height: 630,

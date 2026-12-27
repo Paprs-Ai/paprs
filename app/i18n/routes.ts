@@ -12,6 +12,9 @@ export const isLanguage = (value: string | null): value is Language =>
 
 export const homePath = (language: Language) => (language === "en" ? "/" : `/${language}`);
 
+/** True for the addresses that decide the language themselves. */
+export const isHomePath = (pathname: string) => LANGUAGE_CODES.some((code) => homePath(code) === pathname);
+
 /** Title and description of the home page in each language, as shown in search results. */
 export const HOME_META: Record<Language, { title: string; description: string; ogLocale: string }> = {
   en: {

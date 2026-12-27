@@ -269,16 +269,6 @@ p {
     mask-image: none !important;
   }
 
-  .mobile-hero > .glass-card-subtle::before {
-    background: radial-gradient(
-      ellipse at center,
-      rgba(255, 255, 255, 0.96) 0%,
-      rgba(255, 255, 255, 0.9) 52%,
-      rgba(255, 255, 255, 0.58) 78%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  }
-
   .pain-slide-layout {
     flex-direction: column;
     align-items: center;
@@ -536,25 +526,6 @@ p {
 }
 
 @media (max-height: 620px) and (max-width: 699px) {
-  .mobile-hero {
-    justify-content: center;
-    padding-top: 4.25rem;
-    padding-bottom: 0.5rem;
-  }
-
-  .mobile-hero > .glass-card-subtle {
-    padding: 1rem;
-  }
-
-  .mobile-hero > .glass-card-subtle h1 {
-    margin-bottom: 0.5rem;
-    font-size: clamp(1.75rem, 9vw, 2.25rem);
-  }
-
-  .mobile-hero > .glass-card-subtle h1 span {
-    font-size: clamp(1.35rem, 7vw, 1.875rem);
-  }
-
   .hero-chaos-pile {
     --hero-chaos-scale: 0.44;
   }
@@ -684,29 +655,6 @@ p {
   .hero-split-card > a {
     margin-top: 0.25rem;
     padding-block: 0.4rem;
-  }
-
-  .mobile-hero {
-    padding-top: 4.5rem;
-    padding-bottom: 0.75rem;
-  }
-
-  .mobile-hero > .glass-card-subtle {
-    max-width: 34rem;
-    padding: 1rem 1.5rem;
-  }
-
-  .mobile-hero > .glass-card-subtle h1 {
-    margin-bottom: 0.5rem;
-    font-size: clamp(1.85rem, 5vw, 2.5rem);
-  }
-
-  .mobile-hero > .glass-card-subtle h1 span {
-    font-size: clamp(1.45rem, 4vw, 2rem);
-  }
-
-  .mobile-hero > .glass-card-subtle p {
-    margin-bottom: 0.75rem;
   }
 
   .hero-chaos-pile {

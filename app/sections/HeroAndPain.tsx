@@ -185,23 +185,29 @@ export default function HeroAndPain() {
                   className="hero-split-card glass-card-subtle max-w-xl rounded-3xl p-4 transition-all sm:p-6 lg:p-8"
                 >
                   <div className="hero-split-heading heading-type mb-2 font-syne text-2xl leading-[0.98] font-black tracking-[-0.04em] text-black sm:mb-3 sm:text-4xl lg:mb-5 lg:text-[4rem] xl:text-[4.75rem]">
-                    {headlineLeft.split(" ").map((word, wi) => (
-                      <span key={wi} className="inline-block whitespace-nowrap mr-[0.16em]">
-                        {word.split("").map((ch, ci) => (
-                          <span
-                            key={ci}
-                            className="inline-block transition-all duration-700 ease-out"
-                            style={{
-                              transform: lettersAnimate ? "translateY(0)" : "translateY(20px)",
-                              opacity: lettersAnimate ? 1 : 0,
-                              transitionDelay: `${(wi * 8 + ci) * 15}ms`,
-                            }}
-                          >{ch}</span>
-                        ))}
-                        {/* Keeps the words apart for search engines and screen readers; it has no width at the end of a line. */}
-                        {" "}
-                      </span>
-                    ))}
+                    {/* Read aloud as one sentence; the animated copy below is one element per letter. */}
+                    <span className="sr-only">{headlineLeft}</span>{" "}
+                    <span aria-hidden="true">
+                      {headlineLeft.split(" ").map((word, wi) => (
+                        <React.Fragment key={wi}>
+                          <span className="inline-block whitespace-nowrap mr-[0.16em]">
+                            {word.split("").map((ch, ci) => (
+                              <span
+                                key={ci}
+                                className="inline-block transition-all duration-700 ease-out"
+                                style={{
+                                  transform: lettersAnimate ? "translateY(0)" : "translateY(20px)",
+                                  opacity: lettersAnimate ? 1 : 0,
+                                  transitionDelay: `${(wi * 8 + ci) * 15}ms`,
+                                }}
+                              >{ch}</span>
+                            ))}
+                          </span>
+                          {/* A real space between the words that takes no room: the margin sets the gap. */}
+                          <span style={{ fontSize: 0 }}>{" "}</span>
+                        </React.Fragment>
+                      ))}
+                    </span>
                   </div>
                   <p className="hero-split-description max-w-md font-sans text-[11px] leading-relaxed font-medium text-zinc-600 sm:text-sm lg:text-base">
                     {dict.hero.descLeft}
@@ -216,23 +222,29 @@ export default function HeroAndPain() {
                   className="hero-split-card glass-card-subtle max-w-xl rounded-3xl p-4 transition-all sm:p-6 lg:p-8"
                 >
                   <h1 className="hero-split-heading mb-2 font-syne text-2xl leading-[0.98] font-black tracking-[-0.04em] text-black sm:mb-3 sm:text-4xl lg:mb-5 lg:text-[4rem] xl:text-[4.75rem]">
-                    {headlineRight.split(" ").map((word, wi) => (
-                      <span key={wi} className="inline-block whitespace-nowrap mr-[0.16em]">
-                        {word.split("").map((ch, ci) => (
-                          <span
-                            key={ci}
-                            className="inline-block transition-all duration-700 ease-out"
-                            style={{
-                              transform: lettersAnimate ? "translateY(0)" : "translateY(20px)",
-                              opacity: lettersAnimate ? 1 : 0,
-                              transitionDelay: `${(wi * 8 + ci) * 12}ms`,
-                            }}
-                          >{ch}</span>
-                        ))}
-                        {/* Keeps the words apart for search engines and screen readers; it has no width at the end of a line. */}
-                        {" "}
-                      </span>
-                    ))}
+                    {/* Read aloud as one sentence; the animated copy below is one element per letter. */}
+                    <span className="sr-only">{headlineRight}</span>{" "}
+                    <span aria-hidden="true">
+                      {headlineRight.split(" ").map((word, wi) => (
+                        <React.Fragment key={wi}>
+                          <span className="inline-block whitespace-nowrap mr-[0.16em]">
+                            {word.split("").map((ch, ci) => (
+                              <span
+                                key={ci}
+                                className="inline-block transition-all duration-700 ease-out"
+                                style={{
+                                  transform: lettersAnimate ? "translateY(0)" : "translateY(20px)",
+                                  opacity: lettersAnimate ? 1 : 0,
+                                  transitionDelay: `${(wi * 8 + ci) * 12}ms`,
+                                }}
+                              >{ch}</span>
+                            ))}
+                          </span>
+                          {/* A real space between the words that takes no room: the margin sets the gap. */}
+                          <span style={{ fontSize: 0 }}>{" "}</span>
+                        </React.Fragment>
+                      ))}
+                    </span>
                   </h1>
                   <p className="hero-split-description max-w-md font-sans text-[11px] leading-relaxed font-medium text-zinc-600 sm:text-sm lg:text-base">
                     {dict.hero.descRight}
