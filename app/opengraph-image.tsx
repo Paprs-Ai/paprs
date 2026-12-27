@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Paprs — Moving country, step by step";
+export const alt = "Paprs: moving country in Europe, step by step";
 export const size = {
   width: 1200,
   height: 630,
@@ -64,7 +64,7 @@ export default async function Image() {
               color: "#a1a1aa",
             }}
           >
-            Live in Spain · Germany next
+            Live in Spain · Austria next
           </div>
         </div>
 
@@ -110,11 +110,11 @@ export default async function Image() {
         >
           {[
             "Spain",
+            "Austria",
+            "France",
+            "Netherlands",
             "Germany",
             "Switzerland",
-            "France",
-            "Austria",
-            "Netherlands",
           ].map((tag) => (
             <div
               key={tag}

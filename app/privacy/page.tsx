@@ -5,6 +5,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Lock } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { homePath } from "../i18n/routes";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { PaprsLogo } from "../components/PaprsLogo";
 
@@ -22,7 +23,7 @@ export default function PrivacyPage() {
           WebkitBackdropFilter: "blur(8px)",
         }}
       >
-        <Link href="/" className="flex items-center hover:opacity-85">
+        <Link href={homePath(language)} className="flex items-center hover:opacity-85">
           <span className="text-xl font-extrabold tracking-tighter text-black sm:text-2xl"><PaprsLogo /></span>
         </Link>
         <div className="flex items-center gap-2">
@@ -41,7 +42,7 @@ export default function PrivacyPage() {
       {/* Main Content */}
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-28 pb-20 sm:px-6 sm:pt-36">
         <Link
-          href="/"
+          href={homePath(language)}
           className="mb-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 transition-colors hover:text-black"
         >
           <ArrowLeft className="h-3.5 w-3.5" />

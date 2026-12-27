@@ -5,6 +5,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, FileText, AlertTriangle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { homePath } from "../i18n/routes";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { PaprsLogo } from "../components/PaprsLogo";
 
@@ -22,7 +23,7 @@ export default function TermsPage() {
           WebkitBackdropFilter: "blur(8px)",
         }}
       >
-        <Link href="/" className="flex items-center hover:opacity-85">
+        <Link href={homePath(language)} className="flex items-center hover:opacity-85">
           <span className="text-xl font-extrabold tracking-tighter text-black sm:text-2xl"><PaprsLogo /></span>
         </Link>
         <div className="flex items-center gap-2">
@@ -41,7 +42,7 @@ export default function TermsPage() {
       {/* Main Content */}
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-28 pb-20 sm:px-6 sm:pt-36">
         <Link
-          href="/"
+          href={homePath(language)}
           className="mb-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 transition-colors hover:text-black"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -58,10 +59,10 @@ export default function TermsPage() {
         </h1>
         <p className="mt-2 font-mono text-xs text-zinc-400">
           {language === "es"
-            ? "Última actualización: 1 de septiembre de 2026"
+            ? "Última actualización: 27 de diciembre de 2026"
             : language === "ca"
-            ? "Darrera actualització: 1 de setembre de 2026"
-            : "Last updated: September 1, 2026"}
+            ? "Darrera actualització: 27 de desembre de 2026"
+            : "Last updated: December 27, 2026"}
         </p>
 
         <hr className="my-8 border-zinc-200" />
@@ -81,7 +82,7 @@ export default function TermsPage() {
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-zinc-700 sm:text-sm">
               {language === "es"
-                ? "Paprs es una herramienta tecnológica de auto-gestión y productividad administrativa. Paprs NO es una gestoría administrativa colegiada ni una firma jurídica, y en ningún caso presta asesoramiento legal, fiscal o tributario vinculante. El usuario es responsable de verificar los requisitos oficiales y de la veracidad de la información aportada. La presentación de trámites ante organismos públicos es responsabilidad del usuario o, en su caso, de los profesionales colegiados colaboradores que el usuario decida contratar expresamente."
+                ? "Paprs es una herramienta tecnológica de auto-gestión y productividad administrativa. Paprs NO es una gestoría administrativa colegiada ni una firma jurídica, y en ningún caso presta asesoramiento legal, fiscal o tributario vinculante. El usuario es responsable de verificar los requisitos oficiales y de la veracidad de la información aportada. La presentación de trámites ante organismos públicos es responsabilidad del usuario o, en su caso, del profesional que el usuario contrate por su cuenta."
                 : language === "ca"
                 ? "Paprs és una eina tecnològica d'autogestió i productivitat administrativa. Paprs NO és una gestoria administrativa col·legiada ni un bufet jurídic, i en cap cas presta assessorament legal o fiscal vinculant. L'usuari és responsable de verificar els requisits oficials."
                 : "Paprs is a technology self-management and administrative productivity tool. Paprs is NOT a licensed Gestoría Administrativa or law firm, and does not provide binding legal or tax advice. Users remain solely responsible for verifying official requirements and ensuring the veracity of information submitted to government portals."}

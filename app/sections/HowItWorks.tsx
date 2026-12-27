@@ -169,9 +169,9 @@ export default function HowItWorks() {
                     </span>
                   </div>
                   <div>
-                  <h3 className="text-xl sm:text-3xl md:text-5xl font-extrabold font-syne text-black leading-tight">
+                  <h2 className="text-xl sm:text-3xl md:text-5xl font-extrabold font-syne text-black leading-tight">
                     {dict.howItWorks.turnsMazeTitle}
-                  </h3>
+                  </h2>
                   <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed w-full max-w-2xl lg:max-w-md">
                     {dict.howItWorks.turnsMazeDesc}
                   </p>
@@ -195,9 +195,9 @@ export default function HowItWorks() {
                     {dict.howItWorks.step01Tag}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold font-syne text-black leading-tight">
+                <h2 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold font-syne text-black leading-tight">
                   {dict.howItWorks.tellOnceTitle}
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed w-full max-w-2xl lg:max-w-md">
                   {dict.howItWorks.tellOnceDesc}
                 </p>
@@ -216,9 +216,9 @@ export default function HowItWorks() {
                     {dict.howItWorks.step02Tag}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold font-syne text-black leading-tight">
+                <h2 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold font-syne text-black leading-tight">
                   {dict.howItWorks.deadlinesTitle}
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed w-full max-w-2xl lg:max-w-md">
                   {dict.howItWorks.deadlinesDesc}
                 </p>
@@ -237,9 +237,9 @@ export default function HowItWorks() {
                     {dict.howItWorks.step03Tag}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold font-syne text-black leading-tight">
+                <h2 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold font-syne text-black leading-tight">
                   {dict.howItWorks.workingMemoryTitle}
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed w-full max-w-2xl lg:max-w-md">
                   {dict.howItWorks.workingMemoryDesc}
                 </p>

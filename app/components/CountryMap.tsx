@@ -26,7 +26,7 @@ const Land = memo(function Land({ geographies }: { geographies: Geo[] }) {
   return <path d={d} fill="#f4f4f5" stroke="#fff" strokeWidth={0.9} />;
 });
 
-// ── The route: one closed loop from Barcelona through every city, launches first ──
+// ── The route: one closed loop from Barcelona through every city. Drawn as a tidy lap, not in launch order ──
 
 const W = 1440;
 const H = 900;
