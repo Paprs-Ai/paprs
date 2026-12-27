@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Paprs — Moving Country, Step by Step",
     short_name: "Paprs",
     description:
-      "Step-by-step guidance for the paperwork of moving country in Europe. Live in Spain; more countries in progress.",
+      "Step-by-step guidance for the paperwork of moving country in Europe. Live in Spain; more countries planned.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

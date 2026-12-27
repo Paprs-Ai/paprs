@@ -14,6 +14,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { homePath } from "../i18n/routes";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { PaprsLogo } from "../components/PaprsLogo";
 
@@ -122,7 +123,7 @@ const ROLES: Role[] = [
 ];
 
 export default function CareerPage() {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const [selectedRole, setSelectedRole] = useState<string>("co-founder");
 
   const activeRole = ROLES.find((r) => r.id === selectedRole) || ROLES[0];
@@ -140,7 +141,7 @@ export default function CareerPage() {
         }}
       >
         {/* Brand */}
-        <Link href="/" className="flex items-center hover:opacity-85 apple-press">
+        <Link href={homePath(language)} className="flex items-center hover:opacity-85 apple-press">
           <span className="font-extrabold text-xl sm:text-2xl tracking-tighter text-black">
             <PaprsLogo />
           </span>
@@ -148,10 +149,10 @@ export default function CareerPage() {
 
         {/* Navigation Links */}
         <nav className="hidden lg:flex gap-5 text-[13px] font-mono uppercase tracking-widest text-black/75">
-          <Link href="/#how-it-works" className="transition-colors hover:text-black font-bold apple-press">
+          <Link href={`${homePath(language)}#how-it-works`} className="transition-colors hover:text-black font-bold apple-press">
             {dict.nav.howItWorks}
           </Link>
-          <Link href="/#faq" className="transition-colors hover:text-black font-bold apple-press">
+          <Link href={`${homePath(language)}#faq`} className="transition-colors hover:text-black font-bold apple-press">
             {dict.nav.faq}
           </Link>
         </nav>
@@ -249,9 +250,9 @@ export default function CareerPage() {
                 </div>
 
                 <div>
-                  <h3 className="font-syne font-bold text-base sm:text-xl leading-snug mb-1 text-black">
+                  <h2 className="font-syne font-bold text-base sm:text-xl leading-snug mb-1 text-black">
                     {role.title}
-                  </h3>
+                  </h2>
                   <p className="text-xs leading-relaxed line-clamp-2 text-zinc-600">
                     {role.tagline}
                   </p>
@@ -376,7 +377,7 @@ export default function CareerPage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
           <p>© {new Date().getFullYear()} Paprs. All rights reserved.</p>
           <div className="flex gap-6 items-center">
-            <Link href="/" className="hover:text-black transition-colors font-medium">
+            <Link href={homePath(language)} className="hover:text-black transition-colors font-medium">
               Home
             </Link>
             <Link href="/career" className="text-black font-bold">

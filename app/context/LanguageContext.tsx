@@ -1,8 +1,10 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { europeCopy, type EuropeCopy } from "../i18n/europe";
 import type { BaseLanguage, Language, Locale, Translations } from "../i18n/language.types";
+import { homePath, isHomePath, isLanguage } from "../i18n/routes";
 import { translations } from "../i18n/translations";
 
 interface LanguageContextValue {
@@ -10,6 +12,8 @@ interface LanguageContextValue {
   setLanguage: (lang: Language) => void;
   dict: Translations;
   europe: EuropeCopy;
+  /** True on the home page, where every language has its own address. */
+  hasOwnUrl: boolean;
 }
 
 const STORAGE_KEY = "paprs_landing_language";
@@ -26,15 +30,23 @@ const LOADERS: Record<Language, () => Locale | Promise<Locale>> = {
   nl: () => import("../i18n/locales/nl").then((m) => m.locale),
 };
 
-const isLanguage = (value: string | null): value is Language => !!value && Object.hasOwn(LOADERS, value);
-
 const INITIAL = { language: "en" as Language, ...base("en") };
 
-const LanguageContext = createContext<LanguageContextValue>({ ...INITIAL, setLanguage: () => {} });
+const LanguageContext = createContext<LanguageContextValue>({ ...INITIAL, setLanguage: () => {}, hasOwnUrl: false });
 
+function save(language: Language) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, language);
+  } catch {
+    // Ignore storage errors (e.g. incognito)
+  }
+}
+
+/** Every page except the home page: one address, and the text follows the saved choice. */
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState(INITIAL);
-  const wanted = useRef<Language>("en");
+  const wanted = useRef<Language | null>("en");
+  const onHome = isHomePath(usePathname());
 
   const show = useCallback(async (language: Language) => {
     wanted.current = language;
@@ -49,7 +61,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // Runs again when the visitor leaves the home page, where the language may have changed.
   useEffect(() => {
+    if (onHome) {
+      // The address decides there (see HomeLanguage): load nothing, and drop a load still under way.
+      wanted.current = null;
+      return;
+    }
     let saved: string | null = null;
     try {
       saved = window.localStorage.getItem(STORAGE_KEY);
@@ -58,22 +76,52 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
     // English for everyone until they pick a language themselves.
     if (isLanguage(saved)) show(saved);
-  }, [show]);
+  }, [show, onHome]);
 
   const setLanguage = useCallback(
     (lang: Language) => {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, lang);
-      } catch {
-        // Ignore storage errors
-      }
+      save(lang);
       show(lang);
     },
     [show],
   );
 
-  const value = useMemo(() => ({ ...current, setLanguage }), [current, setLanguage]);
+  const value = useMemo(() => ({ ...current, setLanguage, hasOwnUrl: false }), [current, setLanguage]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
+
+/** The home page: the address decides the language, and choosing another one opens its address. */
+export function HomeLanguage({ language, locale, children }: { language: Language; locale?: Locale; children: ReactNode }) {
+  const router = useRouter();
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    // The legal and career pages follow the language the visitor was reading. A plain
+    // visit to "/" is not a choice, though, so it must not replace a saved language.
+    if (language !== "en") save(language);
+  }, [language]);
+
+  const value = useMemo<LanguageContextValue>(
+    () => ({
+      language,
+      ...(locale ?? base(language as BaseLanguage)),
+      hasOwnUrl: true,
+      setLanguage: (next) => {
+        if (next === language) return;
+        save(next);
+        // Stay at the same place on the page: the layout is the same in every language.
+        router.push(homePath(next), { scroll: false });
+      },
+    }),
+    [language, locale, router],
+  );
+
+  // <html lang> is "en" in the static file, so mark the language here as well.
+  return (
+    <LanguageContext.Provider value={value}>
+      <div lang={language} className="contents">{children}</div>
+    </LanguageContext.Provider>
+  );
 }
 
 export function useLanguage() {

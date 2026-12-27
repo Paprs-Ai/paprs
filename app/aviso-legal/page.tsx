@@ -5,6 +5,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Scale } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { homePath } from "../i18n/routes";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { PaprsLogo } from "../components/PaprsLogo";
 
@@ -22,7 +23,7 @@ export default function AvisoLegalPage() {
           WebkitBackdropFilter: "blur(8px)",
         }}
       >
-        <Link href="/" className="flex items-center hover:opacity-85">
+        <Link href={homePath(language)} className="flex items-center hover:opacity-85">
           <span className="text-xl font-extrabold tracking-tighter text-black sm:text-2xl"><PaprsLogo /></span>
         </Link>
         <div className="flex items-center gap-2">
@@ -41,7 +42,7 @@ export default function AvisoLegalPage() {
       {/* Main Content */}
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-28 pb-20 sm:px-6 sm:pt-36">
         <Link
-          href="/"
+          href={homePath(language)}
           className="mb-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 transition-colors hover:text-black"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -58,10 +59,10 @@ export default function AvisoLegalPage() {
         </h1>
         <p className="mt-2 font-mono text-xs text-zinc-400">
           {language === "es"
-            ? "Última actualización: 1 de septiembre de 2026 · Conforme a la Ley 34/2002 (LSSI-CE)"
+            ? "Última actualización: 27 de diciembre de 2026 · Conforme a la Ley 34/2002 (LSSI-CE)"
             : language === "ca"
-            ? "Darrera actualització: 1 de setembre de 2026 · Conforme a la Llei 34/2002 (LSSI-CE)"
-            : "Last updated: September 1, 2026 · In compliance with Spanish Law 34/2002 (LSSI-CE)"}
+            ? "Darrera actualització: 27 de desembre de 2026 · Conforme a la Llei 34/2002 (LSSI-CE)"
+            : "Last updated: December 27, 2026 · In compliance with Spanish Law 34/2002 (LSSI-CE)"}
         </p>
 
         <hr className="my-8 border-zinc-200" />
@@ -106,10 +107,10 @@ export default function AvisoLegalPage() {
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-zinc-700 sm:text-sm">
               {language === "es"
-                ? "Paprs NO es un despacho de abogados ni una Gestoría Administrativa colegiada, ni presta asesoramiento jurídico o tributario vinculante. El software proporciona guías informativas y herramientas de pre-cumplimentación. Las presentaciones formales ante administraciones públicas (Extranjería, AEAT, Seguridad Social) son ejecutadas de manera autónoma por el usuario o mediante nuestra red de gestores y profesionales colaboradores colegiados debidamente facultados."
+                ? "Paprs NO es un despacho de abogados ni una Gestoría Administrativa colegiada, ni presta asesoramiento jurídico o tributario vinculante. El software proporciona guías informativas y herramientas de pre-cumplimentación. Las presentaciones formales ante administraciones públicas (Extranjería, AEAT, Seguridad Social) las realiza siempre el propio usuario. Paprs no presenta ningún trámite en su nombre."
                 : language === "ca"
-                ? "Paprs NO és un despatx d'advocats ni una Gestoria Administrativa col·legiada, ni presta assessorament jurídic o tributari vinculant. El programari proporciona guies informatives i eines de preemplenat. Les presentacions formals davant administracions públiques són executades autònomament per l'usuari o mitjançant la nostra xarxa de gestors col·laboradors col·legiats."
-                : "Paprs is NOT a law firm or a certified Gestoría Administrativa, and does not provide binding legal or tax advisory services. Our platform offers structured checklists and automated draft preparation. Formal filings with public administrations are executed either directly by the user or through our network of licensed partner gestores and legal representatives."}
+                ? "Paprs NO és un despatx d'advocats ni una Gestoria Administrativa col·legiada, ni presta assessorament jurídic o tributari vinculant. El programari proporciona guies informatives i eines de preemplenat. Les presentacions formals davant administracions públiques les fa sempre el mateix usuari. Paprs no presenta cap tràmit en nom seu."
+                : "Paprs is NOT a law firm or a certified Gestoría Administrativa, and does not provide binding legal or tax advisory services. Our platform offers structured checklists and automated draft preparation. Formal filings with public administrations are always made by the user. Paprs does not file anything on the user's behalf."}
             </p>
           </section>
 

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
-import { MAP_COUNTRIES, type MapCode, type MapCountry } from "../data/countries";
+import { LAUNCH_ORDER, MAP_COUNTRIES, type MapCode, type MapCountry } from "../data/countries";
 import { useEurope } from "../context/ShowcaseCountry";
 
 // The map pulls in react-simple-maps and d3-geo; loading it on demand keeps
@@ -10,7 +10,8 @@ import { useEurope } from "../context/ShowcaseCountry";
 const CountryMap = dynamic(() => import("../components/CountryMap"), { ssr: false });
 
 const flag = (code: string) => String.fromCodePoint(...[...code].map((ch) => 127397 + ch.charCodeAt(0)));
-const byStatus = (status: MapCountry["status"]) => MAP_COUNTRIES.filter((c) => c.status === status);
+const byStatus = (status: MapCountry["status"]) =>
+  MAP_COUNTRIES.filter((c) => c.status === status).sort((a, b) => LAUNCH_ORDER.indexOf(a.code) - LAUNCH_ORDER.indexOf(b.code));
 
 const CARD =
   "flex w-full items-center rounded-xl border bg-white/90 transition-colors duration-300";

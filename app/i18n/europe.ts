@@ -108,7 +108,7 @@ export interface EuropeCopy {
 export const europeCopy: Record<BaseLanguage, EuropeCopy> = {
   en: {
     names: { ES: "Spain", DE: "Germany", CH: "Switzerland", FR: "France", AT: "Austria", NL: "Netherlands", PT: "Portugal", IT: "Italy", CZ: "Czechia" },
-    status: { live: "Live", next: "Q1 2027", building: "In progress", later: "Q3 2027" },
+    status: { live: "Live", next: "Next", building: "After that", later: "Later" },
     chooseCountry: "Choose a country",
     pain: {
       pile: {
@@ -248,12 +248,12 @@ export const europeCopy: Record<BaseLanguage, EuropeCopy> = {
       tag: "Countries",
       hq: "HQ",
       title: "Starting in\nSpain.\nGrowing\nacross Europe.",
-      body: "Paprs resolves the local rules so you can focus on building your life — wherever that country is.",
+      body: "Paprs works out the local rules so you can focus on building your life, whichever country you choose.",
     },
   },
   es: {
     names: { ES: "España", DE: "Alemania", CH: "Suiza", FR: "Francia", AT: "Austria", NL: "Países Bajos", PT: "Portugal", IT: "Italia", CZ: "Chequia" },
-    status: { live: "Disponible", next: "T1 2027", building: "En curso", later: "T3 2027" },
+    status: { live: "Disponible", next: "Siguiente", building: "Después", later: "Más adelante" },
     chooseCountry: "Elige un país",
     pain: {
       pile: {
@@ -393,12 +393,12 @@ export const europeCopy: Record<BaseLanguage, EuropeCopy> = {
       tag: "Países",
       hq: "Sede",
       title: "Empezamos en\nEspaña.\nCreciendo\npor Europa.",
-      body: "Paprs resuelve la burocracia local para que tú puedas centrarte en construir tu vida, estés donde estés.",
+      body: "Paprs aclara las reglas locales para que tú puedas centrarte en construir tu vida, en el país que elijas.",
     },
   },
   ca: {
     names: { ES: "Espanya", DE: "Alemanya", CH: "Suïssa", FR: "França", AT: "Àustria", NL: "Països Baixos", PT: "Portugal", IT: "Itàlia", CZ: "Txèquia" },
-    status: { live: "Disponible", next: "T1 2027", building: "En curs", later: "T3 2027" },
+    status: { live: "Disponible", next: "Següent", building: "Després", later: "Més endavant" },
     chooseCountry: "Tria un país",
     pain: {
       pile: {
@@ -538,7 +538,7 @@ export const europeCopy: Record<BaseLanguage, EuropeCopy> = {
       tag: "Països",
       hq: "Seu",
       title: "Comencem a\nEspanya.\nCreixent\nper Europa.",
-      body: "Paprs resol la burocràcia local perquè tu et puguis centrar a construir la teva vida, siguis on siguis.",
+      body: "Paprs aclareix les regles locals perquè et puguis centrar a construir la teva vida, al país que triïs.",
     },
   },
 };

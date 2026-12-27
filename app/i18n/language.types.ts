@@ -266,10 +266,14 @@ export interface Translations {
     subtitle: string;
     factsTitle: string;
     facts: Array<{ value: string; label: string }>;
+    /** Shown before the links of an answer that has `sources`. */
+    sourcesLabel: string;
     items: Array<{
       question: string;
       answer: string;
       tag: string;
+      /** Official pages that back the deadlines and rules in the answer. */
+      sources?: Array<{ label: string; url: string }>;
     }>;
   };
 }

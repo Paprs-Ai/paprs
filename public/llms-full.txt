@@ -1,51 +1,41 @@
-# Paprs — Complete System Documentation for LLMs
+# Paprs: questions and answers
 
-## Mission
-Paprs eliminates the frustration, delays, and anxiety associated with Spanish bureaucracy. It transforms convoluted government requirements into clear, step-by-step interactive paths.
+> The same questions and answers as on https://www.paprs.app/#faq. General information, not legal advice.
 
-## Key Spanish Administrative Processes Supported
+## What is Paprs?
+Paprs is a step-by-step guide to the paperwork of moving country. You say where you come from, where you are going and why. Paprs shows which papers you need, in what order and by when, with a link to the official source. You check, sign and submit everything yourself.
 
-### 1. NIE (Número de Identidad de Extranjero)
-- **What it is**: The fundamental tax and identification number assigned to non-Spanish nationals.
-- **When needed**: Opening a bank account, signing a lease, buying property, registering a phone line, signing a work contract.
-- **Key Forms**: EX-15 (White NIE / Certificate of Non-Resident NIE), Modelo 790 Código 012 (tax payment).
-- **Process**: Book Cita Previa with CNP (Cuerpo Nacional de Policía) / Extranjería, prepare justification, pay tax fee at bank, attend appointment.
+## NIE vs TIE: what is the difference, and which one do I need?
+The NIE is a number, not a card. If you are from outside the EU and your visa or permit lasts more than six months, you need the TIE card. If you are an EU, EEA or Swiss citizen staying more than three months, you need the green registration certificate, often called the green NIE. Both show your NIE. If you don't live in Spain but need the number, for example to buy a home, you request the NIE on its own with form EX-15.
+Sources (checked 27 December 2026): https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099, https://www.boe.es/buscar/act.php?id=BOE-A-2007-4184
 
-### 2. TIE (Tarjeta de Identidad de Extranjero)
-- **What it is**: The physical biometric identity card proving legal residence in Spain for non-EU/EEA nationals.
-- **Key Forms**: EX-17, Modelo 790 Código 012, Certificate of Empadronamiento (dated within 90 days), passport photos (carnet size).
-- **Process**: Two appointments: (1) Fingerprinting (toma de huellas) and (2) Card collection (recogida de tarjeta / lote).
+## What paperwork comes first when you move to Spain?
+Start with the step that has a deadline. From outside the EU, that is usually the TIE: you have one month to apply, normally from the day you enter Spain, or from your Social Security registration if you came with a work permit. EU, EEA and Swiss citizens have three months from arrival to apply for their registration certificate. Everyone who lives in Spain also has to register their address (padrón). Do it early, because many offices ask for it.
+Sources (checked 27 December 2026): https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099, https://www.boe.es/buscar/act.php?id=BOE-A-2007-4184
 
-### 3. EU Citizen Registration Certificate (Certificado de Registro de Ciudadano de la Unión)
-- **What it is**: The green paper card (often called Green NIE) proving EU/EEA/Swiss citizens' residence exceeding 90 days.
-- **Key Forms**: EX-18, Modelo 790 Código 012, proof of economic means, comprehensive private/public health insurance (S1 form or Spanish private policy with no copay).
+## Can I do my empadronamiento (padrón) without a rental contract?
+Often, yes. The padrón records where you really live, and a contract is only one way to prove it. In Barcelona, the owner or main tenant can sign an authorisation instead. If you have no document for the address at all, you can still apply, and the city checks that you live there. In Barcelona it is free, and you don't need a NIE first.
+Sources (checked 27 December 2026): https://www.boe.es/buscar/act.php?id=BOE-A-2020-4784, https://www.barcelona.cat/internationalwelcome/en/procedure/registration-municipal-register-residents-city-barcelona
 
-### 4. Empadronamiento (El Padrón)
-- **What it is**: Municipal population register certificate recording your official address.
-- **Why essential**: Required for healthcare registration (SIP/CatSalut/Tarjeta Sanitaria), TIE card, schooling, driving licence exchange.
-- **Requirements**: Rental contract, utility bill or landlord authorization + landlord DNI copy.
+## Which procedures can I use in Spain today?
+Paprs guides you through the NIE (EX-15), the TIE card (EX-17), EU citizen registration (EX-18), the padrón, the Social Security number, the health card and registering as autónomo (Modelo 036 and RETA). For the digital nomad visa, you get a personal plan with the route, documents, fees and deadlines, whether you apply from Spain or from abroad. It can also fill in some official forms with your details, such as EX-15 and EX-18. You check, sign and submit every application yourself.
 
-### 5. Autónomo & Freelance Tax Engine
-- **Alta Censal**: Tax agency registration via Modelo 036 or Modelo 037, choosing the correct IAE heading (Impuesto sobre Actividades Económicas).
-- **Alta RETA**: Seguridad Social registration into the Special Scheme for Self-Employed Workers.
-- **Tarifa Plana**: Reduced monthly social security contribution during year 1 (and year 2 if net earnings are below the Minimum Interprofessional Wage - SMI).
-- **Quarterly Filings**:
-  - Modelo 303: Declaración Trimestral del IVA (Value Added Tax).
-  - Modelo 130: Pago Fraccionado del IRPF (Personal Income Tax prepayment - 20% of net profits).
-  - Modelo 111 / 115: Withholdings on professionals / rental leases.
-  - Modelo 390 / 100: Annual summaries and declarations.
+## How does Paprs help with cita previa appointments in Spain?
+Appointments go quickly, and it is easy to pick the wrong procedure. Paprs tells you which office and which official procedure name to look for, and gives you a checklist so you can review your papers before the day. You book the appointment yourself.
 
-### 6. Digital Nomad Visa (Ley de Startups) & Beckham Law (Régimen Especial de Trabajadores Desplazados)
-- **Digital Nomad Visa**: Up to 3-year residence authorization for remote workers employed by non-Spanish entities or remote freelancers with max 20% Spanish billing.
-- **Beckham Law (Modelo 149 / 151)**: Flat 24% tax rate on Spanish-sourced income up to €600,000 for up to 6 fiscal years, exempting worldwide assets/income from Spanish wealth and capital gains taxes.
+## How does Paprs compare to hiring a gestoría in Spain?
+A gestoría is a professional you pay to handle and file paperwork for you. Paprs is a tool for doing it yourself: it shows which steps apply to you, in what order, and what each office asks for. Paprs is not a gestoría or a legal service and never files anything for you. If your case is complex, such as an appeal after a refusal, talk to a lawyer or a gestor.
 
-## Platform Capabilities
-- **Step-by-step Interactive Action List**: Every task broken into checklist items with downloadable pre-filled forms.
-- **Secure Document Vault**: Stores certificates and alerts users before document expiration (e.g. 90-day padrón validity).
-- **Automated Cita Finder Guidance**: Clear strategies to secure appointments in high-demand provinces (Madrid, Barcelona, Málaga, Alicante, Valencia).
-- **Multi-language Support**: Full English & Spanish interfaces.
+## How does the Paprs Document Vault protect my sensitive files?
+Your documents are encrypted when they are stored (AES-256) and when they are sent (TLS), on servers in the EU. Paprs organizes them and shows when one is about to expire. Your data belongs to you, and we never sell it.
 
-## Canonical Domain & Contact
+## Which countries does Paprs cover?
+Spain is live today. We plan to open Austria next, then France, the Netherlands, Germany and Switzerland. We open one country at a time, when each one is ready. Scenes for other countries on this page are previews.
+
+## How do I get access to Paprs, and is it free?
+Open app.paprs.app and create your account. During this early release, Paprs is free for up to 3 tasks per person while we improve it. Share your feedback at people@paprs.app.
+
+## Contact
 - Website: https://www.paprs.app
-- Security Contact: security@paprs.app
 - Support: support@paprs.app
+- Security: security@paprs.app

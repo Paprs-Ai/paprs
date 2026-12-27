@@ -1,2 +1,2 @@
 export { default, size, contentType } from "./opengraph-image";
-export const alt = "Paprs — Your step-by-step guide to life in Spain";
+export const alt = "Paprs: moving country in Europe, step by step";
